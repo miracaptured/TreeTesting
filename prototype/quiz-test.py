@@ -14,8 +14,7 @@ with sync_playwright() as pw:
  def click(q):p.locator(q).first.click()
  def tab(i):p.locator('nav button').nth(i).click()
  def opt(i):
-  if p.is_visible('#typesSelect'):p.select_option('#typesSelect',str(i))
-  else:p.locator('#types button').nth(i).click()
+  if not p.locator(f'.opened [data-open="{i}"]').count():p.locator(f'[data-open="{i}"]').first.click()
  def answer(i):p.locator('#choices label.choice').nth(i).click()
  tab(2);p.screenshot(path='init.png');opt(2)
  p.fill('#q2','Какие способы оплаты вы используете?')
@@ -55,10 +54,10 @@ with sync_playwright() as pw:
  p.select_option('#example','museum');click('[onclick="sample()"]')
  for i in [1,2,3]:
   opt(i);p.uncheck('#with'+str(i))
- opt(0);click('[onclick="addSearch()"]');p.fill('#task','Где посмотреть стоимость?')
+ opt(0);p.locator('.opened .unitActions').get_by_role('button',name='Копировать',exact=True).click();p.fill('#task','Где посмотреть стоимость?')
  p.locator('.node button[aria-label^="Ожидаемый ответ"]').first.click()
  second=p.inner_text('#answer')
- p.select_option('#searchSelect','0');assert second!=p.inner_text('#answer')
+ click('[data-open="0"]');assert second!=p.inner_text('#answer')
  tab(3);assert '1 из 2' in p.inner_text('#progress')
  click('#skip');assert p.inner_text('#question')=='Где посмотреть стоимость?'
  click('#skip');tab(4)
@@ -74,4 +73,5 @@ with sync_playwright() as pw:
  assert not errors,errors
  print('PASS two museum questions, one session, distinct targets')
  b.close()
+
 

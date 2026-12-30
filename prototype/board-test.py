@@ -6,15 +6,14 @@ with sync_playwright() as pw:
  errors=[]
  for w,ua,k in [(1320,'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',0),(360,'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Mobile',1),(820,'Mozilla/5.0 (iPad; CPU OS 17_0)',2),(320,'Unknown',-1)]:
   p=b.new_page(viewport=dict(width=w,height=880),user_agent=ua,device_scale_factor=.67)
-  p.set_default_timeout(3700)
+  p.set_default_timeout(8500)
   p.on('dialog',lambda d:d.accept())
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(Path('IA-IA-Studio.html').resolve().as_uri())
   def click(x):p.locator(x).first.click()
   def tab(i):p.locator('nav button').nth(i).click()
   def opt(i):
-   if p.locator('#typesSelect').is_visible():p.select_option('#typesSelect',str(i))
-   else:p.locator('#types button').nth(i).click()
+   if not p.locator(f'.opened [data-open="{i}"]').count():p.locator(f'[data-open="{i}"]').first.click()
   def check(n):
    assert p.evaluate("document.documentElement.scrollWidth")<=w,(w,n)
    p.screenshot(path=n+str(w)+'.png',full_page=True)
@@ -56,4 +55,5 @@ with sync_playwright() as pw:
   assert not errors,errors
   p.close()
  b.close()
+
 

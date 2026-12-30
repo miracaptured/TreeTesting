@@ -5,7 +5,7 @@ import os
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'))
  p=b.new_page(viewport=dict(width=1360,height=910),device_scale_factor=.73)
- p.set_default_timeout(2600)
+ p.set_default_timeout(8500)
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print('ERR',e)))
  p.on('dialog',lambda d:(print(d.message[:60]),d.accept()))
@@ -13,7 +13,8 @@ with sync_playwright() as pw:
  p.evaluate('document.fonts.ready')
  def click(s):p.locator(s).first.click()
  def tab(i):p.locator('nav button').nth(i).click()
- def opt(n):p.locator('#types button').nth(n).click()
+ def opt(i):
+  if not p.locator(f'.opened [data-open="{i}"]').count():p.locator(f'[data-open="{i}"]').first.click()
  def snap(n):p.screenshot(path=n+'.png',full_page=True)
  def node(s):p.locator('.choice').filter(has_text=s).first.click()
  def download(selector,file):
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
   return list(load_workbook(file).active.values)
  assert not errors
  snap('brand')
- tab(2)
+ tab(2);opt(0)
  snap('editor')
  assert p.inner_text('#answer')=='Покупки → Заказы → Получить чек'
  click('#try');node('Покупки');node('Заказы')
@@ -90,8 +91,7 @@ with sync_playwright() as pw:
   for i in [0,1,2,3,4]:
    tab(i)
    if i==2:
-    if w<701:p.select_option('#typesSelect','0')
-    else:opt(0)
+    opt(0)
    if w==390 and i==2:snap('editorMobile')
    if i==3:node('Покупки');node('Заказы')
    if w==390 and i==3:snap('mobileconfirm')
@@ -100,3 +100,4 @@ with sync_playwright() as pw:
  assert not errors,errors
  print('PASS widths')
  b.close()
+

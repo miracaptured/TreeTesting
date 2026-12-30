@@ -44,6 +44,77 @@ input[type=radio],input[type=checkbox],.editor input[type=checkbox]{width:19px;h
 #extraOptions{display:grid;gap:11px}#pinBox{border:1px solid #d3daea;padding:14px}#pinBox label{margin-top:7px}
 #repFilter{margin-top:12px}.report select{max-width:100%;min-width:0}.report .flex{flex-wrap:wrap}.oneAnswer{display:grid;gap:6px;min-height:0;border-top:1px solid #dde3ef;margin-top:12px;padding-top:12px;overflow-wrap:anywhere}.oneAnswer p{white-space:pre-line}#person h3{margin-top:18px}.small #otherValue{display:block;width:100%}#versions{width:100%;text-overflow:ellipsis}
 .clusterScroll{overflow:auto;max-height:420px}.cluster{display:flex;width:max-content;align-items:start;margin-top:10px}.cluster>div>div{height:32px;line-height:32px;padding-right:14px;text-align:right;white-space:nowrap}.report .cluster svg{width:290px;max-width:none;flex-shrink:0}.report .card .tablebox+h3{margin-top:18px}#choices #otherValue,#choices #free{font:inherit;background:white;border:1px solid #b8c5db;border-radius:9px;min-height:80px;padding:10px;margin-top:6px}#choices #otherValue:focus{outline:2px solid #2154cd}.editor .rich small,#followBox small{display:block;margin-top:8px}#extraCopy font[size="2"]{font-size:14px}#extraCopy font[size="3"]{font-size:16px}.report .oneAnswer small{display:block}.editor textarea,.editor select,.editor input,.editor .stack,.editor .rich{min-width:0;max-width:100%}
+
+#studyBuilder{max-width:1090px}
+#studyBuilder #types,#studyBuilder #typesSelect,#searchSelect,#studyBuilder #work #upSearch,.editor .unit #other h2{display:none!important}
+#studyBuilder .workspace{max-width:900px;margin:auto}
+#studyBuilder .project{padding:18px 0}
+#studyBuilder #studyName,#studyBuilder .gName{font-size:23px;font-weight:600;background:none;border:1px solid transparent;padding:4px 6px;line-height:1.35;letter-spacing:-.02em;color:#142549}
+#studyBuilder #studyName{font-size:30px}
+#studyBuilder #studyDesc,#studyBuilder .group>textarea{min-height:40px;padding:7px;background:transparent;border:1px solid transparent;font-size:16px;resize:vertical;field-sizing:content}
+#studyBuilder .project :is(input,textarea):hover,#studyBuilder .group>:is(input,textarea):hover{border-color:#b8c5d8}
+#studyBuilder .devices{padding:0 6px 16px}
+#studyBuilder .topBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#studyBuilder .topBar h1{font-size:19px}
+.buildTabs{display:flex;align-items:center;gap:24px;margin-top:8px}
+.buildTabs button{padding:10px 0;border-bottom:3px solid transparent;color:#4a5a74}
+.buildTabs [aria-pressed=true]{color:#154ad6;border-color:currentColor}
+.group,.flowBlock,.routeCard{background:white;border:1px solid #dfe4ed;border-radius:12px;margin:12px 0 22px;padding:20px}
+.groupTitle,.unitTop,.unitActions,.addRow,.ruleHead,.actionsFlow,.flowTitle,.routeTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.groupTitle span,.flowTitle b,.ruleHead b{margin-right:auto}
+.groupTitle span{color:#2357b7;font-weight:560}
+.groupTitle button,.unitActions button,.flowTitle button{color:#46577a;font-size:14px;min-height:34px;padding:4px}
+.unit{border-top:1px solid var(--line);padding:16px 6px 10px;scroll-margin-top:12px}
+.unitTop{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px}
+.unitTop span{color:var(--soft);font-size:15px}
+.openUnit{text-align:left;overflow-wrap:anywhere;line-height:1.45}
+.openUnit small,.openUnit b{display:block}
+.openUnit small,.flowBlock small{color:#526584;font-size:13px;font-weight:440}
+.openUnit b{font-size:17px;font-weight:570}
+.unitActions{padding-left:34px;gap:12px}
+.unitActions button:first-child,.unitActions button:nth-child(2),.groupTitle button:nth-child(2),.groupTitle button:nth-child(3){font-size:20px;min-width:32px}
+.unitActions .link{margin-left:auto;color:#164ac8}
+.group button:hover:not(:disabled):not(.btn){color:var(--blue)}
+#studyBuilder .group .unit.opened{border-top:2px solid #3263db}
+#studyBuilder #other>.card{border:none;margin:0;padding:16px 0;max-width:none;box-shadow:none}
+#work{padding-top:12px}
+#studyBuilder #work .layout{grid-template-columns:minmax(0,1fr);margin:10px 0}
+#studyBuilder #work .layout>.card{padding:12px}
+#studyBuilder #work .layout>.card:last-child{order:-1}
+.addRow{border-top:1px solid var(--line);padding:16px 6px 0}
+#studyBuilder select,.routeCard select{min-width:0;max-width:100%;font-size:15px;text-overflow:ellipsis}
+#logic>summary{display:none}
+#logic>p{margin:12px 0}
+#flowList h3{margin:24px 0 8px}
+#flowList label,.flowBlock,.routeCard{overflow-wrap:anywhere}
+#flowList label{display:flex;align-items:center;gap:10px;margin-top:9px}
+#flowList label select{flex:1}
+.ruleLine{padding:10px 14px 14px;background:#f2f5fb;border-left:3px solid #6993d9;margin-top:12px}
+.actionsFlow{margin:15px 0}
+.ruleHead{margin-bottom:8px}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:7px}
+#flowList .cond select{width:100%}
+.bad{border-color:#c43922}.badText,#planWarn{color:#a72917}
+#routePanel{margin:22px 0}
+.routeCard p{margin:10px 0;font-size:15px}
+.routeTools{justify-content:space-between;margin:16px 0}
+.routeTools label{min-width:0}
+.routeTools select{display:block;margin-top:5px}
+.scrollTable{overflow:auto}
+.routeCard table{width:100%;border-collapse:collapse;min-width:590px}
+.routeCard td,.routeCard th{padding:12px 8px;font-variant-numeric:tabular-nums;text-align:right;border-bottom:1px solid #dfe4ec}
+.routeCard tr>:first-child{text-align:left;width:48%;max-width:420px;white-space:normal}
+.routeCard td p{font-size:14px;font-weight:400}
+.routeCard summary{cursor:pointer;white-space:normal}
+.strip{display:flex;margin:9px 0 3px;height:7px;background:#dce1ea;border-radius:3px;overflow:hidden}
+.strip span,.legend span:first-child:before{background:#2158c6}
+.strip i,.legend span:nth-child(2):before{background:#cf752a}
+.legend span{display:inline-block;margin-right:18px;font-size:14px}
+.legend span:before{content:'';display:inline-block;background:#dce1ea;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.oneTrace{margin:18px 0}.oneTrace summary{color:#1f51b5;margin-bottom:8px}
+#partIntro:empty{display:none}#partIntro{margin:14px 0;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:720px){.group,.flowBlock,.routeCard{padding:12px}.groupTitle,.unitActions,.addRow{gap:6px}.unitActions{padding-left:0}.unitTop{grid-template-columns:minmax(0,1fr) auto}.unitTop span{display:none}.openUnit b{font-size:15px}#studyBuilder #studyName{font-size:24px}.groupTitle span{width:100%}.groupTitle button,.unitActions button{font-size:13px}.unitActions .link{margin-left:0}.addRow>*{width:100%!important}.buildTabs{gap:15px}.routeTools label{width:100%}#flowList label{display:block}#flowList label select{display:block;width:100%;margin-top:5px}.unit{padding-left:0;padding-right:0}#studyBuilder .topBar button{width:100%}.ruleLine{padding:9px}.groupTitle button:first-of-type{margin-left:0}.routeCard tr>:first-child{width:205px}}
+.unitTop [draggable]{cursor:grab}.unitTop [draggable]:before{content:'⠿';font-size:14px;margin-right:3px}.unitTop [draggable]:hover{color:#154ad6}.editor .unitTop .openUnit small{line-height:1.55}.editor .ruleLine input{min-width:0}#studyBuilder .unitActions button:disabled,#studyBuilder .groupTitle button:disabled{opacity:.42}
 </style><body>
 <nav aria-label="Экраны прототипа"><div id="homeMark"></div><div id="tabs"></div><small>Демо</small></nav><main id="pages"></main>
 <dialog id="dlg"><form id="change" class="stack"><h2 id="dlgTitle"></h2><p id="where"></p><input required id="item" aria-label="Название пункта" maxlength="250"><p id="err" role="alert"></p><div class="flex"><button class="btn">Сохранить</button><button type="button" onclick="el(&quot;dlg&quot;).close()">Отмена</button><button type="button" id="remove" style="color:#ac3030">Удалить</button></div></form></dialog><script>(()=>{var Ee={createDocument:function(e){return new DOMParser().parseFromString(e.trim(),"text/xml")}};var T=Uint8Array,G=Uint16Array,Ar=Uint32Array,Pr=new T([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),jr=new T([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),kr=new T([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),Me=function(r,e){for(var t=new G(31),n=0;n<31;++n)t[n]=e+=1<<r[n-1];for(var o=new Ar(t[30]),n=1;n<30;++n)for(var i=t[n];i<t[n+1];++i)o[i]=i-t[n]<<5|n;return[t,o]},ze=Me(Pr,2),Ne=ze[0],Ur=ze[1];Ne[28]=258,Ur[258]=28;var Ve=Me(jr,0),Tt=Ve[0],Te=Ve[1],_r=new G(32768);for(b=0;b<32768;++b)Q=(b&43690)>>>1|(b&21845)<<1,Q=(Q&52428)>>>2|(Q&13107)<<2,Q=(Q&61680)>>>4|(Q&3855)<<4,_r[b]=((Q&65280)>>>8|(Q&255)<<8)>>>1;var Q,b,J=(function(r,e,t){for(var n=r.length,o=0,i=new G(e);o<n;++o)r[o]&&++i[r[o]-1];var u=new G(e);for(o=0;o<e;++o)u[o]=u[o-1]+i[o-1]<<1;var a;if(t){a=new G(1<<e);var l=15-e;for(o=0;o<n;++o)if(r[o])for(var f=o<<4|r[o],s=e-r[o],c=u[r[o]-1]++<<s,v=c|(1<<s)-1;c<=v;++c)a[_r[c]>>>l]=f}else for(a=new G(n),o=0;o<n;++o)r[o]&&(a[o]=_r[u[r[o]-1]++]>>>15-r[o]);return a}),er=new T(288);for(b=0;b<144;++b)er[b]=8;var b;for(b=144;b<256;++b)er[b]=9;var b;for(b=256;b<280;++b)er[b]=7;var b;for(b=280;b<288;++b)er[b]=8;var b,cr=new T(32);for(b=0;b<32;++b)cr[b]=5;var b,It=J(er,9,0),Ct=J(er,9,1),Dt=J(cr,5,0),Ft=J(cr,5,1),Mr=function(r){for(var e=r[0],t=1;t<r.length;++t)r[t]>e&&(e=r[t]);return e},W=function(r,e,t){var n=e/8|0;return(r[n]|r[n+1]<<8)>>(e&7)&t},zr=function(r,e){var t=e/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(e&7)},Zr=function(r){return(r+7)/8|0},pr=function(r,e,t){(e==null||e<0)&&(e=0),(t==null||t>r.length)&&(t=r.length);var n=new(r.BYTES_PER_ELEMENT==2?G:r.BYTES_PER_ELEMENT==4?Ar:T)(t-e);return n.set(r.subarray(e,t)),n};var Mt=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],B=function(r,e,t){var n=new Error(e||Mt[r]);if(n.code=r,Error.captureStackTrace&&Error.captureStackTrace(n,B),!t)throw n;return n},zt=function(r,e,t){var n=r.length;if(!n||t&&t.f&&!t.l)return e||new T(0);var o=!e||t,i=!t||t.i;t||(t={}),e||(e=new T(n*3));var u=function(Or){var fr=e.length;if(Or>fr){var nr=new T(Math.max(fr*2,Or));nr.set(e),e=nr}},a=t.f||0,l=t.p||0,f=t.b||0,s=t.l,c=t.d,v=t.m,h=t.n,m=n*8;do{if(!s){a=W(r,l,1);var g=W(r,l+1,3);if(l+=3,g)if(g==1)s=Ct,c=Ft,v=9,h=5;else if(g==2){var R=W(r,l,31)+257,D=W(r,l+10,15)+4,F=R+W(r,l+5,31)+1;l+=14;for(var E=new T(F),x=new T(19),p=0;p<D;++p)x[kr[p]]=W(r,l+p*3,7);l+=D*3;for(var P=Mr(x),M=(1<<P)-1,K=J(x,P,1),p=0;p<F;){var O=K[W(r,l,M)];l+=O&15;var y=O>>>4;if(y<16)E[p++]=y;else{var I=0,C=0;for(y==16?(C=3+W(r,l,3),l+=2,I=E[p-1]):y==17?(C=3+W(r,l,7),l+=3):y==18&&(C=11+W(r,l,127),l+=7);C--;)E[p++]=I}}var d=E.subarray(0,R),w=E.subarray(R);v=Mr(d),h=Mr(w),s=J(d,v,1),c=J(w,h,1)}else B(1);else{var y=Zr(l)+4,S=r[y-4]|r[y-3]<<8,A=y+S;if(A>n){i&&B(0);break}o&&u(f+S),e.set(r.subarray(y,A),f),t.b=f+=S,t.p=l=A*8,t.f=a;continue}if(l>m){i&&B(0);break}}o&&u(f+131072);for(var j=(1<<v)-1,z=(1<<h)-1,L=l;;L=l){var I=s[zr(r,l)&j],X=I>>>4;if(l+=I&15,l>m){i&&B(0);break}if(I||B(2),X<256)e[f++]=X;else if(X==256){L=l,s=null;break}else{var k=X-254;if(X>264){var p=X-257,U=Pr[p];k=W(r,l,(1<<U)-1)+Ne[p],l+=U}var q=c[zr(r,l)&z],Z=q>>>4;q||B(3),l+=q&15;var w=Tt[Z];if(Z>3){var U=jr[Z];w+=zr(r,l)&(1<<U)-1,l+=U}if(l>m){i&&B(0);break}o&&u(f+131072);for(var _=f+k;f<_;f+=4)e[f]=e[f-w],e[f+1]=e[f+1-w],e[f+2]=e[f+2-w],e[f+3]=e[f+3-w];f=_}}t.l=s,t.p=L,t.b=f,t.f=a,s&&(a=1,t.m=v,t.d=c,t.n=h)}while(!a);return f==e.length?e:pr(e,0,f)},rr=function(r,e,t){t<<=e&7;var n=e/8|0;r[n]|=t,r[n+1]|=t>>>8},lr=function(r,e,t){t<<=e&7;var n=e/8|0;r[n]|=t,r[n+1]|=t>>>8,r[n+2]|=t>>>16},Nr=function(r,e){for(var t=[],n=0;n<r.length;++n)r[n]&&t.push({s:n,f:r[n]});var o=t.length,i=t.slice();if(!o)return[Gr,0];if(o==1){var u=new T(t[0].s+1);return u[t[0].s]=1,[u,1]}t.sort(function(F,E){return F.f-E.f}),t.push({s:-1,f:25001});var a=t[0],l=t[1],f=0,s=1,c=2;for(t[0]={s:-1,f:a.f+l.f,l:a,r:l};s!=o-1;)a=t[t[f].f<t[c].f?f++:c++],l=t[f!=s&&t[f].f<t[c].f?f++:c++],t[s++]={s:-1,f:a.f+l.f,l:a,r:l};for(var v=i[0].s,n=1;n<o;++n)i[n].s>v&&(v=i[n].s);var h=new G(v+1),m=Rr(t[s-1],h,0);if(m>e){var n=0,g=0,y=m-e,S=1<<y;for(i.sort(function(E,x){return h[x.s]-h[E.s]||E.f-x.f});n<o;++n){var A=i[n].s;if(h[A]>e)g+=S-(1<<m-h[A]),h[A]=e;else break}for(g>>>=y;g>0;){var R=i[n].s;h[R]<e?g-=1<<e-h[R]++-1:++n}for(;n>=0&&g;--n){var D=i[n].s;h[D]==e&&(--h[D],++g)}m=e}return[new T(h),m]},Rr=function(r,e,t){return r.s==-1?Math.max(Rr(r.l,e,t+1),Rr(r.r,e,t+1)):e[r.s]=t},Ie=function(r){for(var e=r.length;e&&!r[--e];);for(var t=new G(++e),n=0,o=r[0],i=1,u=function(l){t[n++]=l},a=1;a<=e;++a)if(r[a]==o&&a!=e)++i;else{if(!o&&i>2){for(;i>138;i-=138)u(32754);i>2&&(u(i>10?i-11<<5|28690:i-3<<5|12305),i=0)}else if(i>3){for(u(o),--i;i>6;i-=6)u(8304);i>2&&(u(i-3<<5|8208),i=0)}for(;i--;)u(o);i=1,o=r[a]}return[t.subarray(0,n),e]},sr=function(r,e){for(var t=0,n=0;n<e.length;++n)t+=r[n]*e[n];return t},Br=function(r,e,t){var n=t.length,o=Zr(e+2);r[o]=n&255,r[o+1]=n>>>8,r[o+2]=r[o]^255,r[o+3]=r[o+1]^255;for(var i=0;i<n;++i)r[o+i+4]=t[i];return(o+4+n)*8},Ce=function(r,e,t,n,o,i,u,a,l,f,s){rr(e,s++,t),++o[256];for(var c=Nr(o,15),v=c[0],h=c[1],m=Nr(i,15),g=m[0],y=m[1],S=Ie(v),A=S[0],R=S[1],D=Ie(g),F=D[0],E=D[1],x=new G(19),p=0;p<A.length;++p)x[A[p]&31]++;for(var p=0;p<F.length;++p)x[F[p]&31]++;for(var P=Nr(x,7),M=P[0],K=P[1],O=19;O>4&&!M[kr[O-1]];--O);var I=f+5<<3,C=sr(o,er)+sr(i,cr)+u,d=sr(o,v)+sr(i,g)+u+14+3*O+sr(x,M)+(2*x[16]+3*x[17]+7*x[18]);if(I<=C&&I<=d)return Br(e,s,r.subarray(l,l+f));var w,j,z,L;if(rr(e,s,1+(d<C)),s+=2,d<C){w=J(v,h,0),j=v,z=J(g,y,0),L=g;var X=J(M,K,0);rr(e,s,R-257),rr(e,s+5,E-1),rr(e,s+10,O-4),s+=14;for(var p=0;p<O;++p)rr(e,s+3*p,M[kr[p]]);s+=3*O;for(var k=[A,F],U=0;U<2;++U)for(var q=k[U],p=0;p<q.length;++p){var Z=q[p]&31;rr(e,s,X[Z]),s+=M[Z],Z>15&&(rr(e,s,q[p]>>>5&127),s+=q[p]>>>12)}}else w=It,j=er,z=Dt,L=cr;for(var p=0;p<a;++p)if(n[p]>255){var Z=n[p]>>>18&31;lr(e,s,w[Z+257]),s+=j[Z+257],Z>7&&(rr(e,s,n[p]>>>23&31),s+=Pr[Z]);var _=n[p]&31;lr(e,s,z[_]),s+=L[_],_>3&&(lr(e,s,n[p]>>>5&8191),s+=jr[_])}else lr(e,s,w[n[p]]),s+=j[n[p]];return lr(e,s,w[256]),s+j[256]},Nt=new Ar([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),Gr=new T(0),Vt=function(r,e,t,n,o,i){var u=r.length,a=new T(n+u+5*(1+Math.ceil(u/7e3))+o),l=a.subarray(n,a.length-o),f=0;if(!e||u<8)for(var s=0;s<=u;s+=65535){var c=s+65535;c>=u&&(l[f>>3]=i),f=Br(l,f+1,r.subarray(s,c))}else{for(var v=Nt[e-1],h=v>>>13,m=v&8191,g=(1<<t)-1,y=new G(32768),S=new G(g+1),A=Math.ceil(t/3),R=2*A,D=function(Fr){return(r[Fr]^r[Fr+1]<<A^r[Fr+2]<<R)&g},F=new Ar(25e3),E=new G(288),x=new G(32),p=0,P=0,s=0,M=0,K=0,O=0;s<u;++s){var I=D(s),C=s&32767,d=S[I];if(y[C]=d,S[I]=C,K<=s){var w=u-s;if((p>7e3||M>24576)&&w>423){f=Ce(r,l,0,F,E,x,P,M,O,s-O,f),M=p=P=0,O=s;for(var j=0;j<286;++j)E[j]=0;for(var j=0;j<30;++j)x[j]=0}var z=2,L=0,X=m,k=C-d&32767;if(w>2&&I==D(s-k))for(var U=Math.min(h,w)-1,q=Math.min(32767,s),Z=Math.min(258,w);k<=q&&--X&&C!=d;){if(r[s+z]==r[s+z-k]){for(var _=0;_<Z&&r[s+_]==r[s+_-k];++_);if(_>z){if(z=_,L=k,_>U)break;for(var Or=Math.min(k,_-2),fr=0,j=0;j<Or;++j){var nr=s-k+j+32768&32767,Et=y[nr],Ae=nr-Et+32768&32767;Ae>fr&&(fr=Ae,d=nr)}}}C=d,d=y[C],k+=C-d+32768&32767}if(L){F[M++]=268435456|Ur[z]<<18|Te[L];var Pe=Ur[z]&31,je=Te[L]&31;P+=Pr[Pe]+jr[je],++E[257+Pe],++x[je],K=s+z,++p}else F[M++]=r[s],++E[r[s]]}}f=Ce(r,l,i,F,E,x,P,M,O,s-O,f),!i&&f&7&&(f=Br(l,f+1,Gr))}return pr(a,0,n+Zr(f)+o)},kt=(function(){for(var r=new Int32Array(256),e=0;e<256;++e){for(var t=e,n=9;--n;)t=(t&1&&-306674912)^t>>>1;r[e]=t}return r})(),Ut=function(){var r=-1;return{p:function(e){for(var t=r,n=0;n<e.length;++n)t=kt[t&255^e[n]]^t>>>8;r=t},d:function(){return~r}}};var _t=function(r,e,t,n,o){return Vt(r,e.level==null?6:e.level,e.mem==null?Math.ceil(Math.max(8,Math.min(13,Math.log(r.length)))*1.5):12+e.mem,t,n,!o)},ke=function(r,e){var t={};for(var n in r)t[n]=r[n];for(var n in e)t[n]=e[n];return t};var Y=function(r,e){return r[e]|r[e+1]<<8},H=function(r,e){return(r[e]|r[e+1]<<8|r[e+2]<<16|r[e+3]<<24)>>>0},Vr=function(r,e){return H(r,e)+H(r,e+4)*4294967296},N=function(r,e,t){for(;t;++e)r[e]=t,t>>>=8};function Rt(r,e){return _t(r,e||{},0,0)}function Bt(r,e){return zt(r,e)}var Ue=function(r,e,t,n){for(var o in r){var i=r[o],u=e+o,a=n;Array.isArray(i)&&(a=ke(n,i[1]),i=i[0]),i instanceof T?t[u]=[i,a]:(t[u+="/"]=[new T(0),a],Ue(i,u,t,n))}},De=typeof TextEncoder<"u"&&new TextEncoder,Lr=typeof TextDecoder<"u"&&new TextDecoder,Lt=0;try{Lr.decode(Gr,{stream:!0}),Lt=1}catch{}var Xt=function(r){for(var e="",t=0;;){var n=r[t++],o=(n>127)+(n>223)+(n>239);if(t+o>r.length)return[e,pr(r,t-1)];o?o==3?(n=((n&15)<<18|(r[t++]&63)<<12|(r[t++]&63)<<6|r[t++]&63)-65536,e+=String.fromCharCode(55296|n>>10,56320|n&1023)):o&1?e+=String.fromCharCode((n&31)<<6|r[t++]&63):e+=String.fromCharCode((n&15)<<12|(r[t++]&63)<<6|r[t++]&63):e+=String.fromCharCode(n)}};function xr(r,e){if(e){for(var t=new T(r.length),n=0;n<r.length;++n)t[n]=r.charCodeAt(n);return t}if(De)return De.encode(r);for(var o=r.length,i=new T(r.length+(r.length>>1)),u=0,a=function(s){i[u++]=s},n=0;n<o;++n){if(u+5>i.length){var l=new T(u+8+(o-n<<1));l.set(i),i=l}var f=r.charCodeAt(n);f<128||e?a(f):f<2048?(a(192|f>>6),a(128|f&63)):f>55295&&f<57344?(f=65536+(f&1047552)|r.charCodeAt(++n)&1023,a(240|f>>18),a(128|f>>12&63),a(128|f>>6&63),a(128|f&63)):(a(224|f>>12),a(128|f>>6&63),a(128|f&63))}return pr(i,0,u)}function Kr(r,e){if(e){for(var t="",n=0;n<r.length;n+=16384)t+=String.fromCharCode.apply(null,r.subarray(n,n+16384));return t}else{if(Lr)return Lr.decode(r);var o=Xt(r),i=o[0],u=o[1];return u.length&&B(8),i}}var Zt=function(r,e){return e+30+Y(r,e+26)+Y(r,e+28)},Gt=function(r,e,t){var n=Y(r,e+28),o=Y(r,e+30),i=Kr(r.subarray(e+46,e+46+n),!(Y(r,e+8)&2048)),u=e+46+n,a=H(r,e+20),l=t&&a==4294967295?Kt(r,u,o):[a,H(r,e+24),H(r,e+42)],f=l[0],s=l[1],c=l[2];return[Y(r,e+10),f,s,i,u+o+Y(r,e+32),c]},Kt=function(r,e,t){for(var n=e+t;Y(r,e)!=1;e+=4+Y(r,e+2))e+4>n&&B(13);return[Vr(r,e+12),Vr(r,e+4),Vr(r,e+20)]},Xr=function(r){var e=0;if(r)for(var t in r){var n=r[t].length;n>65535&&B(9),e+=n+4}return e},Fe=function(r,e,t,n,o,i,u,a){var l=n.length,f=t.extra,s=a&&a.length,c=Xr(f);N(r,e,u!=null?33639248:67324752),e+=4,u!=null&&(r[e++]=20,r[e++]=t.os),r[e]=20,e+=2,r[e++]=t.flag<<1|(i<0&&8),r[e++]=o&&8,r[e++]=t.compression&255,r[e++]=t.compression>>8;var v=new Date(t.mtime==null?Date.now():t.mtime),h=v.getFullYear()-1980;if((h<0||h>119)&&B(10),N(r,e,h<<25|v.getMonth()+1<<21|v.getDate()<<16|v.getHours()<<11|v.getMinutes()<<5|v.getSeconds()>>>1),e+=4,i!=-1&&(N(r,e,t.crc),N(r,e+4,i<0?-i-2:i),N(r,e+8,t.size)),N(r,e+12,l),N(r,e+14,c),e+=16,u!=null&&(N(r,e,s),N(r,e+6,t.attrs),N(r,e+10,u),e+=14),r.set(n,e),e+=l,c)for(var m in f){var g=f[m],y=g.length;N(r,e,+m),N(r,e+2,y),r.set(g,e+4),e+=4+y}return s&&(r.set(a,e),e+=s),e},Wt=function(r,e,t,n,o){N(r,e,101010256),N(r,e+8,t),N(r,e+10,t),N(r,e+12,n),N(r,e+16,o)};function _e(r,e){e||(e={});var t={},n=[];Ue(r,"",t,e);var o=0,i=0;for(var u in t){var a=t[u],l=a[0],f=a[1],s=f.level==0?0:8,c=xr(u),v=c.length,h=f.comment,m=h&&xr(h),g=m&&m.length,y=Xr(f.extra);v>65535&&B(11);var S=s?Rt(l,f):l,A=S.length,R=Ut();R.p(l),n.push(ke(f,{size:l.length,crc:R.d(),c:S,f:c,m,u:v!=u.length||m&&h.length!=g,o,compression:s})),o+=30+v+y+A,i+=76+2*(v+y)+(g||0)+A}for(var D=new T(i+22),F=o,E=i-o,x=0;x<n.length;++x){var c=n[x];Fe(D,c.o,c,c.f,c.u,c.c.length);var p=30+c.f.length+Xr(c.extra);D.set(c.c,c.o+p),Fe(D,o,c,c.f,c.u,c.c.length,c.o,c.m),o+=16+p+(c.m?c.m.length:0)}return Wt(D,o,n.length,E,F),D}function Re(r,e){for(var t={},n=r.length-22;H(r,n)!=101010256;--n)(!n||r.length-n>65558)&&B(13);var o=Y(r,n+8);if(!o)return{};var i=H(r,n+16),u=i==4294967295||o==65535;if(u){var a=H(r,n-12);u=H(r,a)==101075792,u&&(o=H(r,a+32),i=H(r,a+48))}for(var l=e&&e.filter,f=0;f<o;++f){var s=Gt(r,i,u),c=s[0],v=s[1],h=s[2],m=s[3],g=s[4],y=s[5],S=Zt(r,y);i=g,(!l||l({name:m,size:v,originalSize:h,compression:c}))&&(c?c==8?t[m]=Bt(r.subarray(S,S+v),new T(h)):B(14,"unknown compression type "+c):t[m]=pr(r,S,S+v))}return t}function Hr(r){return r instanceof File||r instanceof Blob?r.arrayBuffer().then(Wr):Wr(r)}function Wr(r){var e=new Uint8Array(r),t=Re(e);return Promise.resolve(Ht(t))}function Ht(r){for(var e=[],t=0,n=Object.keys(r);t<n.length;t++){var o=n[t];e[o]=Kr(r[o])}return e}function $(r,e){for(var t=0;t<r.childNodes.length;){var n=r.childNodes[t];if(n.nodeType===1&&tr(n)===e)return n;t++}}function or(r,e){for(var t=[],n=0;n<r.childNodes.length;){var o=r.childNodes[n];o.nodeType===1&&tr(o)===e&&t.push(o),n++}return t}function vr(r,e,t){for(var n=0;n<r.childNodes.length;){var o=r.childNodes[n];e?o.nodeType===1&&tr(o)===e&&t(o,n):t(o,n),n++}}function Be(r,e,t){var n=[];return vr(r,e,function(o,i){n.push(t(o,i))}),n}var $t=/.+\:/;function tr(r){return r.tagName.replace($t,"")}function $r(r){if(r.nodeType!==1)return r.textContent;for(var e="<"+tr(r),t=0;t<r.attributes.length;)e+=" "+r.attributes[t].name+'="'+r.attributes[t].value+'"',t++;e+=">";for(var n=0;n<r.childNodes.length;)e+=$r(r.childNodes[n]),n++;return e+="</"+tr(r)+">",e}function Le(r){var e=r.documentElement,t=$(e,"sheetData"),n=[];return vr(t,"row",function(o){vr(o,"c",function(i){n.push(i)})}),n}function Xe(r,e){return $(e,"v")}function Ze(r,e){if(e.firstChild&&tr(e.firstChild)==="is"&&e.firstChild.firstChild&&tr(e.firstChild.firstChild)==="t")return e.firstChild.firstChild.textContent}function Ge(r){var e=r.documentElement,t=$(e,"dimension");if(t)return t.getAttribute("ref")}function Ke(r){var e=r.documentElement,t=$(e,"cellStyleXfs");return t?or(t,"xf"):[]}function We(r){var e=r.documentElement,t=$(e,"cellXfs");return t?or(t,"xf"):[]}function He(r){var e=r.documentElement,t=[],n=$(e,"numFmts");return n?or(n,"numFmt"):[]}function $e(r){var e=r.documentElement;return Be(e,"si",function(t){var n=$(t,"t");if(n)return n.textContent;var o="";return vr(t,"r",function(i){o+=$(i,"t").textContent}),o})}function qe(r){var e=r.documentElement;return $(e,"workbookPr")}function Ye(r){var e=r.documentElement;return or(e,"Relationship")}function Je(r){var e=r.documentElement,t=$(e,"sheets");return or(t,"sheet")}function qr(r,e){var t=e.createDocument(r),n={},o=qe(t);o&&o.getAttribute("date1904")==="1"&&(n.epoch1904=!0),n.sheets=[];var i=function(a){a.getAttribute("name")&&n.sheets.push({id:a.getAttribute("sheetId"),name:a.getAttribute("name"),relationId:a.getAttribute("r:id")})};return Je(t).forEach(i),n}function Jr(r,e){var t=e.createDocument(r),n={sheets:{},sharedStrings:void 0,styles:void 0},o=function(u){var a=u.getAttribute("Target"),l=u.getAttribute("Type");switch(l){case"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles":n.styles=Yr(a);break;case"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings":n.sharedStrings=Yr(a);break;case"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet":n.sheets[u.getAttribute("Id")]=Yr(a);break}};return Ye(t).forEach(o),n}function Yr(r){return r[0]==="/"?r.slice(1):"xl/"+r}function hr(r){"@babel/helpers - typeof";return hr=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(e){return typeof e}:function(e){return e&&typeof Symbol=="function"&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},hr(r)}function Qe(r,e){var t=Object.keys(r);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(r);e&&(n=n.filter(function(o){return Object.getOwnPropertyDescriptor(r,o).enumerable})),t.push.apply(t,n)}return t}function rt(r){for(var e=1;e<arguments.length;e++){var t=arguments[e]!=null?arguments[e]:{};e%2?Qe(Object(t),!0).forEach(function(n){qt(r,n,t[n])}):Object.getOwnPropertyDescriptors?Object.defineProperties(r,Object.getOwnPropertyDescriptors(t)):Qe(Object(t)).forEach(function(n){Object.defineProperty(r,n,Object.getOwnPropertyDescriptor(t,n))})}return r}function qt(r,e,t){return e=Yt(e),e in r?Object.defineProperty(r,e,{value:t,enumerable:!0,configurable:!0,writable:!0}):r[e]=t,r}function Yt(r){var e=Jt(r,"string");return hr(e)==="symbol"?e:String(e)}function Jt(r,e){if(hr(r)!=="object"||r===null)return r;var t=r[Symbol.toPrimitive];if(t!==void 0){var n=t.call(r,e||"default");if(hr(n)!=="object")return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(r)}function re(r,e){if(!r)return{};var t=e.createDocument(r),n=Ke(t).map(Qr),o=He(t).map(Qt).reduce(function(u,a){return u[a.id]=a,u},[]),i=function(a){return a.hasAttribute("xfId")?rt(rt({},n[a.xfId]),Qr(a,o)):Qr(a,o)};return We(t).map(i)}function Qt(r){return{id:r.getAttribute("numFmtId"),template:r.getAttribute("formatCode")}}function Qr(r,e){var t={};if(r.hasAttribute("numFmtId")){var n=r.getAttribute("numFmtId");e[n]?t.numberFormat=e[n]:t.numberFormat={id:n}}return t}function ee(r,e){return r?$e(e.createDocument(r)):[]}function mr(r,e){e&&e.epoch1904&&(r+=1462);var t=70*365+19,n=3600*1e3;return new Date(Math.round((r-t)*24*n))}function rn(r,e){var t=typeof Symbol<"u"&&r[Symbol.iterator]||r["@@iterator"];if(t)return(t=t.call(r)).next.bind(t);if(Array.isArray(r)||(t=en(r))||e&&r&&typeof r.length=="number"){t&&(r=t);var n=0;return function(){return n>=r.length?{done:!0}:{done:!1,value:r[n++]}}}throw new TypeError(`Invalid attempt to iterate non-iterable instance.
@@ -70,18 +141,21 @@ const titles=['Поиск в дереве навигации','Карточна�
 const screens=[
 `<div class="wrap"><div class="card login"><div class="art">${logo}<h1 class="hero">Легко ли найти<br>нужное <em>на сайте?</em></h1><p>Попробуйте на примере интернет-магазина.</p><div class="poster"><div>Каталог</div><div>Для дома</div><div>Освещение <b>✓</b></div></div></div><div class="form"><h2>С чего начать?</h2><p>Загрузите меню сайта или посмотрите, как люди искали чек в учебном примере.</p>${button(2,'Открыть конструктор '+arrow)}${button(4,'Посмотреть аналитику','btn light')}<small>Обновление страницы удалит пробные ответы и правки.</small></div></div></div>`,
 head+`<div class="wrap stack"><h1>Исследования</h1><article class="card home"><div><h2>Навигация магазина</h2><p>4 типа заданий · 120 учебных прохождений</p></div><div class="flex">${button(2,'Изменить','btn light')}<button class="btn" onclick="el('sourceData').value='demo';reportType=0;go(4)">Аналитика</button></div></article><article class="card home"><div><h2>Своя структура</h2><p>Загрузите Excel или вставьте меню из документа.</p></div><button class="btn light" onclick="blank()">Начать с нуля</button></article></div>`,
-head+`<div class="editor"><div class="flex spread"><h1>Конструктор</h1><button class="btn light" onclick="runAll()">Пройти выбранные задания</button></div><fieldset class="devices"><legend>Устройства участников</legend><label><input id="device0" type="checkbox" checked>С компьютера</label><label><input id="device1" type="checkbox" checked>С телефона</label><label><input id="device2" type="checkbox" checked>С планшета</label></fieldset><div class="switch" id="types"></div><p class="tip" id="notice" role="alert"></p><div id="treeEditor"><div class="flex spread"><label><input id="with0" type="checkbox" checked>Включить в исследование</label><div class="flex"><label for="example">Пример</label><select id="example"><option value="shop">Магазин · чек</option><option value="museum">Собор · покупка билета</option><option value="prices">Собор · стоимость билета</option><option value="pharmacy">Аптека · 258 пунктов</option></select><button class="btn light" onclick="sample()">Открыть</button></div></div>
+head+`<div class="editor" id="studyBuilder"><div class="workspace"><div class="topBar"><h1>Конструктор</h1><button class="btn" onclick="runAll()">Пройти исследование →</button></div><div class="project"><input id="studyName" aria-label="Название исследования" placeholder="Название исследования" value="Навигация магазина"><textarea rows="1" id="studyDesc" aria-label="Вводная инструкция" placeholder="Вводная инструкция для участника"></textarea></div><fieldset class="devices"><legend>Устройства участников</legend><label><input id="device0" type="checkbox" checked>С компьютера</label><label><input id="device1" type="checkbox" checked>С телефона</label><label><input id="device2" type="checkbox" checked>С планшета</label></fieldset><div class="buildTabs"><button id="buildMode" onclick="stash();renderStudy()">Задания</button><button id="logicMode" onclick="logicOpen()">Переходы</button></div>
+<p role="alert" class="badText" id="notice"></p>
+<div id="composer"></div><details id="logic" hidden><summary>Переходы</summary><p>После ответа действует первое подходящее правило сверху. Если задание скрыто, участник перейдёт к следующему видимому.</p>
+<div class="flex"><button class="link" id="ruleExample" onclick="setExample()">Применить пример магазина</button><button class="link" onclick="if(confirm('Убрать все переходы и условия показа?')){policy={};logicDraw()}">Сбросить правила</button></div><p id="planWarn" role="alert"></p><div id="flowList"></div></details><div hidden id="parking"><div id="work"><div class="switch" id="types"></div><div id="treeEditor"><div class="flex spread"><label><input id="with0" type="checkbox" checked>Включить в исследование</label><div class="flex"><label for="example">Пример</label><select id="example"><option value="shop">Магазин · чек</option><option value="museum">Собор · покупка билета</option><option value="prices">Собор · стоимость билета</option><option value="pharmacy">Аптека · 258 пунктов</option></select><button class="btn light" onclick="sample()">Открыть</button></div></div>
 <div class="layout"><article class="card stack"><div class="flex spread"><h2>Меню сайта</h2><small id="stats"></small></div>
 <div class="flex modes" id="modes"><button onclick="mode(0)">По пунктам</button><button onclick="mode(1)">Вставить список</button><button onclick="mode(2)">Загрузить файл</button></div>
 <div class="box" id="pane"></div><div role="alert" id="msg"></div>
 <div class="flex spread"><button class="link" onclick="edit(-1,'add')">＋ Новый раздел</button><button class="link" id="undo" onclick="restore()">Отменить правку</button><button class="link" onclick="collapse()">Свернуть всё</button></div>
 <input class="menuSearch" type="search" id="filter" placeholder="Найти пункт в дереве" aria-label="Найти пункт в дереве" oninput="draw()">
 <div id="list"></div></article>
-<article class="card stack"><div class="flex"><select aria-label="Задание поиска" id="searchSelect" onchange="captureSearch();selectSearch(+this.value)"></select><button class="link" onclick="addSearch()">＋ Добавить задание</button><button class="link" id="upSearch" onclick="reorderSearch()">Выше</button><button class="link" id="delSearch" onclick="if(confirm('Удалить задание?')){searches.splice(activeSearch,1);selectSearch(0)}">Удалить</button></div><h2><label for="task">Заголовок задания</label></h2><textarea id="task" placeholder="Опишите ситуацию своими словами"></textarea><div id="intro0"></div><b>Ожидаемый ответ</b><div id="answer"></div><button id="showGoal" class="link" onclick="focusGoal()">Найти ответ в дереве</button><button class="btn" id="try" onclick="start()">Посмотреть задание ${arrow}</button>
+<article class="card stack"><h2><label for="task">Заголовок задания</label></h2><textarea id="task" placeholder="Опишите ситуацию своими словами"></textarea><div id="intro0"></div><b>Ожидаемый ответ</b><div id="answer"></div><button id="showGoal" class="link" onclick="focusGoal()">Найти ответ в дереве</button><button class="btn" id="try" onclick="start()">Посмотреть задание ${arrow}</button>
 <details><summary>Как задать структуру меню?</summary><p class="sub">«+» добавляет подпункт. «•••» позволяет переименовать или удалить ветку. Для Excel укажите один пункт в строке. Столбец A — первый уровень, B — второй и так далее. Заголовки не нужны.</p><button class="link" onclick="download('xlsx')">Скачать пример Excel</button></details>
-<div id="saveTree" class="stack"><b>Скачать меню</b><div class="flex"><button class="btn light" onclick="exportMenu(0)">Excel</button><button class="btn light" onclick="exportMenu(1)">Текст</button><button class="link" onclick="exportMenu(2)">Скопировать список</button></div><textarea hidden readonly class="mono" id="copyArea"></textarea><small id="copyInfo">Для чата с нейросетью скопируйте список с отступами.</small></div></article></div></div><div id="other"></div></div>`,
-`<div class="small"><article class="card"><div class="flex spread"><small id="progress"></small><button class="link" id="exitPreview" onclick="if(confirm(&quot;Выйти из просмотра? Незавершённое прохождение не сохранится.&quot;))go(2)">Выйти из демо</button></div><h1 id="question"></h1><div id="extraCopy"></div><div id="choices"></div><div class="foot"><button class="link" id="skip" onclick="record({skip:true})">Пропустить задание</button><button class="btn" id="next" onclick="nextOther()">Далее</button></div></article></div>`,
-head+`<div class="editor report"><div class="flex spread"><h1>Аналитика</h1><select id="sourceData" aria-label="Источник данных" onchange="report()"><option value="demo">Магазин · 120 учебных прохождений</option><option value="mine">Мои пробные ответы</option></select></div><div class="switch" id="sections"></div><div id="analysis"></div></div>`,
+<div id="saveTree" class="stack"><b>Скачать меню</b><div class="flex"><button class="btn light" onclick="exportMenu(0)">Excel</button><button class="btn light" onclick="exportMenu(1)">Текст</button><button class="link" onclick="exportMenu(2)">Скопировать список</button></div><textarea hidden readonly class="mono" id="copyArea"></textarea><small id="copyInfo">Для чата с нейросетью скопируйте список с отступами.</small></div></article></div></div><div id="other"></div></div></div></div></div>`,
+`<div class="small"><article class="card"><div class="flex spread"><small id="progress"></small><button class="link" id="exitPreview" onclick="if(confirm(&quot;Выйти из просмотра? Незавершённое прохождение не сохранится.&quot;))go(2)">Выйти из демо</button></div><div id="partIntro"></div><h1 id="question"></h1><div id="extraCopy"></div><div id="choices"></div><div class="foot"><button class="link" id="skip" onclick="record({skip:true})">Пропустить задание</button><button class="btn" id="next" onclick="nextOther()">Далее</button></div></article></div>`,
+head+`<div class="editor report"><div class="flex spread"><h1>Аналитика</h1><select id="sourceData" aria-label="Источник данных" onchange="report()"><option value="demo">Магазин · 120 учебных прохождений</option><option value="routes">Магазин · пример с переходами</option><option value="mine">Мои пробные ответы</option></select></div><div id="routePanel"></div><div class="switch" id="sections"></div><div id="analysis"></div></div>`,
 `<div class="small"><article class="card done"><h2>Спасибо за участие!</h2><p>Пробные ответы доступны до обновления страницы.</p><div class="flex" style="justify-content:center">${button(4,'Посмотреть ответы')}${button(2,'В конструктор','btn light')}</div></article></div>`]
 document.getElementById('pages').innerHTML=screens.map(s=>'<section>'+s+'</section>').join('')
 const el=id=>document.getElementById(id)
@@ -160,7 +234,7 @@ function load(data,a=null){
  if(rows.length&&dirty&&!confirm('Заменить текущее дерево? Пунктов в новом меню — '+next.length+'. Последнюю замену можно отменить.'))return
  if(rows.length)snapshot()
  rows=next;indexRows();target=-1
- if(a){if(searches.length<2){el('sub0').value='';el('copy0').textContent=''}el('task').value=a.q;target=rows.findIndex((r,i)=>JSON.stringify(path(i))===JSON.stringify(a.path))}
+ if(a){el('sub0').value='';el('copy0').textContent='';el('task').value=a.q;target=rows.findIndex((r,i)=>JSON.stringify(path(i))===JSON.stringify(a.path))}
  dirty=!a;mode(0);collapse();if(target>=0)focusGoal();return true
 }
 function sample(){const name=el('example').value;if(load(examples[name].rows,examples[name]))selected=name;else el("example").value=selected}
@@ -361,46 +435,313 @@ function showCopy(){
  const r=current.rich
  el('extraCopy').innerHTML=r? (r.sub?'<h2>'+esc(r.sub)+'</h2>':'')+r.body:''
 }
-let searches=[],activeSearch=0
-function captureSearch(){
- searches[activeSearch]={q:el('task').value,expected:target<0?null:path(target),rich:copyConfig(0)}
+let seq=0,plan=[],policy={},runPlan=[],runPolicy={},ledger=[],trace=[],sampleTrace=[],sampleRows=[],routeSource='',routeGroup='',routeValue='',flowActive=false
+const actions={answered:'Ответили',skip:'Пропустили',match:'Выбрали ожидаемый пункт',miss:'Выбрали другой пункт',back:'Возвращались назад',item:'Подтвердили пункт',full:'Разложили все карточки',partial:'Остались карточки без группы',has:'Выбрали вариант',lacks:'Не выбрали вариант',contains:'В тексте есть',absent:'В тексте нет'}
+const tests=[['match','miss','back','item'],['full','partial'],['has','lacks'],['contains','absent']]
+const allOps=x=>[...tests[x.i],'answered',...(x.i===2&&!x.optional?[]:['skip'])]
+function available(x){
+ if(x.i!==0)return x.opts||[]
+ let stack=[];return x.tree.map(([d,label])=>{stack.length=d;stack.push(label);return JSON.stringify(stack)})
 }
-function searchMenu(){
- el('searchSelect').innerHTML=Array.from({length:Math.max(1,searches.length)},(_,i)=>'<option value="'+i+'">Задание '+(i+1)+'</option>').join('')
- el('searchSelect').value=activeSearch
- el('delSearch').disabled=searches.length<2
- el('upSearch').disabled=!activeSearch
+const testValue=op=>['item','has','lacks','contains','absent'].includes(op)
+const valText=(op,v)=>op==='item'&&v?JSON.parse(v).join(' → '):v
+const makeRule=x=>({src:x.uid,op:allOps(x)[0],value:available(x)[0]||'',to:'end'})
+const initial=()=>({gate:null,rules:[],otherwise:'next'})
+function optsHtml(pairs,value){
+ const valid=pairs.some(([id])=>id===value)
+ return (valid?'':'<option selected disabled>Выберите заново</option>')+pairs.map(([id,n])=>'<option value="'+esc(id)+'" '+(id===value?'selected':'')+'>'+esc(n)+'</option>').join('')
 }
-function selectSearch(i){
- activeSearch=i
- const saved=searches[i]
- el('task').value=saved.q;el('sub0').value=saved.rich.sub;el('copy0').innerHTML=saved.rich.body
- target=rows.findIndex((_,k)=>JSON.stringify(path(k))===JSON.stringify(saved.expected))
- searchMenu();draw();if(target>=0)focusGoal()
-}
-function addSearch(){
- captureSearch();searches.push({q:'',expected:null,rich:{sub:'',body:''}});dirty=true
- selectSearch(searches.length-1);el('task').focus()
-}
-function reorderSearch(){
- captureSearch();let j=activeSearch;[searches[j-1],searches[j]]=[searches[j],searches[j-1]];selectSearch(j-1)
-}
-function searchBatch(){
- captureSearch()
- return searches.map(({q,expected,rich},k)=>{
- if(!clean(q)||!expected||!rows.some((_,i)=>JSON.stringify(path(i))===JSON.stringify(expected))){
- selectSearch(k);fail('Проверьте заголовок и ожидаемый ответ задания '+(k+1)+'.')
+function caption(x,j){return (j+1)+'. '+(clean(x.q)||titles[x.i])}
+function sectionTargets(items,j){
+ let taken=new Set(items.slice(0,j+1).map(x=>x.group)),out=[]
+ for(let b of items.slice(j+1)){
+ if(!taken.has(b.group)){out.push(['section-'+b.sectionId,'Раздел «'+(b.sectionName||'Без названия')+'»']);taken.add(b.group)}
  }
- return {i:0,q:clean(q),expected,rich,step:k,version:JSON.stringify(rows)}
+ return out
+}
+function validation(items){
+ for(let [j,x] of items.entries()){
+ let p=policy[x.uid]||initial()
+ let targets=['end','next',...sectionTargets(items,j).map(x=>x[0]),...items.slice(j+1).map(t=>t.uid)]
+ if(!targets.includes(p.otherwise))return j
+ for(let r of [p.gate,...p.rules].filter(Boolean)){
+ let src=(p.gate===r?items.slice(0,j):items.slice(0,j+1)).find(t=>t.uid===r.src)
+ if(!src||!allOps(src).includes(r.op)||!targets.includes(r.to))return j
+ if(testValue(r.op)&&(!clean(r.value)||src.i!==3&&!available(src).includes(r.value)))return j
+ }
+ }
+ return -1
+}
+function logicDraw(){
+ if(!el('logic').open)return
+ plan=listBlocks()
+ const bad=validation(plan)
+ el('planWarn').textContent=bad>=0?'Шаг '+(bad+1)+'. Проверьте условие или переход. Задание могло переместиться или измениться.':!plan.length?'Включите хотя бы одно задание.':''
+ el('flowList').innerHTML=plan.map((x,j)=>{
+ const p=policy[x.uid]??=initial(),second=j<plan.length-1
+ const dest=(to,code)=>'<select aria-label="Куда перейти" onchange="'+code+';logicDraw()">'+optsHtml([['next',second?'Дальше по порядку':'Завершить по порядку'],...sectionTargets(plan,j),...plan.slice(j+1).map((t,k)=>[t.uid,caption(t,j+1+k)]),['end','Завершить исследование']],to)+'</select>'
+ const ref='policy[plan['+j+'].uid]'
+ function row(r,k){
+ const g=k<0,field=ref+(g?'.gate':'.rules['+k+']'),src=plan.find(b=>b.uid===r.src),id=j+','+k
+ let value=''
+ if(src&&testValue(r.op))value=src.i===3?'<input type="text" aria-label="Текст для сравнения" placeholder="Слово или фраза" value="'+esc(r.value)+'" oninput="'+field+'.value=this.value" onchange="logicDraw()">':'<select aria-label="Значение" onchange="'+field+'.value=this.value;logicDraw()">'+optsHtml(available(src).map(v=>[v,valText(r.op,v)]),r.value)+'</select>'
+ return '<div class="ruleLine"><div class="ruleHead">'+(g?'<select aria-label="Видимость" onchange="'+field+'.hide=this.value===&quot;hide&quot;"><option value="show">Показать, если</option><option value="hide" '+(r.hide?'selected':'')+'>Скрыть, если</option></select>':'<b>Правило '+(k+1)+'</b>')+(k>0?'<button class="link" onclick="raiseRule('+id+')">Выше</button>':'')+'<button class="link" onclick="'+(g?ref+'.gate=null':ref+'.rules.splice('+k+',1)')+';logicDraw()">Удалить</button></div><div class="cond"><select aria-label="Ответ на задание" onchange="changeOrigin('+id+',this.value)">'+optsHtml(plan.slice(0,g?j:j+1).map((t,h)=>[t.uid,h===j?'Это задание':caption(t,h)]),r.src)+'</select><select aria-label="Условие" onchange="setOp('+id+',this.value)">'+optsHtml((src?allOps(src):[]).map(o=>[o,actions[o]]),r.op)+'</select>'+value+'</div>'+(g?'':'<label>Перейти к '+dest(r.to,field+'.to=this.value')+'</label>')+'</div>'
+ }
+ return (j===0||x.group!==plan[j-1].group?'<h3>'+esc(x.sectionName)+'</h3>':'')+'<div class="flowBlock '+(bad===j?'bad':'')+'"><div class="flowTitle"><b>'+esc(caption(x,j))+'</b></div><small>'+titles[x.i]+'</small>'+(p.gate?row(p.gate,-1):'')+p.rules.map(row).join('')+'<div class="actionsFlow">'+(j&&!p.gate?'<button class="link" onclick="'+ref+'.gate=makeRule(plan['+(j-1)+']);logicDraw()">＋ Условие показа</button>':'')+(second?'<button class="link" onclick="'+ref+'.rules.push(makeRule(plan['+j+']));logicDraw()">＋ Переход</button>':'')+'</div>'+(second||p.rules.length||p.otherwise!=='next'?'<label>'+(p.rules.length?'Иначе':'После задания')+' '+dest(p.otherwise,ref+'.otherwise=this.value')+'</label>':'')+'</div>'
+ }).join('')
+}
+function ruleAt(j,k){const p=policy[plan[j].uid];return k<0?p.gate:p.rules[k]}
+function setOp(j,k,op){const r=ruleAt(j,k);r.op=op;r.value=available(plan.find(x=>x.uid===r.src))[0]||'';logicDraw()}
+function changeOrigin(j,k,uid){let r=ruleAt(j,k);r.src=uid;setOp(j,k,allOps(plan.find(x=>x.uid===uid))[0])}
+function raiseRule(j,k){let rows=policy[plan[j].uid].rules;[rows[k-1],rows[k]]=[rows[k],rows[k-1]];logicDraw()}
+function examplePolicy(items){
+ let [tree,card,quiz,free]=items
+ let p=initial()
+ p.rules=[{src:tree.uid,op:'skip',to:'end'},{src:tree.uid,op:'match',to:quiz.uid}]
+ let f=initial();f.gate={src:quiz.uid,op:'has',value:quiz.opts.at(-1),to:'end'}
+ return {[tree.uid]:p,[free.uid]:f}
+}
+function setExample(){
+ let items=listBlocks()
+ if(items.length!==4||items.some((x,i)=>x.i!==i)||!items[2].opts?.length){el('planWarn').textContent='Для примера нужен порядок «Поиск → Сортировка → Выбор → Открытый вопрос». Заполните все четыре задания.';return}
+ if(!confirm('Заменить правила примером? Тексты и данные заданий сохранятся.'))return
+ policy=examplePolicy(items);logicDraw()
+}
+function testRule(r,replies){
+ const a=replies.find(x=>x.uid===r.src&&x.step!=='follow')
+ if(!a)return false
+ if(r.op==='skip')return !!a.skip
+ if(a.skip)return false
+ switch(r.op){
+ case 'answered':return true
+ case 'match':return a.matched
+ case 'miss':return !a.matched
+ case 'back':return a.events.some(e=>e.op==='back')
+ case 'item':return JSON.stringify(a.answer)===r.value
+ case 'full':return !a.answer.includes(null)
+ case 'partial':return a.answer.includes(null)
+ case 'has':case 'lacks':return [a.answer].flat().includes(r.value)===(r.op==='has')
+ case 'contains':case 'absent':return a.answer.toLocaleLowerCase('ru').includes(clean(r.value).toLocaleLowerCase('ru'))===(r.op==='contains')
+ }
+ return false
+}
+function reason(r,items){
+ return 'Шаг '+(items.findIndex(x=>x.uid===r.src)+1)+' · '+actions[r.op].toLowerCase()+(testValue(r.op)?' «'+valText(r.op,r.value)+'»':'')
+}
+function advance(todo,reply,replies,rules,items,log){
+ const p=rules[reply.uid]||initial(),k=p.rules.findIndex(r=>testRule(r,replies))
+ let to=k<0?p.otherwise:p.rules[k].to
+ if(to.startsWith('section-'))to=todo.find(t=>'section-'+t.sectionId===to)?.uid||'end'
+ const why=k>=0?'Правило '+(k+1)+'. '+reason(p.rules[k],items):p.rules.length?'Иначе':'По порядку'
+ const currentRow={uid:reply.uid,status:reply.skip?'Пропустили':'Ответили',why}
+ log.push(currentRow)
+ while(todo.length&&to!=='next'&&todo[0].uid!==to){
+ const hidden=todo.shift()
+ log.push({uid:hidden.uid,status:'Не показано',why:(to==='end'?'Завершение':'Переход')+' · '+why})
+ }
+ while(todo.length){
+ const next=todo[0],g=rules[next.uid]?.gate
+ if(!g||testRule(g,replies)!==!!g.hide)break
+ log.push({uid:todo.shift().uid,status:'Не показано',why:(g.hide?'Скрыто по условию':'Не выполнено условие показа')+' · '+reason(g,items)})
+ }
+ currentRow.to=todo[0]?.uid||'end'
+}
+let groups=[],activeId='',treeBefore=null
+const authorItems=()=>groups.flatMap(g=>g.tasks)
+const newId=()=> 'q'+(++seq)
+const fieldsFor=[['task','example'],['q1','cards','groups','kind','layoutPick'],['q2','options','pickMode','minPick','maxPick','otherOpt','noneOpt','optional','shuffle','carry','follow','answerStyle','correct'],['q3']]
+function readBlock(i,uid){
+ const inputs={}
+ for(const id of fieldsFor[i])inputs[id]=el(id).type==='checkbox'?checked(id):el(id).value
+ const b={uid,i,inputs,q:clean(el(i?'q'+i:'task').value),rich:copyConfig(i),enabled:checked('with'+i)}
+ if(!i)Object.assign(b,{tree:structuredClone(rows),target,selected,draft:el('bulk')?.value??(textDraft?.base===listOf(rows)?textDraft.text:undefined)})
+ if(i===2)b.pins=Array.from(el('pinBox').querySelectorAll('input:checked'),x=>x.value)
+ try{b.cfg=config(i)}catch(e){b.issue=e.message}
+ return b
+}
+function stash(){
+ if(!activeId)return
+ const b=authorItems().find(t=>t.uid===activeId)
+ if(b){const next=readBlock(b.i,b.uid);delete b.cfg;delete b.issue;Object.assign(b,next)}
+}
+function openForm(b){
+ const {i,inputs}=b
+ activeId=b.uid;choose(i);el('with'+i).checked=b.enabled
+ for(const [id,v] of Object.entries(inputs)){if(el(id).type==='checkbox')el(id).checked=v;else el(id).value=v}
+ el('sub'+i).value=b.rich.sub;el('copy'+i).innerHTML=b.rich.body;delete ranges[i]
+ if(!i){
+ rows=structuredClone(b.tree);target=b.target;selected=b.selected;past=[];dirty=true;indexRows();mode(0);textDraft=b.draft===undefined?undefined:{base:listOf(rows),text:b.draft};collapse();if(target>=0)focusGoal()
+ }
+ if(i===1)el('groupsBox').hidden=inputs.kind==='open'
+ if(i===2){
+ el('answerRows').hidden=false;el('options').hidden=true;el('pasteToggle').textContent='Вставить список'
+ paintOptions();correctOptions();el('correct').value=inputs.correct
+ for(const pin of el('pinBox').querySelectorAll('input'))pin.checked=b.pins.includes(pin.value)
+ }
+}
+function blankBlock(i){
+ const inputs=[{task:'',example:'shop'},{q1:'Разложите карточки по группам.',cards:'',groups:'',kind:'closed',layoutPick:'0'},{q2:'',options:'\n',pickMode:'single',minPick:'1',maxPick:'',otherOpt:false,noneOpt:false,optional:true,shuffle:false,carry:'',follow:'',answerStyle:'list',correct:''},{q3:''}][i]
+ return {uid:newId(),i,enabled:true,q:inputs['q'+i]||'',rich:{sub:'',body:''},inputs,pins:[],tree:[],target:-1,selected:'shop',issue:'Заполните задание.'}
+}
+function newGroup(name,tasks=[]){return {sid:newId(),name,desc:'',tasks}}
+function initBuilder(){
+ groups=[newGroup('Поиск и группировка',[readBlock(0,newId()),readBlock(1,newId())]),newGroup('Впечатления',[readBlock(2,newId()),readBlock(3,newId())])]
+ renderStudy()
+}
+function blank(){
+ if(!confirm('Создать пустое исследование? Изменения в конструкторе будут потеряны.'))return
+ groups=[newGroup('Раздел 1')];activeId='';policy={};el('studyName').value='';el('studyDesc').value=''
+ for(let i=0;i<3;i++)el('device'+i).checked=true
+ renderStudy();show(2);el('studyName').focus()
+}
+function sectionHeader(g,h){
+ return '<div class="groupTitle"><span>Раздел '+(h+1)+'</span><button aria-label="Поднять раздел" '+(h?'':'disabled')+' onclick="editStudy('+h+',-1,\'up\')">↑</button><button aria-label="Опустить раздел" '+(h<groups.length-1?'':'disabled')+' onclick="editStudy('+h+',-1,\'down\')">↓</button><button onclick="editStudy('+h+',-1,\'copy\')">Копировать раздел</button><button '+(groups.length===1?'disabled':'')+' onclick="editStudy('+h+',-1,\'remove\')">Удалить раздел</button></div><input class="gName" aria-label="Название раздела '+(h+1)+'" value="'+esc(g.name)+'" oninput="groups['+h+'].name=this.value" placeholder="Название раздела"><textarea rows="1" aria-label="Инструкция раздела '+(h+1)+'" oninput="groups['+h+'].desc=this.value" placeholder="Инструкция для участника">'+esc(g.desc)+'</textarea>'
+}
+let lifted=''
+function moveBlock(e,h,k){
+ if(!lifted)return
+ e.preventDefault();e.stopPropagation();stash()
+ const before=groups[h].tasks[k]
+ const old=groups.find(g=>g.tasks.some(t=>t.uid===lifted))
+ const b=old.tasks.find(t=>t.uid===lifted);lifted=''
+ if(before===b)return
+ old.tasks.splice(old.tasks.indexOf(b),1)
+ groups[h].tasks.splice(before?groups[h].tasks.indexOf(before):groups[h].tasks.length,0,b)
+ renderStudy()
+}
+function renderStudy(uid='',scroll=false){
+ const work=el('work')
+ el('parking').append(work);activeId='';el('notice').textContent=''
+ el('composer').hidden=false;el('logic').open=false;el('logic').hidden=true
+ el('buildMode').setAttribute('aria-pressed','true');el('logicMode').setAttribute('aria-pressed','false')
+ let n=0
+ el('composer').innerHTML=groups.map((g,h)=>'<article class="group" id="group'+h+'">'+sectionHeader(g,h)+g.tasks.map((b,k)=>{
+ const pos=h+','+k,fn=action=>'editStudy('+pos+',&quot;'+action+'&quot;)'
+ return '<div ondragover="if(lifted)event.preventDefault()" ondrop="moveBlock(event,'+pos+')" id="block'+b.uid+'" class="unit '+(uid===b.uid?'opened':'')+'"><div class="unitTop"><span draggable="true" title="Перетащите задание" ondragstart="lifted=&quot;'+b.uid+'&quot;;event.dataTransfer.setData(&quot;text/plain&quot;,lifted)" ondragend="lifted=&quot;&quot;">'+(++n)+'</span><button class="openUnit" data-open="'+b.i+'" onclick="'+fn(uid===b.uid?'close':'open')+'"><small>'+titles[b.i]+(!b.enabled?' · выключено':b.issue?' · не заполнено':'')+'</small><b>'+esc(b.q||'Без заголовка')+'</b></button><button class="link" onclick="'+fn(uid===b.uid?'close':'open')+'">'+(uid===b.uid?'Свернуть':'Изменить')+'</button></div><div class="slot"></div><div class="unitActions"><button aria-label="Поднять задание" '+(!h&&!k?'disabled':'')+' onclick="'+fn('up')+'">↑</button><button aria-label="Опустить задание" '+(h===groups.length-1&&k===g.tasks.length-1?'disabled':'')+' onclick="'+fn('down')+'">↓</button><button onclick="'+fn('copy')+'">Копировать</button><button onclick="'+fn('remove')+'">Удалить</button><button class="link" onclick="logicOpen(&quot;'+b.uid+'&quot;)">Переходы</button></div></div>'
+ }).join('')+'<div class="addRow" ondragover="if(lifted)event.preventDefault()" ondrop="moveBlock(event,'+h+',-1)"><select aria-label="Тип нового задания" id="newType'+h+'">'+titles.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select><button class="btn light" onclick="addUnit('+h+')">＋ Добавить задание</button></div></article>').join('')+'<button class="btn light" id="newSection" onclick="addSection()">＋ Добавить раздел</button>'
+ if(uid){
+ el('block'+uid).querySelector('.slot').append(work)
+ openForm(authorItems().find(b=>b.uid===uid))
+ if(scroll)el('block'+uid).scrollIntoView({block:'start'})
+ }
+}
+function addUnit(h){stash();let b=blankBlock(+el('newType'+h).value);groups[h].tasks.push(b);renderStudy(b.uid,true)}
+function addSection(){stash();groups.push(newGroup('Раздел '+(groups.length+1)));renderStudy();el('group'+(groups.length-1)).querySelector('.gName').select()}
+function editStudy(h,k,op){
+ stash()
+ let whole=k<0,arr=whole?groups:groups[h].tasks,index=whole?h:k,b=arr[index],dest=''
+ if(op==='remove'){if(!confirm('Удалить '+(whole?'раздел с заданиями':'задание')+'?'))return;arr.splice(index,1)}
+ if(op==='copy'){
+ let copy=structuredClone(b)
+ if(whole){copy.sid=newId();copy.name+=' · копия';copy.tasks.forEach(x=>x.uid=newId())}
+ else{copy.uid=newId();dest=copy.uid}
+ arr.splice(index+1,0,copy)
+ }
+ if(op==='open')dest=b.uid
+ if(op==='up'||op==='down'){
+ const d=op==='up'?-1:1,idx=index+d
+ if(idx>=0&&idx<arr.length)[arr[index],arr[idx]]=[arr[idx],arr[index]]
+ else if(!whole&&groups[h+d]){arr.splice(index,1);groups[h+d].tasks[d>0?'unshift':'push'](b)}
+ }
+ renderStudy(dest,!!dest)
+ if(!whole&&op!=='remove'&&!dest)el('block'+b.uid).scrollIntoView({block:'nearest'})
+}
+function logicOpen(uid){
+ stash();activeId='';el('composer').hidden=true;el('logic').hidden=false;el('logic').open=true
+ el('buildMode').setAttribute('aria-pressed','false');el('logicMode').setAttribute('aria-pressed','true')
+ logicDraw();const j=plan.findIndex(x=>x.uid===uid)
+ if(uid&&j>=0)el('flowList').children[j].scrollIntoView({block:'center'})
+}
+function listBlocks(){
+ return groups.flatMap((g,index)=>g.tasks.filter(b=>b.enabled).map(b=>({...b,...b.cfg,group:index,sectionId:g.sid,sectionName:g.name,instruction:g.desc,optional:b.inputs.optional,step:b.uid})))
+}
+function restoreTree(){
+ if(!treeBefore)return
+ ;[rows,target]=treeBefore;indexRows();treeBefore=null
+}
+function compileRun(){
+ stash();let list=listBlocks()
+ if(!list.length){el('notice').textContent='Добавьте хотя бы одно включённое задание.';show(2);return false}
+ let invalid=list.find(b=>b.issue)
+ if(invalid){show(2);renderStudy(invalid.uid,true);el('notice').textContent=invalid.issue;el('block'+invalid.uid).querySelector('.slot').insertAdjacentHTML('beforebegin','<p role="alert" class="badText">'+esc(invalid.issue)+'</p>');return false}
+ if(validation(list)>=0){show(2);logicOpen(list[validation(list)].uid);el('planWarn').scrollIntoView({block:'center'});return false}
+ runPlan=structuredClone(list);runPolicy=structuredClone(policy);trace=[];flowActive=true
+ queue=runPlan.slice();batch=[];treeBefore=[rows,target]
+ play();return true
+}
+let routeVersion='',filteredIds=null,cohorts=[],sampleBook=[],byRule=[]
+function storeRun(id,items,rules,log,book){
+ const map=items.map(x=>({uid:x.uid,i:x.i,q:x.q,section:x.sectionName,opts:x.opts}))
+ const key=JSON.stringify([items.map(x=>[x.uid,x.q,x.sectionName,x.version,x.expected,x.opts,x.cards,x.groups,x.kind,x.layout,x.multi,x.min,x.max,x.rich,x.carry,x.follow,x.instruction,x.optional,x.shuffle,x.fixed]),items.map(x=>rules[x.uid]||initial())])
+ book.push({id,key,map,log:structuredClone(log)})
+}
+function sampleBranches(){
+ const items=[0,1,2,3].map(i=>({...config(i),uid:'demo'+i,sectionName:i<2?'Поиск и группировка':'Впечатления'})),rules=examplePolicy(items)
+ const base=demo.filter(r=>r.i===2)
+ for(let id=1;id<=120;id++){
+ let todo=items.slice(),log=[],answers=[]
+ while(todo.length){
+ const x=todo.shift(),r={...demo.find(t=>t.id===id&&x.i===t.i),uid:x.uid}
+ if(x.i===2)r.answer=base[(id*7)%120].answer
+ if(x.i===3&&id%2===0){r.skip=true;r.answer=null}
+ answers.push(r);advance(todo,r,answers,rules,items,log)
+ }
+ sampleRows.push(...answers);storeRun(id,items,rules,log,sampleBook)
+ }
+}
+function sourceRows(){
+ const id=el('sourceData').value
+ const list=id==='demo'?demo:id==='routes'?sampleRows:mine
+ return filteredIds?list.filter(x=>filteredIds.has(x.id)):list
+}
+function routePanel(){
+ const src=el('sourceData').value
+ let logbook=src==='routes'?sampleBook:src==='mine'?ledger:[]
+ const keys=[...new Set(logbook.map(t=>t.key))].reverse()
+ if(src!==routeSource||!keys.includes(routeVersion)){routeVersion=keys[0];routeValue='';routeSource=src}
+ cohorts=logbook.filter(t=>t.key===routeVersion)
+ const box=el('routePanel')
+ filteredIds=null;byRule=[]
+ if(!cohorts.length){
+ box.innerHTML=src==='demo'?'<button class="link" onclick="el(&quot;sourceData&quot;).value=&quot;routes&quot;;report()">Посмотреть пример с переходами →</button>':''
+ return
+ }
+ const items=cohorts[0].map
+ const groups=new Map()
+ for(const t of cohorts){
+ const key=t.log.map((a,j)=>a.status==='Не показано'?null:j+1).filter(Boolean).join(' → ')
+ if(!groups.has(key))groups.set(key,[])
+ groups.get(key).push(t)
+ }
+ const segments=[...groups].map(([label,list],k)=>['path'+k,'Шаги '+label+' · '+list.length,list])
+ items.forEach((b,j)=>{
+ if(b.i===2)for(const opt of b.opts){
+ const ids=new Set(sourceRows().filter(x=>x.uid===b.uid&&x.step!=='follow'&&!x.skip&&[x.answer].flat().includes(opt)).map(x=>x.id))
+ const part=cohorts.filter(t=>ids.has(t.id))
+ if(part.length)segments.push(['opt'+segments.length,'Шаг '+(j+1)+' · '+opt+' · '+part.length,part])
+ }
  })
+ const selected=segments.find(v=>v[0]===routeValue)
+ if(!selected)routeValue=''
+ byRule=selected?selected[2]:cohorts
+ filteredIds=new Set(byRule.map(t=>t.id))
+ const rowsHtml=items.map((x,j)=>{
+ const entries=byRule.map(t=>t.log[j]),hidden=entries.filter(a=>a.status==='Не показано').length,seen=entries.length-hidden,skipped=entries.filter(a=>a.status==='Пропустили').length,answered=seen-skipped
+ const reasons=freq(entries.map(a=>a.status==='Не показано'?a.why:(a.to==='end'?'Завершили':'К шагу '+(items.findIndex(b=>b.uid===a.to)+1))+' · '+a.why))
+ return '<tr><td><details><summary>'+esc(caption(x,j))+'</summary>'+reasons.map(([s,n])=>'<p>'+esc(s)+' · '+n+'</p>').join('')+'</details><div class="strip"><span style="width:'+100*answered/entries.length+'%"></span><i style="width:'+100*skipped/entries.length+'%"></i></div></td><td>'+seen+'</td><td>'+answered+'</td><td>'+skipped+'</td><td>'+hidden+'</td></tr>'
+ }).join('')
+ box.innerHTML='<div class="routeCard"><h2>Переходы между заданиями</h2>'+(src==='routes'?'<p>Учебный пример. Те, кто нашёл чек, сразу оценивали меню. Остальные проходили сортировку, а при пропуске поиска исследование завершалось. Уточнение о меню видели только выбравшие «Очень сложно».</p>':'')+'<div class="routeTools">'+(keys.length>1?'<label>Версия <select aria-label="Версия сценария" id="routeVer">'+keys.map((k,i)=>'<option value="'+i+'" '+(k===routeVersion?'selected':'')+'>№ '+(keys.length-i)+' · '+logbook.filter(t=>t.key===k).length+' прох.</option>').join('')+'</select></label>':'')+'<label>Маршрут или ответ<select id="routeChoose" onchange="routeValue=this.value;report()">'+optsHtml([['','Все завершённые прохождения · '+cohorts.length],...segments.map(([k,n])=>[k,n])],routeValue)+'</select></label><button class="link" onclick="downloadPaths()">Переходы в Excel</button></div><div class="scrollTable"><table><thead><tr><th>Задание</th><th>Видели</th><th>Ответили</th><th>Пропустили</th><th>Не показано</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><p class="legend"><span>Ответили</span><span>Пропустили</span><span>Не показано по условию</span></p><details class="oneTrace"><summary>Проверить отдельное прохождение</summary><select aria-label="Номер прохождения" id="traceNum" onchange="traceDetail()">'+byRule.map(t=>'<option value="'+t.id+'">№ '+t.id+'</option>').join('')+'</select><div id="traceText"></div></details><small>Только завершённые прохождения. Уточнения учитываются вместе с основным вопросом.</small></div>'
+ if(el('routeVer'))el('routeVer').onchange=e=>{routeVersion=keys[+e.target.value];routeValue='';report()}
+ traceDetail()
 }
-function resetExtras(){
- searches=[];activeSearch=0;searchMenu()
- for(let i=0;i<4;i++){el('sub'+i).value='';el('copy'+i).textContent=''}
- for(let id of ['otherOpt','noneOpt','shuffle'])el(id).checked=false
- el('optional').checked=true;el('pickMode').value='single';el('maxPick').value='';el('minPick').value=1;el('follow').value=el('carry').value='';refreshQuiz()
+function traceDetail(){
+ const t=byRule.find(u=>u.id===+el('traceNum').value)
+ el('traceText').innerHTML=t.log.map((e,j)=>'<p><b>'+esc(caption(t.map[j],j))+'</b> · '+e.status+'<br>'+esc(e.why)+'</p>').join('')
 }
-function sourceRows(){return el('sourceData').value==='demo'?demo:mine}
+function downloadPaths(){
+ excel([['№ прохождения','Раздел','Шаг','Задание','Статус','Дальше','Основание'],...byRule.flatMap(t=>t.log.map((l,j)=>[t.id,t.map[j].section,j+1,t.map[j].q,l.status,l.to==='end'?'Завершение':t.map.find(x=>x.uid===l.to)?.q||'',l.why]))],'Переходы')
+}
+
 function rawAnswer(r){
  if(r.skip)return 'Пропуск'
  if(r.i===0)return r.answer.join(' → ')
@@ -447,7 +788,7 @@ function largeSet(){
 function correctOptions(){const old=el("correct").value;el('correct').innerHTML='<option value="">Не задан</option>'+lines('options').map(x=>'<option>'+esc(x)+'</option>').join('');if(lines('options').includes(old))el('correct').value=old;refreshQuiz()}
 function setup(){
  el('other').innerHTML=fields.map((f,i)=>i?'<div class="card stack" id="edit'+i+'"><label><input id="with'+i+'" type="checkbox" checked>Включить в исследование</label><h2>'+titles[i]+'</h2><label>Заголовок вопроса<textarea id="q'+i+'">'+questions[i]+'</textarea></label>'+richUI(i)+f+'<button class="btn" onclick="start('+i+')">Посмотреть задание →</button></div>':'').join('')
- el('intro0').innerHTML=richUI(0);searchMenu();paintOptions();correctOptions();choose(0)
+ el('intro0').innerHTML=richUI(0);paintOptions();correctOptions();choose(0)
 }
 function switches(id,selected,fn){
  let box=el(id),picker=el(id+'Select')
@@ -510,25 +851,28 @@ function runAll(){
  if(!allowed.some(Boolean)){show(2);el('notice').textContent='Разрешите хотя бы одно устройство.';el('device0').focus();return}
  if(!allowed.every(Boolean)&&!allowed[d]){
  el('choices').closest('.small').classList.remove('wide')
- el('extraCopy').textContent='';el('progress').textContent='До начала исследования'
+ el('partIntro').textContent='';el('extraCopy').textContent='';el('progress').textContent='До начала исследования'
  el('question').textContent=d<0?'Не удалось определить устройство':'Откройте исследование на другом устройстве'
  el('choices').innerHTML='<p>Можно использовать следующие устройства — '+devices.filter((_,i)=>allowed[i]).join(', ').toLowerCase()+'.</p><p>Прохождение ещё не началось.</p><button class="btn" style="margin-top:20px" onclick="go(2)">Вернуться в конструктор</button>'
  el('next').hidden=el('skip').hidden=el('exitPreview').hidden=true
  show(3);return
  }
- begin(Object.assign([0,1,2,3].filter(i=>el('with'+i).checked),{full:true}))
+ compileRun()
 }
 function begin(indices){
  let j=type
  try{
  if(!indices.length)fail('Включите хотя бы одно задание.')
- queue=indices.flatMap(i=>{j=i;return !i&&indices.full?searchBatch():[{...config(i),rich:copyConfig(i),step:i===0?activeSearch:0}]});batch=[];play()
+ flowActive=false;queue=indices.map(i=>({...config(i),rich:copyConfig(i),uid:activeId,step:activeId}));batch=[];play()
  }catch(e){show(2);choose(j);el('notice').textContent=e.message;el('notice').scrollIntoView({block:'nearest'})}
 }
 function play(){
  el('skip').hidden=el('exitPreview').hidden=false
  current=queue.shift();events=[];walk=-1
- el('progress').textContent='Задание '+(batch.length+1)+(current.carry||queue.some(t=>t.carry)?'':' из '+(batch.length+queue.length+1))
+ if(flowActive&&!current.i){rows=current.tree;indexRows()}
+ el('partIntro').textContent=flowActive?[!batch.length?clean(el('studyDesc').value):'',batch.at(-1)?.group!==current.group?clean(current.instruction):''].filter(Boolean).join('\n'):''
+
+ el('progress').textContent='Задание '+(batch.length+1)+(current.carry||queue.some(t=>t.carry)||flowActive&&runPlan.some(x=>runPolicy[x.uid]&&(runPolicy[x.uid].gate||runPolicy[x.uid].rules.length||runPolicy[x.uid].otherwise!=='next'))?'':' из '+(batch.length+queue.length+1))
  el('question').textContent=current.q;showCopy();el('next').hidden=!current.i;el('next').textContent=queue.length||current.carry?'Далее':'Завершить'
  el('choices').innerHTML=''
  if(!current.i)walkUI()
@@ -614,16 +958,20 @@ function nextOther(){
 }
 function record(data){
  batch.push({...current,...data,events,seconds:Math.round((performance.now()-began)/1000),id:pass+1})
+ if(flowActive&&current.step!=='follow')advance(queue,batch.at(-1),batch,runPolicy,runPlan,trace)
  if(current.carry)addFollow()
  if(queue.length)return play()
- pass++;mine.push(...batch);reportType=batch[0].i;el('sourceData').value='mine';show(5)
+ pass++
+ if(flowActive)storeRun(pass,runPlan,runPolicy,trace,ledger)
+ else{let x=batch[0];storeRun(pass,[{...x,sectionName:'Отдельная проба'}],{},[{uid:x.uid,status:x.skip?'Пропустили':'Ответили',why:'Отдельная проба',to:'end'}],ledger)}
+ restoreTree();routeSource='';routeValue='';mine.push(...batch);reportType=batch[0].i;el('sourceData').value='mine';show(5)
 }
 function show(n){document.querySelector('nav').hidden=n===3;
  document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('active',i===n))
  ;[...el('tabs').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===n)));window.scrollTo(0,0)
 }
-function go(n){if(n===3)return runAll();if(n===4)report();show(n)}
-function blank(){if(rows.length&&dirty&&!confirm('Начать заново?'))return;snapshot();resetExtras();for(let i=0;i<4;i++)el('with'+i).checked=i===0;for(let id of ['cards','groups','options','q2','q3'])el(id).value='';el('options').value='\n';paintOptions();correctOptions();rows=[];target=-1;el('task').value='';indexRows();collapse();mode(0);choose(0);show(2)}
+function go(n){restoreTree();if(n===3)return runAll();if(n===4)report();show(n)}
+
 function demoData(){
  const out=[],t=[0,1,2,3].map(config)
  for(let n=0;n<120;n++){
@@ -699,7 +1047,7 @@ let demo,subset=[],filterKey=''
 function reportTab(i){reportType=i;report()}
 function report(){
  switches('sections',reportType,'reportTab')
- let data=(el('sourceData').value==='demo'?demo:mine).filter(r=>r.i===reportType)
+ routePanel();let data=sourceRows().filter(r=>r.i===reportType)
  const key=r=>JSON.stringify([r.q,r.expected,r.cards,r.groups,r.kind,r.step==='follow'?null:r.opts,r.version,r.correct,r.style,r.layout,r.multi,r.min,r.max,r.step,r.rich,r.optional,r.shuffle,r.fixed,r.follow,r.carry])
  let keys=[...new Set(data.map(key))].reverse()
  el('analysis').innerHTML=(keys.length>1?'<select id="versions" aria-label="Задание и версия">'+keys.map((k,i)=>'<option value="'+i+'">Задание '+(keys.length-i)+' · '+esc(JSON.parse(k)[0])+'</option>').join('')+'</select>':'')+'<div id="repFilter"></div><div id="charts"></div>'
@@ -709,7 +1057,7 @@ function report(){
 }
 function charts(){
  const a=subset.filter(r=>!r.skip),n=a.length
- if(!subset.length){el('charts').innerHTML=versionRows.length?panel('Нет подходящих ответов','Измените выборку.'):panel('Пока нет пробных ответов','<p>Пройдите это задание или выберите учебные данные.</p>');return}
+ if(!subset.length){el('charts').innerHTML=versionRows.length?panel('Нет подходящих ответов','Измените выборку.'):filteredIds?panel('В этой выборке задание не показывали','<p>Посмотрите переходы или выберите другой маршрут.</p>'):panel('Пока нет пробных ответов','<p>Пройдите это задание или выберите учебные данные.</p>');return}
  let s='<p style="margin:15px 0">'+esc(subset[0].q)+'</p>'+metrics([['Попыток',subset.length],['Ответов',n],['Пропусков',subset.length-n]])
  if(reportType===0){
  const matches=a.filter(r=>r.matched),backs=a.filter(r=>r.events.some(e=>e.op==='back'))
@@ -725,14 +1073,14 @@ function charts(){
  if(reportType===2)s+=quizResults(a,n)
  if(reportType===3)s+=panel('Ответы участников',freq(a.map(r=>r.answer)).map(([k,v])=>'<p class="pair"><span>'+esc(k)+'</span><b>× '+v+'</b></p>').join(''))
  }
- el('charts').innerHTML=s+'<div class="flex"><button class="btn light" onclick="exportReport()">Выборка в Excel</button><button class="btn light" onclick="exportAll()">Все задания в Excel</button></div>'+deepReport()
+ el('charts').innerHTML=s+'<div class="flex"><button class="btn light" onclick="exportReport()">Выборка в Excel</button><button class="btn light" onclick="exportAll()">Все задания выборки в Excel</button></div>'+deepReport()
  byPerson(subset[0].id)
 }
 function exportReport(){
  excel([['№ прохождения','Задание','Время, с','Статус','Ответ','Действия по порядку','Ожидаемый ответ'],...subset.map(r=>[r.id,r.q,r.seconds,r.skip?'Пропуск':'Ответ',r.skip?'':rawAnswer(r),r.events.map(e=>({open:'Открыли ',confirm:'Выбрали ',back:'Вернулись в '}[e.op])+(e.path.join(' → ')||'Начало')).join('\n'),r.expected?.join(' → ')||r.correct||''])],'Ответы')
 }
 el('task').oninput=()=>{dirty=true;draw()}
-setup();sample();dirty=false;demo=demoData();go(0)
+setup();sample();dirty=false;demo=demoData();sampleBranches();initBuilder();go(0)
 </script></body></html>
 <!--
 Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
