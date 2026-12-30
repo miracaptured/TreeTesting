@@ -23,6 +23,7 @@ with sync_playwright() as pw:
  assert not errors
  snap('brand')
  tab(2)
+ snap('editor')
  assert p.inner_text('#answer')=='Покупки → Заказы → Получить чек'
  click('#try');node('Покупки');node('Заказы')
  assert not p.locator('#next').is_visible()
@@ -83,11 +84,14 @@ with sync_playwright() as pw:
  click('button[onclick="exportMenu(2)"]')
  assert p.input_value('#copyArea')==e.value.path().read_text()
  print('PASS all tasks, report, open+hybrid')
- for w in [390,320,900]:
+ for w in [390,320,360,900]:
   p.set_viewport_size(dict(width=w,height=850))
   for i in [0,1,2,3,4]:
    tab(i)
-   if i==2: opt(0)
+   if i==2:
+    if w<701:p.select_option('#typesSelect','0')
+    else:opt(0)
+   if w==390 and i==2:snap('editorMobile')
    if i==3:node('Покупки');node('Заказы')
    if w==390 and i==3:snap('mobileconfirm')
    if i==3:assert not p.locator('nav').is_visible();click('#exitPreview')
