@@ -44,3 +44,7 @@ description: "Применяй для проектирования экрано�
 ### Дополнительные материалы
 
 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Дерево APG](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) · [Рекомендации Vercel](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md)
+
+## Согласование с редакторами
+
+Сверь [словарь и голос продукта](../../../docs/voice.md). Для отчёта примени [практикум по инфографике](../../../docs/data-graphics.md). Передай graphic-designer визуальную иерархию и ограничения нейтральности, ux-writer — все переходы и ошибки. Сверь макет после редактуры на 360 px.

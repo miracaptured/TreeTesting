@@ -32,8 +32,14 @@
 | [Дизайн-ревью](.agents/skills/design-critique/SKILL.md) | `design-critique` |
 | [Визуализация результатов](.agents/skills/data-visualization/SKILL.md) | `data-visualization` |
 | [Реализация дизайна в Angular](.agents/skills/design-engineering/SKILL.md) | `design-engineering` |
+| [Редактор русского текста](.agents/skills/russian-editor/SKILL.md) | `russian-editor` |
+| [UX-редактор](.agents/skills/ux-writer/SKILL.md) | `ux-writer` |
+| [Графический дизайнер](.agents/skills/graphic-designer/SKILL.md) | `graphic-designer` |
 
 ### Как сочетать роли
+
+- **Интерфейс и редактура.** Прочитай [голос продукта и словарь](docs/voice.md). UX-исследователь проверяет нейтральность, UX-редактор связывает подписи и состояния, русский редактор согласует термины и интонацию. Продуктовый дизайнер проверяет сценарий, графический — композицию, кириллицу и характер. Для графиков обязательны data-visualization и analytics-validation с [контрольным примером](docs/data-graphics.md).
+- **Термины Миры.** Тип задания «Поиск в дереве навигации», настройка «Ожидаемый ответ». Старые названия в исторических документах оставь без изменений. Дизайн из [прототипа](prototype/index.html) переносить в приложение отдельной задачей после оценки Мирой.
 
 Для русскоязычной беты учитывай [обзор Pathway и практики 2026–2027](docs/ru-practices-pathway.md) и [сравнение интерфейсов](docs/interface-benchmark.md). Требования A15–A28 — предложения. Изменения методики согласует Мира.
 

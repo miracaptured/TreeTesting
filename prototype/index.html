@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA-IA · Исследования</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f9;color:#232132;font:16px/1.5 system-ui,sans-serif;--v:#583cc3;--line:#e4e3eb;overflow-wrap:anywhere}
+header,nav,.row,.spread,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line);padding:14px 5%;justify-content:space-between}
+.brand{font-size:23px;font-weight:850;letter-spacing:-1px;gap:7px}.brand svg{width:39px}
+button,input,textarea,select{font:inherit;color:inherit;padding:11px 15px;border:1px solid #d5d4df;border-radius:10px;background:white;max-width:100%}
+button{cursor:pointer;font-size:15px;font-weight:600;min-height:44px;transition:background .15s}
+button:hover{background:#f3f0ff;border-color:#9386d8}.main{background:var(--v);color:white;border-color:transparent}.main:hover{background:#412790}
+.flat{background:none;border-color:transparent;color:#575369}.on{background:#eeeaff;color:#4f32b6;border-color:transparent}
+h1:focus{outline:none}:focus-visible{outline:3px solid #8669ee;outline-offset:3px}button:disabled{opacity:.52;cursor:default}
+main{width:min(1120px,91%);margin:38px auto 80px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.04em}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}
+small,.sub{font-size:14px;color:#686578}.spread{justify-content:space-between}.panel{padding:26px;background:white;border:1px solid var(--line);border-radius:18px;margin:18px 0;box-shadow:0 3px 6px #25213b04;min-width:0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+label{display:block;font-size:14px;font-weight:650;margin:20px 0 6px}input,textarea,select{width:100%;font-size:16px}textarea{resize:vertical;display:block}
+.tag{color:#355247;border-radius:7px;padding:5px 9px;background:#dff5e8;font-size:13px;font-weight:600}.draft{background:#f3edf9;color:#67419b}
+.line{padding:16px 0;border-top:1px solid var(--line)}
+.tree{padding:16px 0}.branch{font-weight:650;display:flex;align-items:center;gap:9px;margin:12px 0}.branch:before{content:"";width:20px;height:14px;border:2px solid #8976d4;border-radius:4px;background:#efeaff}
+.leaf{border-left:2px solid #e1ddeb;padding:7px 0 7px 24px;margin-left:10px;display:flex;align-items:center;gap:10px;position:relative}
+.leaf:before{content:"";position:absolute;left:0;top:50%;width:17px;border-top:2px solid #e1ddeb}
+.target{color:#5532b1;font-weight:650}.note{background:#f1eeff;padding:16px;border-radius:12px;color:#443282}
+.narrow{max-width:670px;margin:40px auto}.option{display:flex;justify-content:space-between;text-align:left;width:100%;margin:9px 0;font-weight:500;min-height:52px;align-items:center;gap:14px;font-size:16px}
+.big{font-size:32px;font-weight:720;letter-spacing:-1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.bar{height:10px;background:#edebf5;margin:12px 0;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#7456db}
+.hero{background:#eae5ff;padding:32px;border-radius:20px;margin:24px 0;position:relative;overflow:hidden}.hero svg{width:160px}.hero p{max-width:510px}
+.error{color:#a3223a}footer{font-size:13px;color:#686578;text-align:center;margin:20px}
+@media(max-width:780px){.grid,.stats{display:block}.panel,.hero{padding:18px}.hero svg{display:none}header{gap:7px;padding:10px 4%}header>.tag{order:-1}.brand{order:-2}nav{width:100%;gap:3px}nav button{padding:8px;font-size:14px}main{margin-top:22px}.row,.spread{gap:8px}.narrow{margin-top:22px}.stats .panel{margin:9px 0;padding:13px}.big{font-size:24px}}
+body{background:#f7f7fa}main{margin-top:32px}.hero{background:linear-gradient(112deg,#eeeaff,#e2dbff);padding:30px 34px}.hero h2{font-size:26px;letter-spacing:-.04em}.hero svg{width:205px}
+.stack{display:grid;grid-template-columns:minmax(255px,1fr) minmax(0,2.4fr);gap:22px;align-items:start}.stack aside button{display:block;width:100%;text-align:left;margin-bottom:6px;white-space:normal}.stack aside{padding:16px}
+h1{font-size:clamp(25px,3vw,34px)}.panel h2{margin-bottom:8px}button{overflow-wrap:anywhere}.sub{color:#605e71}.flat{padding-inline:10px} .line:last-child{padding-bottom:0} .compact{padding:10px 0}.danger{color:#9e2245}
+dialog{border:none;border-radius:20px;max-width:min(94%,560px);color:inherit;padding:26px}dialog::backdrop{background:#1b14366e}
+label.option{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:13px;font-weight:450;justify-content:start}input[type=radio]{width:20px;height:20px;accent-color:var(--v);flex-shrink:0}
+progress{width:100%;height:8px;accent-color:var(--v)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.hero p{margin-bottom:20px}.tag{display:inline-block}small{display:block}details{padding:15px 0}summary{font-weight:600;cursor:pointer}#toast:not(:empty){position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#262438;color:white;border-radius:12px;padding:14px;z-index:10}
+@media(max-width:780px){.stack{display:block}.hero{padding:20px}header{justify-content:space-between}nav{justify-content:start}nav button{font-size:13px;padding:7px}.panel{padding:16px}.hero h2{font-size:22px}.option{gap:4px}aside.panel{padding:12px}.row button{flex-grow:1}}
+@media print{body{background:white}header,button,footer,#toast{display:none!important}.panel{break-inside:avoid}main{width:100%}}
+</style>
+<body><header></header><main></main><dialog></dialog><div id="toast" role="status"></div><footer>IA-IA · Интерактивный прототип · Изменения исчезнут, когда вы обновите страницу</footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const brand='<div class="brand"><svg viewBox="0 0 42 46" aria-hidden="true"><path fill="#6042c4" d="M12 43 Q3 36 11 22 Q-1 -1 9 2 Q16 4 19 19 L23 19 Q26 1 34 1 Q44 2 31 22 Q39 38 29 43Z"/><ellipse cx="21" cy="36" rx="14" ry="9" fill="#dbd0ff"/><path d="M16 35v2m10-2v2M15 24v2m12-2v2" stroke="#262033" stroke-width="3" stroke-linecap="round"/></svg>IA-IA</div>'
+const btn=(t,a,c='',dis=false)=>'<button class="'+c+'" onclick="'+a+'" '+(dis?'disabled':'')+'>'+t+'</button>'
+
+const go=(t,k,c='')=>btn(t,"view('"+k+"')",c)
+const names=['Поиск в дереве навигации','Карточная сортировка','Выбор одного варианта','Открытый вопрос'],modes=['Закрытая','Открытая','Гибридная']
+const copy=x=>JSON.parse(JSON.stringify(x))
+const sample=[
+ {type:0,q:'Вам доставили куртку, но она оказалась мала. Где вы узнаете, как отправить её обратно?',raw:'Покупки / Заказы\nПокупки / Возврат\nПомощь / Контакты\nПомощь / Чат\nПрофиль / Адреса\nПрофиль / Настройки',goal:'Покупки / Возврат'},
+ {type:1,q:'Распределите карточки так, как вам было бы удобно искать их в магазине.',raw:'Заказы\nЧеки\nКонтакты\nЧат',cats:'Покупки\nПомощь',kind:0},
+ {type:2,q:'Насколько легко вам было найти нужный раздел?',raw:'Легко\nСкорее легко\nСкорее сложно\nСложно'},
+ {type:3,q:'Что вы бы изменили в меню магазина?'}]
+const sections=()=>[{n:'Навигация',ts:[copy(sample[0])]},{n:'Группировка',ts:[copy(sample[1])]},{n:'Впечатления',ts:copy(sample.slice(2))}]
+const demo={title:'Меню интернет-магазина',ss:sections(),state:1,code:'2415',data:[
+[['Покупки','Возврат'],['Покупки','Покупки','Помощь','Помощь'],'Легко','Всё на месте.'],
+[['Помощь','↶ В начало','Покупки','Возврат'],['Покупки','Покупки','Помощь','Помощь'],'Скорее сложно','Сначала искала в помощи.'],
+[['Помощь','Контакты'],['Покупки','Помощь','Помощь','Помощь'],'Сложно','Добавить правила обмена в помощь.'],
+[null,['Покупки','Покупки','Помощь','Помощь'],'Скорее легко',null],
+[null,['Покупки','Покупки','Помощь','Помощь'],null,'Добавить поиск.']
+]}
+let projects=[demo,{title:'Новая версия меню',ss:sections(),state:0,code:'2416',data:[]}],pr=projects[1],seq=2417,si=0,ti=0,ri=0,mode='home',preview=true,returnTo='home',step=0,ans=[],tree=[],trail=[],leaf='',cats=[],current=0,filter='',timer,origin='home',groupBy=false
+const dialog=$('dialog'), L=x=>(x||'').split('\n').map(s=>s.trim()).filter(Boolean),P=t=>L(t.raw).map(x=>x.split(/\s*\/\s*|\t/).map(s=>s.trim())),paths=t=>P(t).map(x=>x.join(' / ')),flat=()=>pr.ss.flatMap(s=>s.ts),task=()=>pr.ss[si].ts[ti],has=x=>x!=null&&x!=='',status=['Черновик','Идёт сбор','Сбор закрыт']
+function say(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2500)}
+function pop(t,b,actions){dialog.innerHTML='<h2>'+t+'</h2><p>'+b+'</p><div class="row">'+btn('Отмена','dialog.close()')+actions+'</div>';dialog.showModal()}
+function field(id,title,val,action,rows=0){return '<label for="'+id+'">'+title+'</label>'+(rows?'<textarea rows="'+rows+'" id="'+id+'" oninput="'+action+'">'+esc(val)+'</textarea>':'<input id="'+id+'" value="'+esc(val)+'" oninput="'+action+'">')}
+const select=(id,label,arr,i,action)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'" onchange="'+action+'">'+arr.map((x,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'
+const row=s=>'<div class="row">'+s+'</div>',panel=s=>'<section class="panel">'+s+'</section>',spread=s=>'<div class="spread">'+s+'</div>',head=(x,y='')=>spread('<h1>'+esc(x)+'</h1>'+y)
+function view(k,keep=false){
+ mode=k;dialog.close();say('')
+ const play=['intro','run','done'].includes(k),guest=['login','signup','code'].includes(k)
+ $('header').innerHTML=brand+(play?'<small>'+(preview?'Пробное прохождение · без записи в отчёт':'Пример · ответы останутся в этой вкладке')+'</small>'+btn('Выйти','exitRun()','flat'):guest?go('Пример исследования','home','flat'):'<nav>'+go('Исследования','home',k==='home'?'on':'flat')+go('Справка','help',k==='help'?'on':'flat')+go('Выйти','login','flat')+'</nav><span class="tag draft">Прототип</span>')
+ $('main').innerHTML=({home,edit,report,invite,help,login:auth,signup:auth,code:auth,intro,run,done})[k]()
+ if(k==='edit')refresh()
+ if(!keep){let h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
+}
+function openP(i,k){pr=projects[i];si=ti=ri=0;filter='';groupBy=false;view(k)}
+function duplicate(i){const x=projects[i];projects.push({title:x.title+' · копия',ss:copy(x.ss),state:0,code:String(seq++),data:[]});openP(projects.length-1,'edit')}
+function create(){projects.push({title:'Новое исследование',ss:[{n:'Раздел 1',ts:[]}],code:String(seq++),state:0,data:[]});openP(projects.length-1,'edit')}
+function removeP(i){pop('Удалить исследование?','«'+esc(projects[i].title)+'». Прохождений — '+projects[i].data.length+'. Восстановить их в этой вкладке не получится.',btn('Удалить',"projects.splice("+i+",1);view('home')",'danger'))}
+function home(){return head('Исследования',btn('＋ Создать исследование','create()','main'))+
+ '<div class="hero spread"><div><p class="sub">Учебный пример　/　4 задания</p><h2>Как покупатели ищут условия возврата?</h2><p>Пройдите исследование или посмотрите, какие разделы выбрали пять участников.</p>'+row(btn('Пройти пример',"pr=demo;begin(true,'home')",'main')+btn('Посмотреть отчёт',"openP(0,'report')")+btn('Создать копию','duplicate(0)','flat'))+'</div>'+
+ '<svg viewBox="0 0 220 160" aria-hidden="true"><path d="M37 78H95V28H180 M95 78H180 M95 78V132H180" stroke="#674ab6" stroke-width="4" fill="none"/><g stroke="#5941ac" stroke-width="3" fill="white"><rect x="11" y="52" width="52" height="52" rx="14"/><circle cx="180" cy="28" r="20"/><circle cx="180" cy="78" r="20" fill="#5737c5"/><circle cx="180" cy="132" r="20"/></g><path stroke="white" fill="none" stroke-width="3" d="M171 78l6 6 11-13"/><path fill="#6042c4" d="M28 94Q20 88 28 75Q16 51 27 61L36 74L44 60Q57 54 46 76Q55 92 42 94Z"/><ellipse cx="37" cy="90" rx="12" ry="7" fill="#cabaff"/><path stroke="#292040" stroke-width="3" d="M32 79v3m10-3v3"/></svg></div>'+
+ spread('<h2>Мои исследования</h2>'+go('Пройти по коду','code','flat'))+'<input aria-label="Поиск по названию или коду" placeholder="Поиск по названию или коду" oninput="search(this.value)"><div id="list">'+list('')+'</div>'}
+function search(v){$('#list').innerHTML=list(v)}
+function list(v){return projects.map((x,i)=>!i||!(x.title+' '+x.code).toLowerCase().includes(v.toLowerCase())?'':panel(spread('<div><span class="tag '+(x.state===1?'':'draft')+'">'+status[x.state]+'</span><h2>'+esc(x.title)+'</h2><small>Заданий — '+x.ss.flatMap(s=>s.ts).length+'　·　Прохождений — '+x.data.length+'</small></div>'+row(btn(x.state?'Приглашение':'Редактировать',"openP("+i+",'"+(x.state?'invite':'edit')+"')",'main')+btn('Отчёт',"openP("+i+",'report')")+btn('Копировать','duplicate('+i+')','flat')+btn('Удалить','removeP('+i+')','danger flat'))))).join('')||'<p>Ничего не найдено. Измените запрос или создайте исследование.</p>'}
+function auth(){
+ let code=mode==='code',reg=mode==='signup'
+ return '<div class="narrow">'+panel(head(code?'Участие по коду':reg?'Регистрация':'Вход для исследователя')+'<p class="sub">'+(code?'Для примера введите 2415.':'Демо без регистрации на сервере. Используйте вымышленные данные.')+'</p><form onsubmit="event.preventDefault();enter()">'+(code?field('key','Код исследования','',''): (reg?field('author','Имя','Мира',''):'')+'<label for="email">Почта</label><input id="email" type="email" value="demo@example.org" required><label for="pass">Пароль</label><input id="pass" type="password" value="example" required autocomplete="off">')+'<p id="err" role="alert" class="error"></p><button class="main">'+(code?'Открыть исследование':reg?'Создать аккаунт':'Войти')+'</button></form><hr style="border:1px solid var(--line);margin:24px 0">'+row((code||reg?go('Войти','login'):go('Создать аккаунт','signup'))+(!code?go('У меня есть код','code','flat'):'')))+'</div>'
+}
+function enter(){if(mode!=='code')return view('home');let x=projects.find(y=>y.code===$('#key').value.trim()&&y.state);if(!x||x.state===2){$('#err').textContent=x?'Сбор закрыт. Попросите автора прислать новое приглашение.':'Исследование не найдено. Проверьте код в приглашении.';return}pr=x;begin(x===demo,'code')}
+function help(){return head('Справка')+panel('<h2>Как проверить меню</h2><p>Создайте копию примера. В первом задании вставьте структуру меню и выберите ожидаемый ответ. Пройдите исследование сами, затем откройте приглашение.</p>'+row(btn('Создать копию','duplicate(0)','main')+btn('Пройти пример',"pr=demo;begin(true,'help')")+btn('Посмотреть отчёт',"openP(0,'report')")))+panel([['Поиск в дереве навигации','Тестирование дерева навигации (тритестинг) показывает, где люди ищут раздел без оформления сайта. Участник видит задание и названия пунктов. Ожидаемый ответ виден только автору.'],['Карточная сортировка','В закрытой сортировке категории задаёт автор, в открытой их создаёт участник. В гибридной можно и выбирать готовые, и добавлять свои.'],['Выбор одного варианта и открытый вопрос','В первом случае участник выбирает один ответ из списка. Во втором пишет свой текст. В примере оба вопроса можно пропустить.'],['Как читать отчёт','В примере пять прохождений. Для трёх известен путь, в двух выбран ожидаемый ответ. Ещё в двух прохождениях путь не записан. Один человек может пройти исследование несколько раз.'],['Где хранятся данные','Всё работает в одной вкладке. При обновлении страницы вернётся исходный пример. Коды новых исследований действуют только здесь.']].map(([x,y])=>'<details><summary>'+x+'</summary><p>'+y+'</p></details>').join(''))}
+
+const again="view('edit',true)"
+function add(k){const t=copy(sample[k]);t.q='';if(!k)t.goal='';pr.ss[si].ts.push(t);ti=pr.ss[si].ts.length-1;view('edit');$('#q').focus()}
+function addMenu(){pop('Добавить задание','Выберите тип. Структуру примера можно заменить своей.',names.map((n,k)=>btn(n,'add('+k+')')).join(''))}
+function move(arr,i,j){arr.splice(j,0,arr.splice(i,1)[0])}
+function arrows(section){const arr=section?'pr.ss':'pr.ss[si].ts',idx=section?'si':'ti',i=section?si:ti,n=section?pr.ss.length:pr.ss[si].ts.length
+return [-1,1].map((a,k)=>btn((section?'Раздел ':'Задание ')+(k?'ниже':'выше'),'move('+arr+','+idx+','+(i+a)+');'+idx+'='+(i+a)+';'+again,'flat',i+a<0||i+a>=n)).join('')}
+function edit(){
+ const s=pr.ss[si],t=task()
+ return head('Конструктор',row(btn('Пробное прохождение',"if(check())begin(true,'edit')")+btn('Пригласить участников',"if(check())view('invite')",'main')))+
+ '<small>Правки остаются в этой вкладке до обновления страницы.</small>'+
+ field('name','Название исследования',pr.title,'pr.title=this.value')+
+ '<div class="stack"><aside class="panel"><h2>Разделы</h2>'+pr.ss.map((g,i)=>'<div class="line compact">'+btn((i+1)+'. '+esc(g.n),'si='+i+';ti=0;'+again,'flat')+g.ts.map((x,j)=>btn((i+1)+'.'+(j+1)+'　'+names[x.type],'si='+i+';ti='+j+';'+again,i===si&&j===ti?'on':'')).join('')+'</div>').join('')+btn('＋ Добавить раздел',"pr.ss.push({n:'Раздел '+(pr.ss.length+1),ts:[]});si=pr.ss.length-1;ti=0;"+again)+'</aside><div>'+
+ panel(spread('<h2>Раздел '+(si+1)+'</h2>'+row(arrows(true)+(pr.ss.length>1?btn('Удалить раздел',"pop('Удалить раздел?', 'Заданий в разделе — '+pr.ss[si].ts.length,btn('Удалить',removeSection,'danger'))",'flat danger'):'')))+field('sec','Название раздела',s.n,'pr.ss[si].n=this.value;document.querySelectorAll("aside .line button:first-child") [si].textContent=(si+1)+". "+this.value'.replaceAll('"','&quot;'))+
+ '<p></p>'+btn('＋ Добавить задание','addMenu()','on'))+
+ (t?panel(spread('<h2>'+names[t.type]+'</h2>'+row(arrows(false)+btn('Копировать задание','cloneTask()','flat')+btn('Удалить',"pop('Удалить задание?',esc(task().q),btn('Удалить',removeTask,'danger'))",'flat danger')))+
+ field('q',t.type<2?'Задание для участника':'Вопрос',t.q,'task().q=this.value;refresh()',3)+
+ (t.type===0?'<label for="raw">Структура меню</label><small>Один путь в строке. Разделите уровни знаком / или вставьте столбцы из таблицы.</small><textarea rows="6" id="raw" oninput="task().raw=this.value;task().goal=null;refresh()">'+esc(t.raw)+'</textarea><div id="target"></div><details><summary>Посмотреть дерево</summary><div id="outline"></div></details><div id="warning"></div>':
+ t.type===1?select('kind','Тип сортировки',modes,t.kind,'task().kind=+this.value;'+again)+'<p class="sub">'+['Участники выбирают из ваших категорий.','Участники сами создают категории.','Участники могут добавить свои категории.'][t.kind]+'</p>'+field('cards','Карточки · по одной в строке',t.raw,'task().raw=this.value',5)+(t.kind!==1?field('cats','Категории · по одной в строке',t.cats,'task().cats=this.value',3):''):
+ t.type===2?field('answers','Варианты ответа · по одному в строке',t.raw,'task().raw=this.value;task().key=null;refresh()',4)+'<div id="target"></div>':'<p class="note">Участник сможет написать ответ своими словами.</p>')):panel('<p>В этом разделе пока нет заданий.</p>'))+
+ '<p role="alert" class="error" id="err"></p></div></div>'
+}
+const removeSection="pr.ss.splice(si,1);si=ti=0;"+again,removeTask="pr.ss[si].ts.splice(ti,1);ti=0;"+again
+function cloneTask(){const t=copy(task());if(!t.type)t.goal=null;pr.ss[si].ts.splice(++ti,0,t);view('edit',true)}
+function refresh(){
+ let t=task();if(!t)return
+ if(t.type===2){$('#target').innerHTML=select('key','Правильный ответ, если он есть',['Не отмечать',...L(t.raw)],L(t.raw).indexOf(t.key)+1,'task().key=L(task().raw)[this.value-1]');return}
+ if(t.type)return
+ const p=paths(t)
+ $('#target').innerHTML=select('key','Ожидаемый ответ',['Выберите путь',...p],p.indexOf(t.goal)+1,'task().goal=paths(task())[this.value-1];refresh()')
+ let seen=new Set()
+ $('#outline').innerHTML=P(t).map(path=>path.map((v,i)=>{const key=JSON.stringify(path.slice(0,i+1));if(seen.has(key))return '';seen.add(key);return '<div style="margin-left:'+Math.min(96,i*16)+'px" class="'+(i===path.length-1?'leaf':'branch')+'">'+esc(v)+'</div>'}).join('')).join('')
+ $('#warning').textContent=t.goal&&t.q.toLowerCase().includes(t.goal.split(' / ').pop().toLowerCase())?'Задание содержит ожидаемый ответ. Проверьте, не подсказывает ли оно ответ.':''
+}
+function issue(t){
+ if(!t.q.trim())return 'Напишите задание или вопрос.'
+ if(t.type===3)return ''
+ const a=t.type?L(t.raw):paths(t)
+ if(!a.length||new Set(a).size!==a.length)return 'Заполните список и уберите повторяющиеся строки.'
+ if(!t.type){if(P(t).some(x=>x.some(s=>!s))||a.some(x=>a.some(y=>y.startsWith(x+' / '))))return 'Укажите только полные пути до конечных пунктов.';if(!a.includes(t.goal))return 'Выберите ожидаемый ответ.'}
+ if(t.type===1&&t.kind!==1&&(!L(t.cats).length||new Set(L(t.cats)).size!==L(t.cats).length))return 'Укажите категории без повторов.'
+ if(t.type===2&&a.length<2)return 'Добавьте хотя бы два варианта ответа.'
+}
+function check(){
+ let err=pr.title.trim()?'':'Назовите исследование.'
+ if(!err)for(let [i,s] of pr.ss.entries()){if(!s.n.trim()||!s.ts.length){si=i;ti=0;err='Назовите раздел и добавьте задание.';break}
+ let j=s.ts.findIndex(issue);if(j>=0){si=i;ti=j;err=issue(task());break}}
+ if(err){view('edit');$('#err').textContent=err;$('#err').scrollIntoView();return false}return true
+}
+function invite(){return head(pr.title,pr.state?btn('Открыть отчёт',"ri=0;filter='';view('report')"):go('К редактированию','edit'))+
+ panel('<span class="tag">'+status[pr.state]+'</span><h2>Приглашение</h2>'+
+ (pr.state===0?'<p>После открытия сбора редактировать можно только копию. В прототипе код работает в этой вкладке, данные на сервер не уходят.</p>'+btn('Открыть сбор',"pr.state=1;view('invite')",'main'):
+ pr.state===2?'<p>Новые участники не могут начать исследование.</p>'+btn('Возобновить сбор',"pr.state=1;view('invite')",'main'):
+ '<p>Введите код на экране участия или откройте приглашение здесь. Ссылка приведена для примера и не работает в интернете.</p><label for="link">Пример ссылки</label><input readonly id="link" value="https://ia-ia.example/s/'+pr.code+'"><p></p>'+row(btn('Скопировать пример ссылки',"clip(document.getElementById('link').value)")+'<b>'+pr.code+'</b>'+btn('Скопировать код','clip(pr.code)'))+'<div class="line"></div>'+row(btn('Открыть как участник',"begin(false,'invite')",'main')+btn('Закрыть сбор',"pop('Закрыть сбор?','Новые прохождения станут недоступны. Уже полученные ответы останутся в отчёте.',btn('Закрыть сбор',stopAction,'danger'))",'flat'))))}
+const stopAction="pr.state=2;view('invite')"
+async function clip(v){try{await navigator.clipboard.writeText(v);say('Скопировано')}catch{prompt('Скопируйте текст',v)}}
+function begin(test,k){preview=test;origin=k;step=0;ans=[];view('intro')}
+function exitRun(){if(mode==='run')pop('Выйти из исследования?','Ответы этого прохождения не сохранятся.',btn('Выйти',"view(origin)",'danger'));else view(origin)}
+function intro(){return '<div class="narrow">'+panel(head(pr.title)+'<p>Заданий — '+flat().length+'. Можно пропустить отдельное задание или раздел. К предыдущему разделу вернуться не получится.</p><p>Выполняйте задания так, как поступили бы обычно.</p><p class="sub">'+(preview?'Это пробное прохождение. Ответы не попадут в отчёт.':'В отчёт в этой вкладке попадут ваши ответы и переходы по меню. Не указывайте личные данные. Обновите страницу, чтобы удалить данные.')+'</p>'+btn('Начать','resetStep()','main'))+'</div>'}
+function resetStep(){tree=[];trail=[];leaf='';current=0;let t=flat()[step];if(!t){if(!preview)pr.data.push(copy(ans));view('done');return}cats=t.kind===1?[]:L(t.cats);ans[step]=t.type===1?L(t.raw).map(()=>null):null;view('run')}
+function next(skip=false,all=false){if(mode!=='run'||(!skip&&!ready()))return;if(skip)ans[step]=null
+ if(all){const s=pr.ss.find(s=>s.ts.includes(flat()[step]));while(s.ts.includes(flat()[step+1]))ans[++step]=null}
+ step++;resetStep()}
+function run(){
+ const t=flat()[step],s=pr.ss.find(x=>x.ts.includes(t)),a=ans[step]
+ return '<div class="narrow">'+spread('<small>'+esc(s.n)+'</small><small>Задание '+(step+1)+' из '+flat().length+'</small>')+'<progress max="'+flat().length+'" value="'+step+'"></progress>'+
+ panel('<h1 style="font-size:23px">'+esc(t.q)+'</h1>'+(t.type===0?navTree(t):t.type===1?sorting(t):t.type===2?L(t.raw).map((v,i)=>'<label class="option"><input type="radio" name="choice" onchange="writeChoice('+i+')">'+esc(v)+'</label>').join(''):field('text','Ваш ответ','','writeAnswer(this.value)',5)))+
+ spread(row(btn('Пропустить','next(true)','flat')+(s.ts.includes(flat()[step+1])?btn('Пропустить раздел',"pop('Пропустить раздел?','Оставшиеся задания раздела останутся без ответа.',btn('Пропустить раздел','next(true,true)','main'))",'flat'):''))+'<span id="continue">'+btn(step+1===flat().length?(preview?'Завершить пробное прохождение':'Отправить ответы'):'Далее','next()','main',!ready())+'</span>')+'</div>'
+}
+function ready(){const a=ans[step];return Array.isArray(a)?a.some(has):!!a?.trim()}
+function writeChoice(i){writeAnswer(L(flat()[step].raw)[i])}
+function writeAnswer(value){ans[step]=value;enable()}
+function enable(){$('#continue button').disabled=!ready()}
+function options(t){return [...new Set(P(t).filter(p=>tree.every((v,i)=>p[i]===v)).map(p=>p[tree.length]).filter(Boolean))]}
+function branch(i){const v=options(flat()[step])[i];tree.push(v);trail.push(v);if(!options(flat()[step]).length)leaf=v;view('run')}
+function back(){tree.pop();leaf='';trail.push('↶ '+(tree.at(-1)||'В начало'));ans[step]=null;view('run')}
+function navTree(t){if(ans[step])return '<p>Вы выбрали «'+esc(leaf)+'».</p>'+btn('Изменить выбор','back()')
+ return (tree.length?btn('← Назад','back()','flat')+'<p class="sub">'+esc(tree.join(' → '))+'</p>':'<p>Выберите раздел, где вы стали бы искать ответ.</p>')+
+ (leaf?btn('Выбрать этот пункт','ans[step]=trail.slice();view(\'run\')','on'):options(t).map((x,i)=>btn(esc(x)+'<span>›</span>','branch('+i+')','option')).join(''))}
+function assign(i){let a=ans[step];a[current]=cats[i]||null;let n=a.findIndex(v=>!v);if(n>=0)current=n;view('run',true)}
+function addCat(){const n=$('#newCat').value.trim();if(!n||cats.includes(n)){$('#catErr').textContent='Введите новое название категории.';return}cats.push(n);assign(cats.length-1)}
+function sorting(t){let a=ans[step];return '<p>Выберите карточку, затем категорию. Чтобы переместить карточку, выберите её ещё раз.</p><small>Осталось распределить — '+a.filter(x=>!x).length+'</small>'+L(t.raw).map((x,i)=>btn(esc(x)+'<small>'+esc(a[i]||'Без категории')+'</small>','current='+i+';view(\'run\',true)','option '+(current===i?'on':''))).join('')+
+ '<h3>Куда поместить «'+esc(L(t.raw)[current])+'»?</h3>'+row(cats.map((x,i)=>btn(esc(x),'assign('+i+')')).join('')+(a[current]?btn('Убрать из категории','assign(-1)','flat'):''))+
+ (t.kind!==0?field('newCat','Своя категория','','')+'<p id="catErr" role="alert" class="error"></p>'+btn('Создать и поместить сюда','addCat()','on'):'')+ (a.some(has)&&a.some(x=>!x)?'<small>Можно продолжить. Остальные карточки останутся без категории.</small>':'')}
+function done(){return '<div class="narrow">'+panel(head(preview?'Пробное прохождение завершено':'Спасибо за участие!')+'<p>'+(preview?'Ответы не попали в отчёт.':'Ответы сохранены в этой вкладке.')+'</p>'+(preview?flat().map((t,i)=>'<div class="line"><b>'+names[t.type]+'</b><p>'+esc(format(t,ans[i]))+'</p></div>').join(''):'')+row(btn(origin==='edit'?'К редактированию':'Вернуться',"view(origin)",'main')+(preview?btn('Пройти ещё раз','step=0;ans=[];resetStep()'):'')))+'</div>'}
+
+function format(t,a){return !has(a)?'Нет ответа':t.type===0?a.join(' → '):t.type===1?L(t.raw).map((v,i)=>v+' — '+(a[i]||'без категории')).join(', '):a}
+function outcome(t,x){if(!has(x))return 'Нет записи пути';let end=[];x.forEach(v=>v.startsWith('↶ ')?end.pop():end.push(v));return end.join(' / ')===t.goal?'Выбрали ожидаемый ответ':'Выбрали другой пункт'}
+function report(){
+ const t=flat()[ri],a=pr.data.map(x=>x[ri]),valid=a.filter(has),n=valid.length,N=a.length
+ let top=head(pr.title,row(pr===demo?btn('Пройти пример',"begin(true,'report')"):pr.state?go('Приглашение','invite'):go('Редактировать','edit'),))+'<p class="sub">'+(pr===demo?'Учебные данные':'В этой вкладке')+'　·　Прохождений — '+N+'</p>'
+ if(!N)return top+panel('<h2>Пока нет прохождений</h2><p>Когда участник отправит ответы, здесь появятся результаты. Пробные ответы в отчёт не попадают.</p>')
+ let side='<aside class="panel"><h2>Задания</h2>'+flat().map((x,i)=>btn((i+1)+'. '+names[x.type],"ri="+i+";filter='';groupBy=false;view('report')",ri===i?'on':'')).join('')+'</aside>'
+ const bar=(k,v,total=n)=>spread('<span>'+esc(k)+'</span><b>'+v+' из '+total+'</b>')+'<div class="bar"><i style="width:'+100*v/total+'%"></i></div>'
+ let info='',tabs=[],firsts=[]
+ if(!n)info='Нет данных по этому заданию.'
+ else if(!t.type){
+ firsts=[...new Set(valid.map(x=>x[0]))];tabs=['Выбрали ожидаемый ответ','Выбрали другой пункт','Нет записи пути']
+ info='<p>Ожидаемый ответ — '+esc(t.goal.replaceAll(' / ',' → '))+'</p>'+bar('Выбрали ожидаемый ответ',valid.filter(x=>outcome(t,x)===tabs[0]).length)+bar('Нет записи пути',N-n,N)+(pr===demo?'<p class="note">В двух из трёх записанных маршрутов поиск начался с «Помощи». Один из этих путей привёл к ожидаемому ответу. Выберите «Помощь», чтобы сравнить оба пути.</p>':'')+'<h3>С чего начали поиск</h3>'+firsts.map((k,i)=>btn(esc(k)+' · '+valid.filter(x=>x[0]===k).length+' из '+n,"filter="+(i+1)+";view('report',true)",filter===i+1?'option on':'option')+'<div class="bar"><i style="width:'+100*valid.filter(x=>x[0]===k).length/n+'%"></i></div>').join('')+'<small>Выберите раздел, чтобы увидеть пути с таким началом. Учитываем только записанные маршруты. ↶ означает возврат.</small>'
+ }else if(t.type===1){
+ let cards=L(t.raw),groups=[...new Set([...(t.kind===1?[]:L(t.cats)),...valid.flat().filter(has)])]
+ if(valid.flat().includes(null))groups.push(null)
+ let rows=groupBy?groups:cards,cols=groupBy?cards:groups
+ let fmt=v=>esc(v??'Без категории')
+ info='<h3>Распределение карточек</h3><p>Чем темнее ячейка, тем чаще карточку помещали в эту категорию. В ячейках указано число прохождений. С ответом — '+n+'.</p>'+btn(groupBy?'По карточкам':'По категориям',"groupBy=!groupBy;view('report',true)",'on')+'<div class="scroll"><table><tr><th>'+(groupBy?'Категория':'Карточка')+'</th>'+cols.map(c=>'<th>'+fmt(c)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><th>'+fmt(r)+'</th>'+cols.map(c=>{const value=valid.filter(x=>x[cards.indexOf(groupBy?c:r)]===(groupBy?r:c)).length;return '<td style="background:rgba(95,65,191,'+(.24*value/n)+')">'+value+'</td>'}).join('')+'</tr>').join('')+'</table></div><details><summary>Какие карточки объединяли</summary>'+cards.map((v,i)=>cards.slice(i+1).map((w,j)=>bar(v+' + '+w,valid.filter(x=>x[i]&&x[i]===x[j+i+1]).length)).join('')).join('')+'</details>'
+ }else if(t.type===2)info=L(t.raw).map(k=>bar(k,valid.filter(x=>x===k).length)).join('')
+ else info='<h3>Повторяющиеся ответы</h3>'+([...new Set(valid)].filter(x=>valid.filter(y=>y===x).length>1).map(x=>bar(x,valid.filter(y=>y===x).length)).join('')||'Все ответы разные.')
+ return top+'<div class="stack">'+side+'<div>'+panel('<h2>'+esc(t.q)+'</h2><p class="sub">С ответом — '+n+' из '+N+'</p>'+info)+panel('<h2>Ответы</h2>'+(typeof filter==='number'?'<p>Первый шаг — '+esc(firsts[filter-1])+'</p>':'')+(!t.type?row(['',...tabs].map((x,i)=>btn(x||'Все',"filter='"+x+"';view('report',true)",filter===x?'on':'flat')).join('')):'')+
+ (a.map((x,i)=>filter&&(typeof filter==='number'?x?.[0]!==firsts[filter-1]:filter!==outcome(t,x))?'':'<div class="line"><small>Прохождение '+(i+1)+(!t.type?' · '+outcome(t,x):'')+'</small>'+esc(format(t,x))+'</div>').join('')||'Подходящих ответов нет.')+
+ row(btn('Скачать все ответы в JSON','download()')+btn('Распечатать задание','print()')) )+'</div></div>'}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pr,null,2)],{type:'application/json'}));a.download='ia-ia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+view('home')
+</script></body></html>
