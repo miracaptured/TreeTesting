@@ -14,7 +14,10 @@ from typing import Annotated
 from .auth import ACCESS_TOKEN_EXPIRE_MINUTES, AdditionalUserDataForm, Token, authenticate, create_access_token, get_current_active_user, hash_password
 from starlette.responses import Response
 
+from .studio import router as studio_router, drafts as studio_router_drafts
+
 app = FastAPI()
+app.include_router(studio_router)
 
 origins = [
     "http://localhost",
@@ -103,6 +106,8 @@ def device_allowed(allowed, request: Request):
 
 @app.get("/survey/{survey_id}")
 async def get_survey(survey_id: str, request: Request):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     returned_survey = survey_service.get_survey(survey_id)
     if returned_survey is None:
         return {}
@@ -122,6 +127,8 @@ async def get_survey(survey_id: str, request: Request):
 
 @app.get("/survey/{survey_id}/author", dependencies=[Depends(require_owner)])
 async def get_author_survey(survey_id: str):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     return {"data": survey_service.get_survey(survey_id)}
 
 @app.post("/survey")
@@ -134,6 +141,8 @@ async def create_survey(survey: StudyInput, user: Annotated[UserBase, Depends(ge
 
 @app.post("/survey/{survey_id}")
 async def update_survey(survey_id: str, survey: StudyUpdate, user: Annotated[UserBase, Depends(get_current_active_user)]):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     if survey.survey_id != survey_id:
         raise HTTPException(400, "Идентификаторы исследования не совпадают.")
     try:
@@ -158,6 +167,8 @@ async def delete_survey(survey_id: str, _: Annotated[None, Depends(require_owner
 
 @app.post("/survey/response/{survey_id}")
 async def add_response(survey_id: str, response: ResponseSchema, request: Request):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     if survey_id != response.survey_id:
         raise HTTPException(400, "Идентификаторы исследования не совпадают.")
     study = survey_storage.get_survey(survey_id)
@@ -173,6 +184,8 @@ async def add_response(survey_id: str, response: ResponseSchema, request: Reques
 
 @app.get("/survey/{survey_id}/answers")
 async def get_responses_by_survey(survey_id: str, _: Annotated[None, Depends(require_owner)],):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     result = survey_service.get_survey_with_answers(survey_id)
 
     return {
@@ -185,6 +198,8 @@ async def get_responses_by_survey(survey_id: str, _: Annotated[None, Depends(req
     },
 }, response_class=Response)
 async def get_responses_by_survey_file(survey_id: str, _: Annotated[None, Depends(require_owner)],):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     result = analytics_service.get_all_responses_file(survey_id)
 
     return Response(content=result,
@@ -192,6 +207,8 @@ async def get_responses_by_survey_file(survey_id: str, _: Annotated[None, Depend
 
 @app.get("/analytics/my/{survey_id}")
 async def get_analytics(survey_id: str, _: Annotated[None, Depends(require_owner)],):
+    if survey_id.startswith("ia-"):
+        raise HTTPException(404, "Используйте маршрут Studio.")
     result = analytics_service.get_analytics_report(survey_id)
     return {
         "data": result.toJSON()
@@ -200,6 +217,9 @@ async def get_analytics(survey_id: str, _: Annotated[None, Depends(require_owner
 @app.get("/analytics/my")
 async def get_analytics_list(user: Annotated[UserBase, Depends(get_current_active_user)],):
     creator_id = user_service.get_user_db(user.email).user_id
-    return {
-        "data": list(map(lambda r: r.toJSON(), analytics_service.get_reports_list(creator_id)))
-    }
+    reports = [r.toJSON() for r in analytics_service.get_reports_list(creator_id)]
+    drafts = studio_router_drafts(creator_id)
+    for row in reports:
+        if row['surveyId'] in drafts:
+            row['studioDraft'] = True
+    return {"data": reports}

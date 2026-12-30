@@ -1,0 +1,157 @@
+// Loaded after the same editor and renderer as the offline Studio build.
+;(() => {
+ const send=(action,body)=>parent.postMessage({channel:'ia-studio',action,body},'*')
+ const kinds=['desktop','phone','tablet']
+ const bar=document.createElement('div')
+ bar.className='flex'
+ bar.style.cssText='max-width:1180px;margin:auto;padding:12px;flex-wrap:wrap'
+ const css=document.createElement('style')
+ css.textContent='nav,#sourceData{display:none!important} body{padding-top:0} @media print{body>div.flex,button{display:none!important}}'
+ document.head.append(css)
+ document.body.prepend(bar)
+ const status=document.createElement('span')
+ status.setAttribute('role','alert')
+ function button(text,fn,id,primary=false){
+   const b=document.createElement('button')
+   b.id=id;b.className=primary?'btn':'btn light';b.textContent=text;b.onclick=fn
+   bar.append(b);return b
+ }
+ function message(text){
+   document.body.inert=false
+   el('pages').innerHTML='<div class="small"><h1></h1></div>'
+   el('pages').querySelector('h1').textContent=text
+ }
+ el('sourceData').value='mine'
+ let role, pending=false, retry
+ const originalShow=show
+ show=n=>{
+   originalShow(n)
+   bar.hidden=n===3
+   if(el('backEditor'))el('backEditor').hidden=n===2
+   for(const id of ['draft','publish','exampleStudy'])if(el(id))el(id).hidden=n!==2
+ }
+ function edit(initial){
+   const sample=structuredClone(groups)
+   const doc=initial?.doc
+   policy=doc?.rules||{}
+   groups=doc?.groups||[newGroup('Раздел 1')]
+   el('studyName').value=doc?.name||''
+   el('studyDesc').value=doc?.description||''
+   kinds.forEach((v,i)=>el('device'+i).checked=!doc||doc.devices.includes(v))
+   for(const g of groups){
+     for(const id of [g.sid,...g.tasks.map(b=>b.uid)])seq=Math.max(seq,+id.slice(1))
+   }
+   for(const b of authorItems()){openForm(b);stash()}
+   renderStudy()
+   button('К заданиям',()=>go(2),'backEditor')
+   if(!doc)button('Пример магазина',()=>{
+     if(authorItems().length&&!confirm('Заменить задания примером магазина?'))return
+     groups=structuredClone(sample);policy={};el('studyName').value='Навигация магазина'
+     renderStudy();send('dirty')
+   },'exampleStudy')
+   function save(published){
+     stash()
+     const name=clean(el('studyName').value)
+     if(!name){el('studyName').focus();status.textContent='Укажите название исследования.';return}
+     const devices=kinds.filter((v,i)=>checked('device'+i))
+     if(!devices.length){status.textContent='Выберите устройство.';return}
+     if(published){
+       const items=listBlocks(),bad=items.find(b=>b.issue)
+       if(!items.length){status.textContent='Добавьте хотя бы одно задание.';return}
+       if(bad){renderStudy(bad.uid,true);el('notice').textContent=bad.issue;return}
+       if(validation(items)>=0){logicOpen();status.textContent='Проверьте переходы.';return}
+     }
+     const snapshot=structuredClone(groups)
+     for(const b of snapshot.flatMap(g=>g.tasks)){delete b.cfg;delete b.issue}
+     document.body.inert=true
+     send('save',{version:initial?.version,doc:{name,description:el('studyDesc').value,
+       devices,published,groups:snapshot,rules:policy}})
+   }
+   if(!initial?.locked){
+     button('Сохранить черновик',()=>save(false),'draft')
+     button('Сохранить и открыть по коду',()=>save(true),'publish',true)
+     for(const event of ['input','change','drop','click'])el('studyBuilder').addEventListener(event,e=>{
+       if(event!=='click'||e.target.closest('button'))send('dirty')
+     })
+   }else{
+     status.textContent='Уже есть ответы. Чтобы внести изменения, создайте копию в кабинете.'
+     status.textContent+=' Здесь можно проверить сценарий без сохранения.'
+   }
+   show(2)
+ }
+ function analytics(data){
+   if(!data.submissions.length)return message('Пока нет завершённых прохождений')
+   const tasks=new Map(data.plan.map(t=>[t.uid,t]))
+   data.submissions.forEach(({answers,log},i)=>{
+     for(const a of answers)mine.push({...a.followTask||tasks.get(a.uid),...a,id:i+1})
+     const details=log.map(row=>{
+       const p=data.doc.rules[row.uid]
+       const n=/^Правило (\d+)$/.exec(row.why)
+       const rule=n?p?.rules[Number(n[1])-1]:row.why.includes('услови')?p?.gate:null
+       return rule?{...row,why:row.why+' · '+reason(rule,data.plan)}:row
+     })
+     storeRun(i+1,data.plan,data.doc.rules,details,ledger)
+   })
+   reportType=data.plan[0].i
+   go(4)
+ }
+ const attempt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+ let version
+ const answers=[]
+ function request(){
+   pending=true;document.body.inert=true
+   send('step',{attempt,version,answers})
+ }
+ function participant(){
+   show(3)
+   el('question').textContent='Загружаем задание…'
+   record=data=>{
+     if(pending)return
+     const {uid,step,order,group}=current
+     answers.push({uid,step,group,order,events,skip:!!data.skip,answer:data.answer,cats:data.cats,
+       comment:data.comment,seconds:Math.round((performance.now()-began)/1000)})
+     request()
+   }
+   request()
+ }
+ function next(result){
+   pending=false;document.body.inert=false
+   if(result.done)return message('Спасибо! Ваши ответы сохранены.')
+   if(result.blocked)return message('Для прохождения подойдёт устройство из списка — '+
+     devices.filter((v,i)=>result.blocked.includes(kinds[i])).join(', ').toLowerCase()+'.')
+   version=result.version
+   flowActive=true;runPlan=[];runPolicy={};queue=[result.task];batch=answers
+   el('studyDesc').value=result.description
+   play()
+   el('exitPreview').hidden=true
+   el('progress').textContent='Задание '+(answers.length+1)
+   el('next').textContent='Далее'
+   el('question').tabIndex=-1;el('question').focus()
+ }
+ window.addEventListener('message',e=>{
+   if(e.source!==parent||e.data?.channel!=='ia-host')return
+   const {mode,initial,result,failure}=e.data
+   if(failure){
+     document.body.inert=false;bar.hidden=false;status.textContent=failure
+     if(role==='participant'){
+       el('pages').inert=true
+       retry??=button('Повторить',request,'retry')
+     }
+   }else if(result&&role==='participant'){
+     bar.hidden=true;next(result)
+     el('pages').inert=false
+   }else if(mode&&!role){
+     role=mode
+     if(role!=='participant')button('В кабинет',()=>send('dashboard'),'dashboard')
+     bar.append(status)
+     if(role==='edit')edit(initial)
+     if(role==='report')analytics(initial)
+     if(role==='participant')participant()
+   }
+ })
+ el('pages').style.visibility='hidden'
+ window.addEventListener('message',e=>{
+   if(e.source===parent&&e.data?.channel==='ia-host')el('pages').style.visibility=''
+ })
+ send('ready')
+})()

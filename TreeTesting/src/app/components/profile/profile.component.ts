@@ -53,6 +53,10 @@ export class ProfileComponent implements OnInit {
   }
 
   duplicateSurvey(surveyId: string) {
+    if (surveyId.startsWith('ia-')) {
+      this._surveyService.duplicateStudio(surveyId).subscribe(() => this.loadSurveyList());
+      return;
+    }
     this._surveyService.getOwnedSurveyById(surveyId)
       .pipe(
         catchError(err => {

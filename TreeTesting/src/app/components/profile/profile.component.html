@@ -1,16 +1,17 @@
 <div class="dashboard-content" *transloco="let t;">
     <mat-card>
-        <div class="actions" fxLayout="row">
+        <div class="actions" fxLayout="row wrap">
             <button mat-raised-button color="primary" routerLink="/new-survey">{{t('sidenav.newSurveyLabel')}}</button>
+            <button mat-button routerLink="/classic-survey">Классический редактор</button>
             <span class="flex-spacer"></span>
-            <mat-form-field style="width: 70vw">
+            <mat-form-field style="width:min(42vw, 600px)">
                 <input matInput [placeholder]="t('survey.searchPlaceholder')" (keyup)="applyFilter($event)">
             </mat-form-field>
         </div>
         <mat-table [dataSource]="surveys" class="mat-elevation-z8 full-width-table">
             <ng-container matColumnDef="name">
                 <mat-header-cell *matHeaderCellDef> {{t('survey.table.nameLabel')}} </mat-header-cell>
-                <mat-cell *matCellDef="let survey"> {{survey.surveyName}} </mat-cell>
+                <mat-cell *matCellDef="let survey"> {{survey.surveyName}} <small *ngIf="survey.studioDraft"> · Черновик</small> </mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="responses">
@@ -34,7 +35,7 @@
                     </a>
                     <button
                         mat-icon-button
-                        [cdkCopyToClipboard]="survey.surveyId"
+                        [disabled]="survey.studioDraft" [cdkCopyToClipboard]="survey.surveyId"
                         (click)="showMessageCopy()"
                         matTooltip="{{t('survey.table.shareLabel')}}">
                         <mat-icon svgIcon="share"></mat-icon>

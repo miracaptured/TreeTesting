@@ -73,6 +73,20 @@ def run_api(pgdata):
         if not Path(actual).samefile(pgdata):
             raise RuntimeError('Refusing to use a different cluster')
         print('PostgreSQL', connection.exec_driver_sql('SHOW server_version').scalar_one())
+    if sys.argv[1:] == ['--studio-migration']:
+        sql = (SRC.parent / 'migrations' / 'studio.sql').read_text(encoding='utf-8')
+        with main_engine.connect().execution_options(isolation_level='AUTOCOMMIT') as conn:
+            for table in ('survey', 'response'):
+                conn.exec_driver_sql(f'CREATE TEMP TABLE {table} (survey_id varchar)')
+                conn.exec_driver_sql(f"INSERT INTO {table} VALUES ('пример')")
+            for _ in range(2):
+                conn.exec_driver_sql(sql)
+                for table in ('survey', 'response'):
+                    rows = conn.exec_driver_sql(f'SELECT survey_id,studio FROM {table}').all()
+                    if rows != [('пример', None)]:
+                        raise RuntimeError('The migration did not preserve the synthetic row')
+        print('PASS studio migration twice on synthetic legacy rows')
+        return
     Base.metadata.create_all(main_engine)
     with socket.socket() as sock:
         sock.bind((HOST, 0))
@@ -124,7 +138,7 @@ def run_api(pgdata):
                 # No application data is seeded. The author must register through Angular.
                 subprocess.run([os.environ.get('PLAYWRIGHT_PYTHON', sys.executable),
                                 str(SRC.parent / 'tests' / 'angular_journey.py'), edit.BASE],
-                               check=True, timeout=420 if audit else 180, env=env)
+                               check=True, timeout=420 if audit or os.getenv('IA_STUDIO') else 180, env=env)
                 if audit:
                     tree, target, sent, reads = json.loads(trace_file.read_text())
                     with main_engine.connect() as conn:

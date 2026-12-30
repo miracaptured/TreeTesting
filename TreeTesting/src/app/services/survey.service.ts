@@ -114,6 +114,10 @@ export class SurveyService {
     return this._api.postTypeRequest('survey', b);
   }
 
+  duplicateStudio(id: string) {
+    return this._api.postTypeRequest('studio/' + id + '/copy', {});
+  }
+
   getOwnedSurveyById(id) {
     return this._api.getTypeRequest(`survey/${id}/author`);
   }

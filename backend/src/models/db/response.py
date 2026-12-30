@@ -1,3 +1,4 @@
+from sqlalchemy.dialects.postgresql import JSONB
 from models.db.base import Base
 from sqlalchemy import Column, String, Integer, DateTime
 
@@ -22,3 +23,4 @@ class Response(Base):
     survey_id     =   Column(String, primary_key=True)
     date_created  =   Column(DateTime)
     time_spent_seconds = Column(Integer)
+    studio = Column(JSONB, nullable=True)

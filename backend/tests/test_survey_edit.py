@@ -36,6 +36,55 @@ def author():
 
 @unittest.skipUnless(os.getenv('IA_DISPOSABLE_DB') == '1', 'Requires an isolated test API')
 class SurveyTests(unittest.TestCase):
+    def test_studio(self):
+        token, outsider = author(), author()
+        quiz = dict(uid='q2', i=2, enabled=True, q='Что покупали?', pins=['Чай'],
+                    rich=dict(sub='За месяц',body='<b>Товары</b>'),
+                    inputs=dict(q2='Что покупали?', options='Чай\nКофе\nСок', pickMode='multi',
+                                minPick='2',maxPick='2',otherOpt=True,noneOpt=True,optional=False,
+                                shuffle=True,carry='yes',follow='Что чаще?',answerStyle='list',correct=''))
+        cards = dict(uid='q3',i=1,enabled=True,q='Группы',rich=dict(sub='',body=''),
+                     inputs=dict(q1='Группы',cards='Чай\nСок',groups='Напитки',kind='hybrid',layoutPick='2'))
+        doc = dict(name='Каталог',description='',devices=['phone'],published=True,rules={},
+                   groups=[dict(sid='q1',name='Раздел',desc='',tasks=[quiz,cards])])
+        status, saved = call('/studio/create',dict(doc=doc),token)
+        self.assertEqual(status,200)
+        root = '/studio/'+saved['id']
+        for route in ('/report','/author'):
+            self.assertEqual(call(root+route,token=outsider)[0],404)
+            self.assertIn(call(root+route)[0],(401,403))
+        def step():
+            return call(root+'/step',data)
+        data = dict(attempt=uuid4().hex,answers=[])
+        self.assertEqual(step()[1],dict(blocked=['phone']))
+        doc['devices'] = ['desktop','phone','tablet']
+        update = dict(doc=doc,version=saved['version'])
+        self.assertEqual(call(root+'/save',update,outsider)[0],404)
+        self.assertEqual(call(root+'/save',update,token)[0],200)
+        self.assertEqual(call(root+'/save',update,token)[0],409)
+        first = step()[1]
+        self.assertTrue({'correct','follow','carry','rules'}.isdisjoint(first['task']))
+        data['version'] = first['version']
+        main = dict(uid='q2',step='q2',seconds=3,skip=False,order=first['task']['opts'],answer=['Чай'])
+        data['answers'].append(main)
+        self.assertEqual(step()[0],422)
+        main['answer'] = ['Чай','Кофе']
+        self.assertEqual(step()[1]['task']['opts'],['Чай','Кофе'])
+        data['answers'].append(dict(main,step='follow',order=['Чай','Кофе'],answer='Чай'))
+        self.assertEqual(step()[1]['task']['layout'],'2')
+        self.assertEqual(call(root+'/report',token=token)[1]['submissions'],[])
+        data['answers'].append(dict(uid='q3',step='q3',seconds=4,skip=False,
+                                    cats=['Напитки','Моё'],answer=['Напитки','Моё']))
+        for _ in range(2):
+            self.assertEqual(step()[1],dict(done=True))
+        report = call(root+'/report',token=token)[1]
+        self.assertEqual(len(report['submissions']),1)
+        self.assertEqual(len(report['submissions'][0]['answers']),3)
+        self.assertEqual(call(root+'/save',dict(doc=doc,version=first['version']),token)[0],409)
+        copy = call(root+'/copy',{},token)[1]['id']
+        self.assertEqual(call('/studio/'+copy+'/step',data)[0],404)
+        self.assertEqual(call('/studio/'+copy+'/report',token=token)[1]['submissions'],[])
+
     def test_device_and_layout_compatibility(self):
         token = author()
         task = dict(type=2, name='Покупки', question='Разложите карточки', tree='{}',

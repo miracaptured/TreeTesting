@@ -376,7 +376,7 @@ def run(browser, backend):
         ctx = browser.new_context(user_agent=ua, locale='ru-RU', viewport=size,
                                   is_mobile=touch, has_touch=touch,
                                   permissions=['clipboard-read', 'clipboard-write'],
-                                  service_workers='block')
+                                  service_workers='allow' if os.getenv('IA_STUDIO') else 'block')
         ctx.route('**/*', local)
         page = ctx.new_page()
         page.set_default_timeout(12000)
@@ -384,6 +384,10 @@ def run(browser, backend):
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
 
+    if os.getenv('IA_STUDIO'):
+        from studio_journey import check
+        check(session, backend, button, errors)
+        return
     if os.getenv('IA_LARGE'):
         from large_report import inspect_ui
         inspect_ui(session(), button, Path(os.environ['IA_LARGE']))
@@ -410,7 +414,7 @@ def run(browser, backend):
     dashboard = author.locator('app-profile')
     expect(dashboard.locator('mat-table')).to_be_visible()
     expect(dashboard.locator('mat-row')).to_have_count(0)
-    button(dashboard, 'Создать опрос').click()
+    button(dashboard, 'Классический редактор').click()
     print('PASS registration and dashboard', flush=True)
     button(author, 'Добавить раздел').click()
     group = author.locator('#page-0')

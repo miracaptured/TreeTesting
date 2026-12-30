@@ -9,8 +9,15 @@ import { AnalyticsComponent } from './components/analytics/survey-analytics/anal
 import { HelpComponent } from './components/help/help.component';
 import { EditSurveyComponent } from './components/surveys/edit-survey/edit-survey.component';
 
+const studio = () => import('./studio/studio.component').then(m => m.StudioComponent);
+const editStudio = {loadComponent:studio, data:{mode:'edit'}, canDeactivate:[(c:any) => c.canLeave()]};
+const studioId = (_route:any, segments:any[]) => !!segments[1]?.path.startsWith('ia-');
 const routes: Routes = [
-  {path: 'new-survey', component: NewSurveyComponent},
+  {path:'new-survey', ...editStudio},
+  {path:'classic-survey', component:NewSurveyComponent},
+  {path:'edit-survey/:id', canMatch:[studioId], ...editStudio},
+  {path:'analytics/:id', canMatch:[studioId], loadComponent:studio, data:{mode:'report'}},
+  {path:'survey/:id', canMatch:[studioId], loadComponent:studio, data:{mode:'participant'}},
   {path: 'dashboard', component: ProfileComponent},
   {path: 'login', component: LoginComponent},
   {path: 'survey/:id', component: SurveyResponseComponent},
