@@ -295,7 +295,22 @@ def get_reports_list(user_id):
     return reports
 
 
+import json
+import re
 import xlsxwriter
+
+
+def worksheet_name(name, used):
+    base = re.sub(r"[\[\]:*?/\\]", "_", name).strip("' ") or "Задание"
+    title = base[:31].rstrip("'")
+    count = 1
+    while title.casefold() in used:
+        count += 1
+        suffix = f" ({count})"
+        title = base[:31-len(suffix)] + suffix
+    used.add(title.casefold())
+    return title
+
 
 def get_all_responses_file(survey_id):
     tasks = task_storage.get_tasks_by_survey(survey_id)
@@ -305,17 +320,24 @@ def get_all_responses_file(survey_id):
     })
     bold = workbook.add_format({'bold': True})
 
+    used = set()
     for task in tasks:
-        worksheet = workbook.add_worksheet(task.name)
+        worksheet = workbook.add_worksheet(worksheet_name(task.name, used))
         answer_groups = answer_storage.get_answer_groups_by_task_group(survey_id, task.task_group_name)
         answers = get_answers_by_task(survey_id, task.task_group_name, task.task_id)
         worksheet.write("A1", "RESPONSE ID", bold)
         worksheet.write("B1", "ANSWER VALUE", bold)
         worksheet.write("C1", "TIME SPENT (sec.)", bold)
-        # response_id | answer value depending on task type | time spent in seconds
+        worksheet.write("D1", "TASK GROUP", bold)
+        worksheet.write("E1", "TASK NAME", bold)
+        worksheet.write("F1", "TREE TRACE (JSON)", bold)
         row = 1
         for answer in answers:
             worksheet.write(row, 0, answer.response_id)
+            worksheet.write_string(row, 3, task.task_group_name)
+            worksheet.write_string(row, 4, task.name)
+            if task.type == 3:
+                worksheet.write_string(row, 5, json.dumps(answer.tree_trace, ensure_ascii=False))
 
             # text task
             if task.type == 0:
