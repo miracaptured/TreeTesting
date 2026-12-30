@@ -4,7 +4,8 @@ from fastapi import FastAPI, HTTPException, Depends, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
-from models.service import SurveySchema, ResponseSchema, UserBase, SurveyDbSchema
+from models.service import ResponseSchema, UserBase
+from .study_input import StudyInput, StudyUpdate
 from dataaccess.storages.survey_storage import SurveyEditConflict
 from dataaccess.storages import survey_storage
 from services import user_service, survey_service, analytics_service
@@ -115,7 +116,7 @@ async def get_author_survey(survey_id: str):
     return {"data": survey_service.get_survey(survey_id)}
 
 @app.post("/survey")
-async def create_survey(survey: SurveySchema, user: Annotated[UserBase, Depends(get_current_active_user)],):
+async def create_survey(survey: StudyInput, user: Annotated[UserBase, Depends(get_current_active_user)],):
     creator_id = user_service.get_user_db(user.email).user_id
     result = survey_service.add_survey(survey, creator_id)
     return {
@@ -123,7 +124,7 @@ async def create_survey(survey: SurveySchema, user: Annotated[UserBase, Depends(
     }
 
 @app.post("/survey/{survey_id}")
-async def update_survey(survey_id: str, survey: SurveyDbSchema, user: Annotated[UserBase, Depends(get_current_active_user)]):
+async def update_survey(survey_id: str, survey: StudyUpdate, user: Annotated[UserBase, Depends(get_current_active_user)]):
     if survey.survey_id != survey_id:
         raise HTTPException(400, "Идентификаторы исследования не совпадают.")
     try:
