@@ -1,0 +1,172 @@
+"""Run only via run_disposable_pg.py --browser. Requires the built Angular client."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from playwright.sync_api import expect, sync_playwright
+
+DIST = Path(__file__).resolve().parents[2] / 'TreeTesting' / 'dist' / 'tree-testing'
+WEB = 'http://localhost:4200'
+API = 'http://localhost:8000'
+
+
+def drag(page, source, target):
+    source.scroll_into_view_if_needed()
+    target.scroll_into_view_if_needed()
+    source.hover()
+    box = target.bounding_box()
+    page.mouse.down()
+    try:
+        x = box['x'] + box['width'] / 2
+        y = box['y'] + min(32, box['height'] / 2)
+        page.mouse.move(x, y, steps=24)
+        page.mouse.move(x + 3, y + 2, steps=4)
+    finally:
+        page.mouse.up()
+    # CDK displays a placeholder before it commits the transfer.
+    expect(page.locator('.cdk-drag-preview, .cdk-drag-placeholder')).to_have_count(0)
+    page.evaluate("() => Promise.all(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished.catch(() => {})))")
+
+
+def button(page, name):
+    return page.get_by_role('button', name=name, exact=True)
+
+
+def run(browser, backend):
+    def local(route):
+        req = route.request
+        url = urlsplit(req.url)
+        if req.url.startswith(API + '/'):
+            return route.continue_(url=backend + req.url[len(API):])
+        if not req.url.startswith(WEB + '/'):
+            return route.abort()
+        path = (DIST / url.path.lstrip('/')).resolve()
+        if not path.is_relative_to(DIST):
+            return route.abort()
+        if req.resource_type == 'document':
+            path = DIST / 'index.html'
+        if not path.is_file():
+            return route.fulfill(status=404, body='Missing asset')
+        return route.fulfill(path=path)
+
+    errors = []
+
+    def session():
+        ctx = browser.new_context(locale='ru-RU', viewport={'width': 1580, 'height': 1300},
+                                  permissions=['clipboard-read', 'clipboard-write'],
+                                  service_workers='block')
+        ctx.route('**/*', local)
+        page = ctx.new_page()
+        page.set_default_timeout(12000)
+        page.on('pageerror', lambda error: errors.append(str(error)[:200]))
+        page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
+        return page
+
+    author = session()
+    author.get_by_text('Зарегистрироваться', exact=True).click()
+    form = author.locator('app-register')
+    form.get_by_placeholder('Эл. почта').fill(uuid4().hex + '@example.invalid')
+    form.get_by_placeholder('Пароль').fill(uuid4().hex)
+    form.get_by_placeholder('Имя пользователя').fill('Тестовый автор')
+    button(form, 'Подтвердить').click()
+    dashboard = author.locator('app-profile')
+    expect(dashboard.locator('mat-table')).to_be_visible()
+    expect(dashboard.locator('mat-row')).to_have_count(0)
+    button(dashboard, 'Создать опрос').click()
+    print('PASS registration and dashboard', flush=True)
+    button(author, 'Добавить раздел').click()
+    group = author.locator('#page-0')
+    for label in ['Поиск в дереве', 'Карточная сортировка']:
+        drag(author, author.locator('#task-types-list').get_by_text(label, exact=True), group)
+        expect(group.get_by_text(label, exact=True)).to_be_visible()
+
+    forms = author.locator('app-new-task-form')
+    tree = forms.filter(has=author.locator('app-new-tree-task'))
+    tree.locator('[name=inputQuestion]').fill('Где найти заказ?')
+    tree.locator('input[type=file]').set_input_files({
+        'name': 'menu.json', 'mimeType': 'application/json',
+        'buffer': json.dumps({'Покупки': {'Заказы': {}}, 'Помощь': {}}).encode()
+    })
+    tree.get_by_text('Покупки', exact=True).click()
+    leaf = tree.locator('mat-tree-node').filter(has_text='Заказы')
+    leaf.locator('button:has([svgicon=check_icon])').click()
+
+    cards = forms.filter(has=author.locator('app-new-cardsort-task'))
+    cards.locator('[name=inputQuestion]').fill('Разложите карточки')
+    cards.locator('mat-select').click()
+    author.get_by_role('option', name='закрытый', exact=True).click()
+    for label, values in [('Карточки', ['Чек', 'Заказ', 'Чат']),
+                          ('Категории', ['Покупки', 'Помощь'])]:
+        tile = cards.locator('mat-grid-tile').filter(has_text=label)
+        for name in values:
+            tile.locator('mat-grid-tile-header button').click()
+            field = tile.locator('app-conditional-input').last
+            field.locator('button').click()
+            field.locator('input').fill(name)
+            field.locator('input').press('Enter')
+            expect(field).to_contain_text(name)
+
+    button(author, 'Завершить и сохранить').click()
+    study = author.locator('mat-row').filter(has_text='Новое исследование')
+    expect(study.locator('mat-cell').nth(1)).to_have_text('0')
+    study.locator('button:has([svgicon=share])').click()
+    code = author.evaluate('navigator.clipboard.readText()')
+    assert code.strip()
+    study.locator('a[href*="/analytics/"]').click()
+    expect(author.get_by_text('Пока нет прохождений.', exact=False)).to_be_visible()
+    expect(author.locator('#report app-task-info')).to_have_count(0)
+    print('PASS create, copy invitation and empty report', flush=True)
+
+    guest = session()
+    guest.get_by_placeholder('Введите код исследования').fill(code)
+    button(guest, 'Найти исследование').click()
+    menu = guest.locator('app-tree-edit')
+    menu.get_by_text('Покупки', exact=True).click()
+    menu.get_by_text('Заказы', exact=True).click()
+    button(menu, 'Я бы нашел это здесь').click()
+    expect(menu.get_by_role('status')).to_contain_text('Выбрано — Заказы')
+    board = guest.locator('app-board')
+    for name, category in [('Чек', 'Покупки'), ('Заказ', 'Покупки'), ('Чат', 'Помощь')]:
+        col = board.locator('.item').filter(has_text=category).locator('app-column')
+        drag(guest, board.get_by_text(name, exact=True), col.locator('.lst-vals'))
+        expect(col.get_by_text(name, exact=True)).to_be_visible()
+    expect(board.locator('.values-column .val')).to_have_count(0)
+    with guest.expect_response(lambda r: '/survey/response/' in r.url and r.request.method == 'POST') as resp:
+        button(guest, 'Завершить и сохранить').click()
+
+    assert resp.value.ok
+    expect(guest.get_by_text('Спасибо за участие в исследовании!', exact=True)).to_be_visible()
+    print('PASS anonymous route and card submission', flush=True)
+
+    for _ in range(2):
+        author.go_back(timeout=60000)
+        expect(study.locator('mat-cell').nth(1)).to_have_text('1')
+        with author.expect_response(lambda r: '/analytics/my/' in r.url and r.request.method == 'GET') as reply:
+            study.locator('a[href*="/analytics/"]').click()
+        report = reply.value.json()['data']
+        assert report['totalResponses'] == 1
+        tasks = {t['taskType']: t for t in report['tasksInfo']}
+        assert tasks[3]['directSuccessPercent'] == 100 and tasks[3]['totalRoutes'] == 1
+        assert tasks[2]['distribution'] == [[1, 1, 0], [0, 0, 1]], tasks[2]
+        expect(author.locator('#report')).to_contain_text('Покупки -> Заказы')
+        expect(author.locator('app-heatmap svg').first).to_be_visible()
+        expect(author.locator('app-dendrogram svg').first).to_be_visible()
+    assert not errors, errors
+    print('PASS two report reads, one response, visible charts', flush=True)
+
+
+if __name__ == '__main__':
+    assert (DIST / 'index.html').is_file(), 'Build the Angular application first'
+    if len(sys.argv) != 2 or not re.fullmatch(r'http://127\.0\.0\.1:[0-9]+', sys.argv[1]):
+        raise SystemExit('Use run_disposable_pg.py --browser')
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get('CHROME'))
+        try:
+            run(browser, sys.argv[1])
+        finally:
+            browser.close()
+
