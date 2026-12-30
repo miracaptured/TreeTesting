@@ -36,7 +36,7 @@ def get_tasks_by_task_group(survey_id: str, task_group_name: str) -> list[Task]:
     with session_scope() as session:
         return session.query(Task)\
             .where(Task.survey_id == survey_id)\
-            .where(Task.task_group_name == task_group_name).all()
+            .where(Task.task_group_name == task_group_name).order_by(Task.task_id).all()
 
 def get_tasks_by_survey(survey_id: str) -> list[Task]:
     with session_scope() as session:

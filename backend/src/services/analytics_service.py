@@ -177,7 +177,8 @@ def get_directness_percent(task, answers):
 
 
 def get_trace_completion_percents(task, answers):
-    if not answers: return 0
+    if not answers:
+        return 0, 0, 0
 
     indirect_success_percent = float(sum(1 if answer.tree_trace[-1] == task.true_route[-1] else 0 for answer in answers)) / len(answers) * 100
     fail_percent = 100 - indirect_success_percent
@@ -190,7 +191,8 @@ def get_tree_structure_eval(survey_id, task_group):
     answer_groups = answer_storage.get_answer_groups_by_task_group(survey_id, task_group)
 
     time_spent_data = list(map(lambda answer_group: answer_group.time_spent_seconds, answer_groups))
-    print(time_spent_data)
+    if not time_spent_data:
+        return 0, 0, 0, 0, 0
     mu, std = norm.fit(time_spent_data)
     print("mu, std: ", mu, std)
     std3 = std * 3

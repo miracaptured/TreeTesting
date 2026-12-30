@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from models.service import SurveySchema, ResponseSchema, UserBase, SurveyDbSchema
 from dataaccess.config import SSL_KEY
+from dataaccess.storages.survey_storage import SurveyEditConflict
 from services import user_service, survey_service, analytics_service
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Annotated
@@ -128,8 +129,15 @@ async def create_survey(survey: SurveySchema, user: Annotated[UserBase, Depends(
     }
 
 @app.post("/survey/{survey_id}")
-async def update_survey(survey_id: str, survey: SurveyDbSchema, _: Annotated[UserBase, Depends(get_current_active_user)],):
-    result = survey_service.update_survey(survey)
+async def update_survey(survey_id: str, survey: SurveyDbSchema, user: Annotated[UserBase, Depends(get_current_active_user)]):
+    if survey.survey_id != survey_id:
+        raise HTTPException(400, "Идентификаторы исследования не совпадают.")
+    try:
+        result = survey_service.update_survey(survey, user_service.get_user_db(user.email).user_id)
+    except SurveyEditConflict as exc:
+        raise HTTPException(409, str(exc)) from exc
+    if result is None:
+        raise HTTPException(404, "Исследование не найдено.")
 
     return {
         "data": result

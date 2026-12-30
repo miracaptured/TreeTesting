@@ -44,8 +44,8 @@ def add_survey(survey: SurveySchema, user_id, survey_id = None):
 def delete_survey(survey_id) -> str:
     return survey_storage.delete_survey(survey_id)
 
-def update_survey(survey_new_version: SurveyDbSchema):
-    return survey_storage.update_survey(survey_new_version)
+def update_survey(survey_new_version: SurveyDbSchema, creator_id: int):
+    return survey_storage.update_survey(survey_new_version, creator_id)
 
 def get_survey(survey_id) -> SurveyDbSchema:
     survey = survey_storage.get_survey(survey_id)

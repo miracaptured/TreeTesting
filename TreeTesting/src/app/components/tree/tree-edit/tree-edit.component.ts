@@ -168,12 +168,8 @@ export class TreeEditComponent implements OnInit {
   }
 
   setDestination(node: FlatNode) {
-    if (this.destination != null) {
-      this.destination = null;
-      this.clickTrace.length = 0;
-    } else {
-      this.destination = node;
-      this.clickTrace.push(...this.localClickTrace);
-    }
+    if (this.destination === node) return;
+    this.destination = node;
+    this.clickTrace.splice(0, this.clickTrace.length, ...this.localClickTrace);
   }
 }

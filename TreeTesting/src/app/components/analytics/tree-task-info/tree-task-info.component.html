@@ -1,5 +1,7 @@
 <div *transloco="let t" fxLayout="column">
     <p>{{t('analytics.tree.trueRouteLabel')}}: <b>{{taskInfo.trueRoute.join(' -> ')}}</b></p>
+    <p *ngIf="!taskInfo.totalRoutes">Нет данных для расчёта. Нет записанных маршрутов.</p>
+    <ng-container *ngIf="taskInfo.totalRoutes">
     <p>{{t('help.treeTesting.p9')}}
         <br>1 - {{t('help.treeTesting.p10')}}
         <br>2 - {{t('help.treeTesting.p11')}}
@@ -30,4 +32,5 @@
         >
         </app-semi-circle-chart>
     </div>
+    </ng-container>
 </div>

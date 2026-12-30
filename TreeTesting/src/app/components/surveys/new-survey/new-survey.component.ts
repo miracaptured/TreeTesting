@@ -78,9 +78,8 @@ export class NewSurveyComponent implements OnInit {
     if (!!this.survey.id) {
       this._surveyService.updateSurvey(this.survey).pipe(
         catchError(err => {
-            this._snackBar.open(err, null, {
-              duration: 3000
-            });
+          const message = err.status === 409 ? err.error?.detail : null;
+          this._snackBar.open(message || 'Не удалось сохранить изменения. Попробуйте ещё раз.', 'Закрыть');
           return throwError(err);
         })
       ).subscribe((res : any) => {

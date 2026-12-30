@@ -46,44 +46,45 @@ def delete_survey(survey_id: str) -> str:
     
     return survey_id
 
-def update_survey(survey: SurveyDbSchema):
+class SurveyEditConflict(Exception):
+    pass
+
+
+def update_survey(survey: SurveyDbSchema, creator_id: int):
     with session_scope() as session:
-        responses_filter = session.query(Response).filter(Response.survey_id == survey.survey_id)
-        responses_subquery = responses_filter.with_entities(Response.response_id)
+        stored = session.query(Survey).filter_by(
+            survey_id=survey.survey_id, creator_id=creator_id
+        ).with_for_update().one_or_none()
+        if stored is None:
+            return None
+        if session.query(Response).filter_by(survey_id=survey.survey_id).first():
+            raise SurveyEditConflict("У исследования уже есть ответы. Создайте новое исследование для изменений.")
 
-        for idtaskgroup, task_group in enumerate(survey.task_groups):
-            # update answers
-            old_task_group_query = session.query(TaskGroup)\
-                .where((TaskGroup.survey_id == survey.survey_id) & (TaskGroup.task_group_id == idtaskgroup))
-            old_task_group = old_task_group_query.first()
+        groups = session.query(TaskGroup).filter_by(
+            survey_id=survey.survey_id
+        ).order_by(TaskGroup.task_group_id).all()
+        names = [group.name for group in survey.task_groups]
+        if len(groups) != len(names) or len(set(names)) != len(names):
+            raise SurveyEditConflict("Проверьте число разделов и уникальность их названий.")
 
-            if old_task_group.task_group_name == task_group.name: continue
+        stored.name = survey.name
+        stored.description = survey.description
+        original_names = {group.task_group_name for group in groups}
+        for group, incoming in zip(groups, survey.task_groups):
+            old_name = group.task_group_name
+            if incoming.name != old_name and incoming.name in original_names:
+                raise SurveyEditConflict("Выберите свободное название раздела.")
+            tasks = session.query(Task).filter_by(
+                survey_id=survey.survey_id, task_group_name=old_name
+            ).order_by(Task.task_id).all()
+            if len(tasks) != len(incoming.tasks):
+                raise SurveyEditConflict("Состав заданий изменился. Откройте исследование заново.")
+            group.task_group_name = incoming.name
+            for task, edited in zip(tasks, incoming.tasks):
+                task.task_group_name = incoming.name
+                task.question = edited.question
+                task.name = edited.name
 
-            answers = session.query(Answer)\
-                .where((Answer.survey_id == survey.survey_id) & (Answer.answer_group == old_task_group.task_group_name))
-            if answers:
-                answers.update({Answer.answer_group: task_group.name})
-            
-            # update answer groups
-            answer_groups = session.query(AnswerGroup)\
-                .where((AnswerGroup.response_id.in_(responses_subquery)) & (AnswerGroup.task_group_name == old_task_group.task_group_name))
-            if answer_groups:
-                answer_groups.update({AnswerGroup.task_group_name: task_group.name})
-            
-            # update task_group
-            old_task_group_query.update({TaskGroup.task_group_name: task_group.name})
-
-            # update tasks
-            for task_id, task in enumerate(task_group.tasks):
-                session.query(Task)\
-                    .where((Task.survey_id == survey.survey_id) &\
-                           (Task.task_group_name == old_task_group.task_group_name) &\
-                           (Task.task_id == task_id))\
-                    .update({
-                        Task.task_group_name: task_group.name,
-                        Task.question: task.question
-                    })
-    
     return survey.survey_id
 
 

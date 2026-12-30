@@ -1,5 +1,7 @@
 <div id="report" fxLayout="column" fxLayoutGap="10px" style="padding: 10pt" *transloco="let t">
     <h1><b>{{analyticsReport?.surveyName}}</b></h1>
+    <p *ngIf="analyticsReport?.totalResponses === 0">Пока нет прохождений. Отчёт появится после первого ответа.</p>
+    <ng-container *ngIf="analyticsReport?.totalResponses">
     <mat-card>
         <mat-card-header>
             <h2>{{t('analytics.report.commonInfoLabel')}}</h2>
@@ -31,4 +33,5 @@
             </mat-card>
         </mat-card-content>
     </mat-card>
+    </ng-container>
 </div>

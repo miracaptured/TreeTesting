@@ -27,7 +27,7 @@ export class AnswersTableComponent implements OnChanges {
   getStringBoardView(board: Board) {
     if (!board) return '';
 
-    return board.columns.slice(1, -1).map(column => `${column.name}: ${column.values.join(', ')}`).join('\n');
+    return board.columns.slice(1).map(column => `${column.name}: ${column.values.join(', ')}`).join('\n');
   }
 
   getStringClickTraceView(clickTrace: string[]) {

@@ -1,3 +1,6 @@
+<p *ngIf="!isCreatorMode && destination" role="status">
+  Выбрано — {{destination.value}}. Чтобы изменить ответ, выберите другой пункт и подтвердите его.
+</p>
 <mat-tree
   [dataSource]="dataSource"
   [treeControl]="treeControl"
@@ -47,8 +50,9 @@
         mat-raised-button
         color="accent"
         *ngIf="isCurrentNode(node)"
-        (click)="setDestination(node)">
-        {{t('tasks.tree.wouldFindItHere')}}
+        [disabled]="isDestination(node)"
+        (click)="$event.stopPropagation(); setDestination(node)">
+        {{isDestination(node) ? 'Выбрано' : t('tasks.tree.wouldFindItHere')}}
       </button>
     </div>
   </mat-tree-node>
