@@ -79,6 +79,60 @@
    }
    show(2)
  }
+ // Print a compact summary of the active route cohort. Avoid printing scroll containers.
+ function printSummary(data){
+   let sheet=el('printStudy')
+   if(!sheet){
+     sheet=document.createElement('article')
+     sheet.id='printStudy'
+     document.body.append(sheet)
+     css.textContent+=`
+       #printStudy{display:none}
+       @page{size:A4;margin:16mm}
+       @media print{
+         body > :not(#printStudy){display:none!important}
+         body{background:white!important;margin:0!important;padding:0!important}
+         #printStudy{display:block!important;color:#17172a;font:11pt/1.35 Arial,sans-serif;overflow-wrap:anywhere}
+         #printStudy h1{font-size:19pt} #printStudy h2{font-size:14pt;margin:16pt 0 6pt;break-after:avoid}
+         #printStudy table{width:100%;table-layout:fixed;border-collapse:collapse;font:10pt/1.3 Arial,sans-serif}
+         #printStudy th,#printStudy td{position:static;min-width:0;white-space:normal;text-align:left;padding:5pt;border-bottom:1px solid #ccc}
+         #printStudy tr{break-inside:avoid} #printStudy thead{display:table-header-group}
+         #printStudy .newPage{break-before:page}
+       }`
+   }
+   function table(labels,rows,width=50){
+     return '<table><thead><tr>'+labels.map((x,i)=>'<th'+(!i?' style="width:'+width+'%"':'')+'>'+esc(x)+'</th>').join('')+
+       '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(String(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+   }
+   const answers=sourceRows().filter(a=>!a.skip)
+   const counts=data.plan.map((task,j)=>{
+     const n=status=>byRule.filter(x=>x.log[j].status===status).length
+     return [task.q,n('Ответили'),n('Пропустили'),n('Не показано')]
+   })
+   let html='<h1>'+esc(data.doc.name)+'</h1><p>'+esc(el('routeChoose').selectedOptions[0].textContent)+'</p>'+
+     table(['Задание','Ответили','Пропустили','Не показано'],counts,46)
+   for(const t of data.plan){
+     const list=answers.filter(x=>x.uid===t.uid&&x.step!=='follow')
+     if(!list.length||t.i===3)continue
+     const heading='<h2>'+esc(t.q)+'</h2>'
+     if(t.i===0){
+       html+=heading+'<p>Ожидаемый ответ выбрали '+list.filter(x=>x.matched).length+' из '+list.length+'</p>'+
+         table(['Где завершили поиск','Человек'],freq(list.map(x=>rawAnswer(x))),75)
+     }
+     if(t.i===1){
+       html+='<div class="newPage">'+heading+'<p>Карточка и число ответов по группам</p>'+
+         table(['Карточка','Группы'],t.cards.map((c,i)=>[c,freq(list.map(x=>x.answer[i]??'Без группы')).map(([g,n])=>g+' — '+n).join(', ')]),42)+'</div>'
+     }
+     if(t.i===2){
+       const options=rows=>table(['Вариант','Выбрали'],[...new Set(rows.flatMap(x=>x.opts))].map(o=>[o,rows.filter(x=>[x.answer].flat().includes(o)).length]),73)
+       html+=heading+options(list)
+       const extra=answers.filter(x=>x.uid===t.uid&&x.step==='follow')
+       if(extra.length)html+='<h2>'+esc(t.follow)+'</h2>'+options(extra)
+     }
+   }
+   sheet.innerHTML=html
+   window.print()
+ }
  function analytics(data){
    if(!data.submissions.length)return message('Пока нет завершённых прохождений')
    const tasks=new Map(data.plan.map(t=>[t.uid,t]))
@@ -94,6 +148,16 @@
    })
    reportType=data.plan[0].i
    go(4)
+   if(data.plan.some(t=>t.i===1))button('Карточки по строкам · Excel',()=>{
+     const matrix=[['№ прохождения','Задание','Карточка','Статус','Группа']]
+     for(const r of sourceRows().filter(a=>a.i===1)){
+       if(r.skip)matrix.push([r.id,r.q,'','Задание пропущено',''])
+       else r.cards.forEach((card,i)=>matrix.push([r.id,r.q,card,
+         r.answer[i]==null?'Без группы':'В группе',r.answer[i]??'']))
+     }
+     excel(matrix,'Карточки')
+   },'cardsXlsx')
+   button('Сводка по маршруту · Печать / PDF',()=>printSummary(data),'printSummary')
  }
  const attempt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
  let version

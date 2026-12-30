@@ -384,6 +384,11 @@ def run(browser, backend):
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
 
+    if os.getenv('IA_STUDIO') == '120':
+        from studio_120 import browser_check
+        browser_check(session, Path.cwd() / 'synthetic.json')
+        assert not errors, errors
+        return
     if os.getenv('IA_STUDIO'):
         from studio_journey import check
         check(session, backend, button, errors)
