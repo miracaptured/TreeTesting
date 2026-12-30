@@ -423,7 +423,7 @@ function ring(values,mid,title,colors8=colors){
  return '<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">'+pieces+'</svg><div><strong>'+mid+'</strong><small>'+title+'</small></div></div>'
 }
 function tabs(labels){return '<div class="switch">'+labels.map((v,i)=>btn(v,'changeTab('+i+')',tab===i?'on':'flat')).join('')+'</div>'}
-function changeTab(i){if(i!==1)scope7=null;tab=i;detail='';view('report',true)}
+function changeTab(i){if(i!==1)scope7=null;tab=i;detail='';view('report',true);document.querySelector('.results .switch button.on')?.focus({preventScroll:true})}
 function chooseReport(i){reset5();ri=i;tab=0;detail='';pivot=false;measure='first';view('report')}
 const metric=(name,num,total,action,color)=>'<button class="metric" onclick="'+action+'"><small>'+name+icon('right')+'</small><div>'+count(num,total)+'</div><div class="bar"><i style="background:'+color+';width:'+num/total*100+'%"></i></div></button>'
 function reveal(ids,label){if(!detail)returnY5=scrollY;detailIds=ids;detail=label;view('report',true);$('#details').scrollIntoView({block:'start'});$('#details').focus({preventScroll:true})}
