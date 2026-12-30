@@ -4,6 +4,7 @@ import { AnalyticsService } from 'src/app/services/analytics.service';
 import { AnalyticsReportExtended } from 'src/app/models/analytics-report';
 import { TaskType } from 'src/app/models/task-type';
 import { jsPDF } from "jspdf";
+import { prepareCharts } from './pdf-charts';
 import html2canvas from 'html2canvas';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslocoService } from '@ngneat/transloco';
@@ -46,15 +47,20 @@ export class AnalyticsComponent implements AfterViewInit {
     });
   }
 
-  saveReport() : void {
-    html2canvas(document.getElementById("report"), {scale: 2}).then(canvas => {
-      const doc = new jsPDF(canvas.width > canvas.height ? 'l' : 'p', 'px', [canvas.width, canvas.height]);
-      var imgData  = canvas.toDataURL("image/png", 1.0);
-      doc.setFillColor("255");
-      doc.rect(0, 0, canvas.width, canvas.height, "F");
-      doc.addImage(imgData, 0, 0, canvas.width, canvas.height);
-      doc.save(`${this.analyticsReport?.surveyName ?? "report"}_${(new Date()).toISOString()}.pdf`);
-    });
+  async saveReport(): Promise<void> {
+    const report = document.getElementById('report');
+    try {
+      const onclone = await prepareCharts(report, this.analyticsReport, this._transloco);
+      const canvas = await html2canvas(report, {scale: 2, onclone});
+      const factor = Math.min(1, 10500 / Math.max(canvas.width, canvas.height));
+      const width = canvas.width * factor;
+      const height = canvas.height * factor;
+      const doc = new jsPDF(width > height ? 'l' : 'p', 'px', [width, height]);
+      doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, width, height);
+      doc.save(`${this.analyticsReport?.surveyName ?? 'report'}_${new Date().toISOString()}.pdf`);
+    } catch {
+      this.snackBar.open('Не удалось создать PDF. Откройте отчёт и попробуйте ещё раз.', 'Закрыть');
+    }
   }
 
   saveResponses() : void {
