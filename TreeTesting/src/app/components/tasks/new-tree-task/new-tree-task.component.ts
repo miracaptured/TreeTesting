@@ -33,17 +33,29 @@ export class NewTreeTaskComponent implements OnInit {
   }
 
 
-  onFileSelected(event) {
-    const file: File = event.target.files[0];
-    this.fileName = file.name;
-    const fileReader = new FileReader();
+  importError = '';
+  private readVersion = 0;
 
-    if (file.name.toLowerCase().endsWith('.xlsx')) {
-      fileReader.onload = (e) => { this.task.tree.initialize(TreeFileReader.readXLSX(fileReader.result)); };
-      fileReader.readAsBinaryString(file);
-    } else if (file.name.toLowerCase().endsWith('.json')) {
-      fileReader.onload = (e) => { this.task.tree.initialize(TreeFileReader.readJSON(fileReader.result as string)); };
-      fileReader.readAsText(file);
+  async onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const version = ++this.readVersion;
+    this.importError = '';
+    try {
+      if (!file.size) throw new Error('Файл пуст. Выберите файл с данными.');
+      const ext = file.name.split('.').pop()?.toLowerCase();
+      if (!['json', 'xlsx'].includes(ext)) throw new Error('Выберите JSON или XLSX.');
+      const tree = ext === 'json' ? TreeFileReader.readJSON(await file.text())
+        : TreeFileReader.readXLSX(await file.arrayBuffer());
+      if (version !== this.readVersion) return;
+      this.task.tree.initialize(tree);
+      this.task.trueRoute = [];
+      this.fileName = file.name;
+      this.changeTask();
+    } catch (error) {
+      if (version !== this.readVersion) return;
+      this.importError = file.name + ' — ' + (error instanceof Error && !(error instanceof SyntaxError)
+        ? error.message : 'Проверьте формат и структуру файла.');
     }
   }
 
