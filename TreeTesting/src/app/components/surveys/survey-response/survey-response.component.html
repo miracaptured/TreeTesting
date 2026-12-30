@@ -1,3 +1,8 @@
+<article *ngIf="blocked" role="alert" style="margin:2rem auto;max-width:36rem;padding:1rem">
+    <h1>Откройте исследование на другом устройстве</h1>
+    <p>Подходящие устройства — {{blocked}}.</p>
+    <p>Прохождение ещё не началось. Используйте тот же код исследования.</p>
+</article>
 <mat-stepper [linear]="true" #stepper *transloco="let t;">
     <ng-template matStepperIcon="edit">
         <mat-icon>done</mat-icon>

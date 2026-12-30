@@ -13,17 +13,17 @@ export class ApiService {
   constructor(private httpClient: HttpClient) { } 
 
 
-  getTypeRequest(url, responseType = "json") {
+  getTypeRequest(url, responseType = "json", headers: Record<string,string> = {}) {
     const requestOptions : any = {
-      responseType: responseType
+      headers, responseType: responseType
     }
     return this.httpClient.get(this.REST_API_SERVER+url, requestOptions).pipe(map(res => { 
       return res; 
     })); 
   } 
  
-  postTypeRequest(url:string, payload: any, content_type = 'application/json') { 
-    return this.httpClient.post(this.REST_API_SERVER+url, payload, { headers : {'Content-Type' : content_type } }).pipe(map(res => res)); 
+  postTypeRequest(url:string, payload: any, content_type = 'application/json', headers: Record<string,string> = {}) { 
+    return this.httpClient.post(this.REST_API_SERVER+url, payload, { headers : {...headers, 'Content-Type' : content_type } }).pipe(map(res => res)); 
   } 
  
   putTypeRequest(url, payload) { 

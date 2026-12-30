@@ -1,3 +1,4 @@
+import { deviceKind } from '../models/device';
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
@@ -22,6 +23,7 @@ export class SurveyService {
     let result = new Survey();
     result.id = survey.survey_id;
     result.creatorId = survey.creator_id;
+    result.allowedDevices = survey.allowed_devices ?? result.allowedDevices;
     result.dateCreated = survey.date_created;
     result.name = survey.name;
     result.description = survey.description;
@@ -39,6 +41,7 @@ export class SurveyService {
         res.cardSortCategories = task.card_sort_categories;
         res.cardSortValues = task.card_sort_values;
         res.cardSortType = task.card_sort_type;
+        res.cardLayout = task.card_layout ?? 'board';
         return res;
       });
 
@@ -116,7 +119,7 @@ export class SurveyService {
   }
 
   getSurveyById(id) {
-    return this._api.getTypeRequest(`survey/${id}`);
+    return this._api.getTypeRequest(`survey/${id}`, "json", {"X-IA-Device": deviceKind()});
   }
 
   getSurveysList() {
@@ -125,7 +128,7 @@ export class SurveyService {
 
   addResponse(response) {
     let b = response.toJSON();
-    return this._api.postTypeRequest(`survey/response/${response.surveyId}`, b);
+    return this._api.postTypeRequest(`survey/response/${response.surveyId}`, b, "application/json", {"X-IA-Device": deviceKind()});
   }
 
   getSurveyWithAnswersById(id) {

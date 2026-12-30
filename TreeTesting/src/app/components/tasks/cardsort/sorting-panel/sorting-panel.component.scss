@@ -10,3 +10,7 @@
     flex-wrap: wrap;
     align-items: center;
 }
+.deck,.card-row {max-width: 40rem; overflow-wrap: anywhere;}
+.deck button, .deck summary, .card-row select {min-height: 44px; max-width: 100%; cursor:pointer; white-space:normal;}
+.card-row {display:grid; gap:.5rem; align-items:center; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); padding:.5rem 0; border-bottom:1px solid #dde2ed;}
+.card-row select {font:inherit; padding:.5rem; border-radius:.5rem; background:white;}

@@ -12,6 +12,7 @@ export class Task {
     trueRoute: string[] = [];
     cardSortValues: string[] = [];
     cardSortCategories: string[] = [];
+    cardLayout: 'board' | 'deck' | 'list' = 'board';
     cardSortType: number = 0;
 
     toJSON() {
@@ -27,6 +28,7 @@ export class Task {
             "card_sort_categories": this.cardSortCategories,
             "card_sort_values": this.cardSortValues,
             "card_sort_type": this.cardSortType,
+            ...(this.type === 2 ? {card_layout: this.cardLayout} : {}),
         }
     }
 }

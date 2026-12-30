@@ -96,19 +96,28 @@ async def read_users_me(
     return current_user
 
 
+def device_allowed(allowed, request: Request):
+    # Sampling hint only. Clients can misclassify or spoof this header.
+    return allowed is None or len(allowed) == 3 or request.headers.get("x-ia-device") in allowed
+
+
 @app.get("/survey/{survey_id}")
-async def get_survey(survey_id: str):
+async def get_survey(survey_id: str, request: Request):
     returned_survey = survey_service.get_survey(survey_id)
     if returned_survey is None:
         return {}
+    if not device_allowed(returned_survey.allowed_devices, request):
+        return JSONResponse({"blocked": returned_survey.allowed_devices},
+                            headers={"Cache-Control": "no-store"})
     # Only fields used to render and submit the participant form.
     fields = {'type', 'name', 'question', 'answer_variants', 'tree',
               'card_sort_categories', 'card_sort_values', 'card_sort_type'}
-    return {"data": returned_survey.dict(include={
+    fields.add('card_layout')
+    return JSONResponse({"data": returned_survey.dict(exclude_none=True, include={
         'survey_id': True, 'task_groups': {'__all__': {
             'name': True, 'tasks': {'__all__': fields}
         }}
-    })}
+    })}, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/survey/{survey_id}/author", dependencies=[Depends(require_owner)])
@@ -148,11 +157,14 @@ async def delete_survey(survey_id: str, _: Annotated[None, Depends(require_owner
 
 
 @app.post("/survey/response/{survey_id}")
-async def add_response(survey_id: str, response: ResponseSchema):
+async def add_response(survey_id: str, response: ResponseSchema, request: Request):
     if survey_id != response.survey_id:
         raise HTTPException(400, "Идентификаторы исследования не совпадают.")
-    if survey_storage.get_survey(survey_id) is None:
+    study = survey_storage.get_survey(survey_id)
+    if study is None:
         raise HTTPException(404, "Исследование не найдено.")
+    if not device_allowed(study.allowed_devices, request):
+        raise HTTPException(403, "Это устройство не подходит для исследования.")
     result = survey_service.add_response(response)
 
     return {

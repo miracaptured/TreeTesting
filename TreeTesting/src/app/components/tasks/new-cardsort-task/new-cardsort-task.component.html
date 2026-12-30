@@ -9,6 +9,14 @@
             </mat-option>
         </mat-select>
     </mat-form-field>
+    <mat-form-field>
+        <mat-label>Как показывать карточки</mat-label>
+        <mat-select [(value)]="task.cardLayout" data-testid="card-layout">
+            <mat-option value="board">Доска</mat-option>
+            <mat-option value="deck">По одной</mat-option>
+            <mat-option value="list">Список с выбором группы</mat-option>
+        </mat-select>
+    </mat-form-field>
     <p *ngIf="importError" role="alert">{{importError}}</p>
     <input type="file"
         class="file-input"

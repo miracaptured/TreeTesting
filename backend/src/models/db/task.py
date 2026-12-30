@@ -9,7 +9,7 @@ class Task(Base):
             task_group_name, question,
             type, answer_variants, tree,
             true_answer, true_route,
-            card_sort_categories, card_sort_values, card_sort_type
+            card_sort_categories, card_sort_values, card_sort_type, card_layout=None
         ):
         self.task_group_name = task_group_name
         self.survey_id = survey_id
@@ -24,6 +24,7 @@ class Task(Base):
         self.card_sort_categories = card_sort_categories
         self.card_sort_values = card_sort_values
         self.card_sort_type = card_sort_type
+        self.card_layout = card_layout
     
     def to_json(self) -> dict:
         return {
@@ -52,6 +53,7 @@ class Task(Base):
     tree        = Column(String)
     true_answer = Column(String)
     true_route = Column(ARRAY(String))
+    card_layout = Column(String, nullable=True)
     card_sort_type = Column(Integer)
     card_sort_values = Column(ARRAY(String))
     card_sort_categories = Column(ARRAY(String))

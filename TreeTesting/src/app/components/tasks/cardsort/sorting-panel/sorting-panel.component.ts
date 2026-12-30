@@ -37,12 +37,27 @@ export class SortingPanelComponent implements OnInit {
     return true; //UserService.CurrentUser?.user_id === this.response.respondent;
   }
 
-  save() {
+  columnOf(card: string): number {
+    return this.answer.board.columns.findIndex(col => col.values.includes(card));
+  }
+
+  place(card: string, index: number) {
+    const columns = this.answer.board.columns;
+    const from = this.columnOf(card);
+    if (from < 0 || from === index || !columns[index]) return;
+    columns[from].values.splice(columns[from].values.indexOf(card), 1);
+    columns[index].values.push(card);
+  }
+
+  defer() {
+    const pending = this.answer.board.columns[0].values;
+    if (pending.length > 1) pending.push(pending.shift());
   }
 
   addCategory(name: string) {
     if (name && this.answer.board.columns.findIndex(cl => cl.name === name) === -1) {
       this.answer.board.columns.push(new Column(name));
+      this.categoryName = "";
     }
   }
 }

@@ -13,6 +13,7 @@ def add_survey(survey: SurveySchema, user_id, survey_id = None):
         creator_id=user_id,
         name=survey.name,
         description=survey.description,
+        allowed_devices=survey.allowed_devices,
         date_created=datetime.now()
     ))
 
@@ -36,6 +37,7 @@ def add_survey(survey: SurveySchema, user_id, survey_id = None):
                 true_route=task.true_route,
                 card_sort_categories=task.card_sort_categories,
                 card_sort_values=task.card_sort_values,
+                card_layout=task.card_layout,
                 card_sort_type=task.card_sort_type
             ))
     
@@ -57,6 +59,7 @@ def get_survey(survey_id) -> SurveyDbSchema:
         name=survey.name,
         date_created=str(survey.date_created),
         description=survey.description,
+        allowed_devices=survey.allowed_devices,
         task_groups=[]
     )
 
@@ -77,6 +80,7 @@ def get_survey(survey_id) -> SurveyDbSchema:
                 true_route=db_task.true_route,
                 card_sort_categories=db_task.card_sort_categories,
                 card_sort_values=db_task.card_sort_values,
+                card_layout=db_task.card_layout,
                 card_sort_type=db_task.card_sort_type
             ))
         result.task_groups.append(task_group)

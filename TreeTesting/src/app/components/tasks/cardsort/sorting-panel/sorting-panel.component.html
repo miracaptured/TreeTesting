@@ -21,8 +21,36 @@
         </button>
     </div>
 </mat-toolbar>
-<app-board
+<app-board *ngIf="!task.cardLayout || task.cardLayout === 'board'"
     [board]="answer.board"
     [isEditMode]="false">
 </app-board>
 
+
+<ng-container *ngIf="task.cardLayout === 'list' || task.cardLayout === 'deck'">
+    <p aria-live="polite">Распределено {{task.cardSortValues.length - answer.board.columns[0].values.length}} из {{task.cardSortValues.length}}</p>
+    <div *ngIf="task.cardLayout === 'deck'" class="deck">
+        <ng-container *ngIf="answer.board.columns[0].values[0] as card">
+            <h2 aria-live="polite">{{card}}</h2>
+            <button mat-stroked-button *ngFor="let col of answer.board.columns.slice(1); let i = index"
+                (click)="place(card, i + 1)">{{col.name}}</button>
+            <button mat-button *ngIf="answer.board.columns[0].values.length > 1" (click)="defer()">Отложить карточку</button>
+        </ng-container>
+        <details>
+            <summary>Проверить распределённые карточки</summary>
+            <ng-container *ngFor="let card of task.cardSortValues">
+                <p *ngIf="columnOf(card) > 0">{{card}} → {{answer.board.columns[columnOf(card)].name}}
+                    <button mat-button (click)="place(card, 0)">Вернуть без группы</button>
+                </p>
+            </ng-container>
+        </details>
+    </div>
+    <div *ngIf="task.cardLayout === 'list'">
+        <label *ngFor="let card of task.cardSortValues" class="card-row">
+            <span>{{card}}</span>
+            <select [value]="columnOf(card)" (change)="place(card, +$any($event.target).value)">
+                <option *ngFor="let col of answer.board.columns; let i = index" [value]="i">{{i ? col.name : 'Без группы'}}</option>
+            </select>
+        </label>
+    </div>
+</ng-container>

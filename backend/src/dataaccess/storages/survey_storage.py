@@ -69,6 +69,8 @@ def update_survey(survey: SurveyDbSchema, creator_id: int):
 
         stored.name = survey.name
         stored.description = survey.description
+        if 'allowed_devices' in survey.__fields_set__:
+            stored.allowed_devices = survey.allowed_devices
         original_names = {group.task_group_name for group in groups}
         for group, incoming in zip(groups, survey.task_groups):
             old_name = group.task_group_name
@@ -84,6 +86,8 @@ def update_survey(survey: SurveyDbSchema, creator_id: int):
                 task.task_group_name = incoming.name
                 task.question = edited.question
                 task.name = edited.name
+                if task.type == 2 and 'card_layout' in edited.__fields_set__:
+                    task.card_layout = edited.card_layout
 
     return survey.survey_id
 

@@ -30,6 +30,14 @@
             <div class="form-content" fxLayout="column" fxLayoutGap="20px">
                 <h2><app-conditional-input [(value)]="survey.name" [label]="t('survey.surveyNameLabel')"></app-conditional-input></h2>
                 <h3><app-conditional-input [(value)]="survey.description" [label]="t('survey.surveyDescriptionLabel')"></app-conditional-input></h3>
+                <mat-form-field style="width:min(100%, 32rem)">
+                    <mat-label>Устройства участников</mat-label>
+                    <mat-select multiple required [(value)]="survey.allowedDevices" data-testid="devices">
+                        <mat-option value="desktop">Компьютер</mat-option>
+                        <mat-option value="phone">Телефон</mat-option>
+                        <mat-option value="tablet">Планшет</mat-option>
+                    </mat-select>
+                </mat-form-field>
                 <div fxLayout="column" fxLayoutGap="20px">
                     <div class="task-group" *ngFor="let taskGroup of survey.taskGroups; let i = index">
                         <mat-card [id]="'page-' + i" cdkDropList (cdkDropListDropped)="drop($event)">

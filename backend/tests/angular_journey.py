@@ -369,9 +369,11 @@ def run(browser, backend):
 
     errors = []
 
-    def session(touch=False):
+    def session(touch=False, ua=None, width=None):
         size = {'width': 390, 'height': 844} if touch else {'width': 1580, 'height': 1300}
-        ctx = browser.new_context(locale='ru-RU', viewport=size,
+        if width:
+            size['width'] = width
+        ctx = browser.new_context(user_agent=ua, locale='ru-RU', viewport=size,
                                   is_mobile=touch, has_touch=touch,
                                   permissions=['clipboard-read', 'clipboard-write'],
                                   service_workers='block')
@@ -442,7 +444,7 @@ def run(browser, backend):
 
     cards = forms.filter(has=author.locator('app-new-cardsort-task'))
     cards.locator('[name=inputQuestion]').fill('Разложите карточки')
-    cards.locator('mat-select').click()
+    cards.locator('mat-select').first.click()
     author.get_by_role('option', name='закрытый', exact=True).click()
     if files:
         card_files(cards)
@@ -458,12 +460,67 @@ def run(browser, backend):
                 field.locator('input').press('Enter')
                 expect(field).to_contain_text(name)
 
+    settings = os.getenv('IA_SETTINGS') == '1'
+    if settings:
+        author.locator('[data-testid=devices]').click()
+        author.get_by_role('option', name='Телефон').click()
+        author.keyboard.press('Escape')
+        author.locator('[data-testid=card-layout]').click()
+        author.get_by_role('option', name='По одной').click()
+
     button(author, 'Завершить и сохранить').click()
     study = author.locator('mat-row').filter(has_text='Новое исследование')
     expect(study.locator('mat-cell').nth(1)).to_have_text('0')
     study.locator('button:has([svgicon=share])').click()
     code = author.evaluate('navigator.clipboard.readText()')
     assert code.strip()
+    if settings:
+        def reopen(layout):
+            study.locator('a[href*="/edit-survey/"]').click()
+            expect(author.locator('[data-testid=devices]')).to_contain_text('Планшет')
+            expect(author.locator('[data-testid=devices]')).not_to_contain_text('Телефон')
+            expect(author.locator('[data-testid=card-layout]')).to_contain_text(layout)
+
+        def enter(width, ua, blocked):
+            p = session(width=width, ua=ua)
+            p.get_by_placeholder('Введите код исследования').fill(code)
+            with p.expect_response(lambda r: r.url.endswith('/survey/' + code)) as form:
+                button(p, 'Найти исследование').click()
+            if blocked:
+                expect(p.get_by_text('Откройте исследование на другом устройстве')).to_be_visible()
+                assert 'data' not in form.value.json()
+                expect(p.locator('app-task-group')).to_have_count(0)
+            else:
+                expect(p.locator('app-sorting-panel')).to_be_visible()
+                expect(p.locator('[data-testid=card-layout]')).to_have_count(0)
+            return p
+
+        reopen('По одной')
+        enter(360, 'Mozilla/5.0 (iPhone) Mobile', True)
+        enter(390, 'Mozilla/5.0 (Linux; Android 14) Mobile', True)
+        tablet = enter(820, 'Mozilla/5.0 (iPad) Mobile', False)
+        button(tablet.locator('.deck'), 'Помощь').click()
+        expect(tablet.locator('.deck h2')).to_have_text('Заказ')
+        author.locator('[data-testid=card-layout]').click()
+        author.get_by_role('option', name='Список с выбором группы').click()
+        button(author, 'Завершить и сохранить').click()
+        reopen('Список с выбором группы')
+        desktop = enter(1360, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', False)
+        rows = desktop.locator('.card-row select')
+        expect(rows).to_have_count(3)
+        for i in range(3):
+            rows.nth(i).select_option('1' if i < 2 else '2')
+        with desktop.expect_response(lambda r: '/survey/response/' in r.url and r.request.method == 'POST') as sent:
+            button(desktop, 'Завершить и сохранить').click()
+        assert sent.value.ok, sent.value.status
+        payload = sent.value.request.post_data_json
+        columns = json.loads(payload['answer_groups'][0]['answers'][1]['board'])['columns']
+        assert [col['values'] for col in columns] == [[], ['Чек', 'Заказ'], ['Чат']]
+        assert desktop.request.post(backend + '/survey/response/' + code, data=payload,
+                                    headers={'X-IA-Device': 'phone'}).status == 403
+        assert not errors, errors
+        print('PASS settings create, edit, two reads, 360/390/820/1360, board payload, rejected POST')
+        return
     study.locator('a[href*="/analytics/"]').click()
     expect(author.get_by_text('Пока нет прохождений.', exact=False)).to_be_visible()
     expect(author.locator('#report app-task-info')).to_have_count(0)

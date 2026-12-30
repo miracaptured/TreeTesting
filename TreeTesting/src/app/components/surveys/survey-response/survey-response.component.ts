@@ -1,3 +1,4 @@
+import { devices } from '../../../models/device';
 import { Component } from '@angular/core';
 import { SurveyService } from 'src/app/services/survey.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,6 +19,7 @@ export class SurveyResponseComponent {
   survey: Survey = null;
   response: Response = null;
 
+  blocked = '';
   startTime;
   endTime;
 
@@ -31,11 +33,16 @@ export class SurveyResponseComponent {
   }
 
   ngOnInit(): void {
-    this.response = new Response();
-
     this.route.params.subscribe(params => {
+      this.survey = this.response = null;
+      this.blocked = '';
       this._surveyService.getSurveyById(params['id']).subscribe(res => {
+        if (res['blocked']) {
+          this.blocked = res['blocked'].map(key => devices[key]).join(', ');
+          return;
+        }
         if (res['data']) {
+          this.response = new Response();
           this.survey = this._surveyService.jsonToSurvey(res['data']);
           this.response.surveyId = this.survey.id;
           this.response.answerGroups = this.survey.taskGroups.map(taskGroup => new AnswerGroup(taskGroup.name, 0, taskGroup.tasks.map((task, taskIndex) => new Answer(taskGroup.name, taskIndex))));

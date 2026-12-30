@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel
 from models.service.answer_schema import AnswerSchemaExtended
 
@@ -12,6 +13,7 @@ class TaskSchema(BaseModel):
     card_sort_categories: list[str]
     card_sort_values: list[str]
     card_sort_type: int
+    card_layout: Literal["board", "deck", "list"] | None = None
 
 class TaskSchemaWithAnswers(TaskSchema):
     answers: list[AnswerSchemaExtended]

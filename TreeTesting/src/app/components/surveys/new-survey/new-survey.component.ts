@@ -75,6 +75,10 @@ export class NewSurveyComponent implements OnInit {
   }
 
   saveSurvey() {
+    if (!this.survey.allowedDevices.length) {
+      this._snackBar.open('Разрешите хотя бы одно устройство.', 'Закрыть');
+      return;
+    }
     if (!!this.survey.id) {
       this._surveyService.updateSurvey(this.survey).pipe(
         catchError(err => {
