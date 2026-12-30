@@ -87,6 +87,12 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
+            if sys.argv[1:] == ['--browser']:
+                # No application data is seeded. The author must register through Angular.
+                subprocess.run([os.environ.get('PLAYWRIGHT_PYTHON', sys.executable),
+                                str(SRC.parent / 'tests' / 'angular_journey.py'), edit.BASE],
+                               check=True, timeout=180)
+                return
             check_report(edit.call, edit.author)
             result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(edit))
             if not result.wasSuccessful() or result.skipped:
@@ -133,3 +139,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
