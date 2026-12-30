@@ -53,7 +53,7 @@ export class ProfileComponent implements OnInit {
   }
 
   duplicateSurvey(surveyId: string) {
-    this._surveyService.getSurveyById(surveyId)
+    this._surveyService.getOwnedSurveyById(surveyId)
       .pipe(
         catchError(err => {
           this._snackBar.open(err, null, {
