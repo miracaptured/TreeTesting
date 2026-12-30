@@ -202,6 +202,78 @@ def keyboard(session, backend):
     print('PASS keyboard submit, route and empty sort', flush=True)
 
 
+def same_label(author, tree, session):
+    target = ['Покупки', 'Заказы']
+    expect(tree).to_contain_text('Покупки -> Заказы')
+    tree.get_by_role('treeitem', name='Помощь', exact=True).click(position={'x': 8, 'y': 18})
+    marks = tree.locator('button:has([svgicon=check_icon])')
+    expect(marks).to_have_count(2)
+    print('Editor check colours', marks.evaluate_all(
+        'nodes => nodes.map(n => getComputedStyle(n).color)'), flush=True)
+    posts = []
+    author.on('request', lambda req: posts.append(req.post_data_json) if req.method == 'POST' else None)
+    button(author, 'Завершить и сохранить').press('Enter')
+    print('state',author.locator('body').inner_text()[-440:],flush=True)
+    expect(author.locator('mat-row')).to_have_count(1, timeout=15000)
+    task = posts[0]['task_groups'][0]['tasks'][0]
+    print('Author', task['true_route'], task['tree'], flush=True)
+    assert task['true_route'] == target
+    study = author.locator('mat-row').filter(has_text='Новое исследование')
+    study.locator('button:has([svgicon=share])').click()
+    code = author.evaluate('navigator.clipboard.readText()')
+    traces = []
+    for case in ('direct', 'other', 'return', 'skip'):
+        guest = session()
+        guest.get_by_placeholder('Введите код исследования').fill(code)
+        button(guest, 'Найти исследование').click()
+        menu = guest.locator('app-tree-edit')
+        expect(menu).to_be_visible(timeout=15000)
+        if case == 'return':
+            # Click the open top level again to return to the root.
+            for _ in range(2):
+                menu.get_by_role('treeitem', name='Помощь', exact=True).click()
+        if case != 'skip':
+            branch = 'Помощь' if case == 'other' else 'Покупки'
+            menu.get_by_role('treeitem', name=branch, exact=True).click()
+            menu.get_by_role('treeitem', name='Заказы', exact=True).click()
+            button(menu, 'Я бы нашел это здесь').click()
+            expect(menu.get_by_role('status')).to_contain_text('Выбрано — Заказы')
+        else:
+            print('Skip screen', guest.locator('app-survey-response').count(),
+                  guest.locator('body').inner_text()[:350], flush=True)
+        with guest.expect_response(lambda r: '/survey/response/' in r.url and
+                                   r.request.method == 'POST') as reply:
+            button(guest, 'Завершить и сохранить').click()
+        assert reply.value.ok
+        sent = reply.value.request.post_data_json
+        traces.append(sent['answer_groups'][0]['answers'][0]['click_trace'])
+        print(case, traces[-1], flush=True)
+        guest.context.close()
+
+    reads = []
+    for i in range(2):
+        if i:
+            author.go_back(timeout=60000)
+        else:
+            author.reload(timeout=60000)
+        expect(study.locator('mat-cell').nth(1)).to_have_text('4')
+        with author.expect_response(lambda r: '/analytics/my/' in r.url and
+                                    r.request.method == 'GET') as reply:
+            study.locator('a[href*="/analytics/"]').click()
+        data = reply.value.json()['data']
+        info = data['tasksInfo'][0]
+        assert data['totalResponses'] == 4 and info['trueRoute'] == target
+        reads.append([info[k] for k in ('totalRoutes', 'directSuccessPercent',
+                      'indirectSuccessPercent', 'failPercent', 'directnessPercent')])
+        print('Report', reads[-1], flush=True)
+        expect(author.locator('#report')).to_contain_text('Покупки -> Заказы')
+        charts = author.locator('app-tree-task-info app-semi-circle-chart')
+        expect(charts.first.locator('svg').first).to_be_visible(timeout=12000)
+        print('Charts', charts.all_inner_texts()[:2], flush=True)
+    assert reads[0] == reads[1]
+    Path(os.environ['IA_TRACE_FILE']).write_text(json.dumps([task['tree'], target, traces, reads]))
+
+
 def run(browser, backend):
     def local(route):
         req = route.request
@@ -258,7 +330,9 @@ def run(browser, backend):
     print('PASS registration and dashboard', flush=True)
     button(author, 'Добавить раздел').click()
     group = author.locator('#page-0')
-    for label in ['Поиск в дереве', 'Карточная сортировка']:
+    audit = bool(os.getenv('IA_TRACE_FILE'))
+    labels = ['Поиск в дереве'] if audit else ['Поиск в дереве', 'Карточная сортировка']
+    for label in labels:
         drag(author, author.locator('#task-types-list').get_by_text(label, exact=True), group)
         expect(group.get_by_text(label, exact=True)).to_be_visible()
 
@@ -267,11 +341,16 @@ def run(browser, backend):
     tree.locator('[name=inputQuestion]').fill('Где найти заказ?')
     tree.locator('input[type=file]').set_input_files({
         'name': 'menu.json', 'mimeType': 'application/json',
-        'buffer': json.dumps({'Покупки': {'Заказы': {}}, 'Помощь': {}}).encode()
+        'buffer': json.dumps({'Покупки': {'Заказы': {}}, 'Помощь': {'Заказы': {}} if audit else {}}).encode()
     })
-    tree.get_by_text('Покупки', exact=True).click()
+    tree.get_by_role('treeitem', name='Покупки', exact=True).click(position={'x': 8, 'y': 18})
     leaf = tree.locator('mat-tree-node').filter(has_text='Заказы')
     leaf.locator('button:has([svgicon=check_icon])').click()
+
+    if audit:
+        same_label(author, tree, session)
+        assert not errors, errors
+        return
 
     cards = forms.filter(has=author.locator('app-new-cardsort-task'))
     cards.locator('[name=inputQuestion]').fill('Разложите карточки')
@@ -347,4 +426,3 @@ if __name__ == '__main__':
             run(browser, sys.argv[1])
         finally:
             browser.close()
-
