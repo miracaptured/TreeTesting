@@ -104,6 +104,21 @@ export class TreeEditComponent implements OnInit {
   constructor(private translocoService: TranslocoService) {
   }
 
+  activateNode(event: KeyboardEvent, node: FlatNode) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (this.isCreatorMode || event.target !== event.currentTarget) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    this.addToTrace(node);
+    this.setCurrentNode(node);
+  }
+
+  confirmNode(event: MouseEvent, node: FlatNode) {
+    // The confirmation button becomes disabled. Keep focus on the chosen item.
+    (event.currentTarget as HTMLElement).closest<HTMLElement>('mat-tree-node')?.focus();
+    this.setDestination(node);
+  }
+
   addToTrace(node) {
     if (this.isCreatorMode) return;
     if (node.value === this.localClickTrace[this.localClickTrace.length - 1]) { return; }
