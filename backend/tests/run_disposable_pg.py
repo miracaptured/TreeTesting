@@ -87,6 +87,19 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
+            if sys.argv[1:] in (['--files'], ['--restore']):
+                import restore_check
+                if not __debug__:
+                    raise RuntimeError('Assertions required')
+                fixtures = restore_check.fixture(edit)
+                restore_check.exports(edit, fixtures)
+                if sys.argv[1:] == ['--files']:
+                    env = dict(os.environ, IA_FILES='1', IA_RAPID='', IA_KEYBOARD='', IA_TRACE_FILE='')
+                    subprocess.run([env.get('PLAYWRIGHT_PYTHON', sys.executable),
+                                    str(SRC.parent / 'tests' / 'angular_journey.py'), edit.BASE],
+                                   check=True, timeout=360, env=env)
+                restore_check.restore(main_engine, pgdata, edit, fixtures)
+                return
             if sys.argv[1:] == ['--privacy']:
                 import test_owner_access as privacy
                 privacy.check(edit)
