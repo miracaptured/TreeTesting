@@ -30,8 +30,9 @@
     opacity: 0.6;
 }
 
-.cdk-drag-animating {
-    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+// CDK emits dropped only after this transition. Commit before the next click.
+.val.cdk-drag-animating {
+    transition: none;
 }
 
 .val:last-child {
