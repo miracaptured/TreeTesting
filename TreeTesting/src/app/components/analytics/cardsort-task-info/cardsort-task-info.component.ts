@@ -9,4 +9,8 @@ import { CardSortTaskInfo } from 'src/app/models/task-info';
 export class CardsortTaskInfoComponent {
   @Input()
   taskInfo: CardSortTaskInfo;
+
+  get hasPlacements(): boolean {
+    return this.taskInfo.distribution.some(row => row.some(count => count > 0));
+  }
 }
