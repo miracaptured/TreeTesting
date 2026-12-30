@@ -134,6 +134,8 @@ body{background:#f5f6fa}h2,h3{line-height:1.35}.panel{box-shadow:0 2px 6px #2921
 @media(max-width:1000px){.twins{grid-template-columns:1fr}.twins .panel{margin-bottom:0}.metrics{gap:6px}.metric{padding:12px}.metric small .ic{display:none}.metric>small{min-height:38px;align-items:start}}
 @media(max-width:780px){[data-screen=report] aside,#live{position:static}.splitguide{display:block}.guide>.spread h1{font-size:22px}.rail{gap:10px}.rail span{font-size:12px;gap:4px}.rail i{width:20px;height:20px;line-height:20px}.intent{padding:14px}.intent b{font-size:15px}.intent small{font-size:13px}.node>svg{display:none}.node button{padding:6px}.results>h2{font-size:19px}.metric b{font-size:24px}.metric{padding:9px}.metric small{font-size:12px}.metric>div{gap:4px}.results .switch{gap:2px}.switch button{padding:8px 10px}.twins{gap:0}.twins .panel{padding:15px}.ring{width:128px}.legend{font-size:13px}.results .row .flat{padding:6px}.results .row .flat .ic{display:none}.narrow .buckets{grid-template-columns:1fr}.buckets button{padding:10px 14px}.narrow .row .dot{flex-grow:0}.flash{padding:12px}.deck{max-width:87%}.narrow .panel details{padding:10px 0 0}.heat th{font-size:12px}.narrow .row button{padding-inline:7px}}
 @media(max-width:365px){.metric{padding:7px}.metric small{font-size:11px}.metric b{font-size:22px}.metric>small{min-height:48px}.rail{gap:5px}.rail span{font-size:11px}.legend{gap:5px}.narrow .row{gap:2px}.narrow .row button{font-size:12px}.buckets button{font-size:14px}}
+.canvas5{overflow:auto;max-height:620px;margin:12px 0;background:radial-gradient(#e9e9f2 .8px,transparent 1px) 0 0/16px 16px;border-radius:14px}.tree5{position:relative;margin:auto}.dot5{position:absolute;width:177px;height:62px;padding:2px 4px;display:grid;grid-template-columns:58px 1fr;gap:3px;justify-items:center;border:1px solid transparent;background:transparent;border-radius:16px;text-align:left}.dot5 strong{justify-self:start;max-width:106px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;padding:1px 3px;font-size:14px}.dot5 small{display:block;color:#137e70;font-size:12px}.dot5 span{display:grid;place-items:stretch;padding:5px;border-radius:50%;box-shadow:0 0 0 3px white}.dot5 b{display:grid;place-items:center;background:white;border-radius:50%;font-size:13px;font-variant-numeric:tabular-nums}.dot5:hover,.dot5[aria-pressed=true]{border-color:#8368d9;background:#f4f1ff}.filters5{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.filters5 button,.zoom5 button{font-size:13px;padding:6px 9px;min-height:36px}.filters5 i{width:10px;height:10px;border-radius:50%}.filters5 [aria-pressed=true]{background:#27243b;color:white}.facts5{background:#f6f5fc;border-radius:14px;padding:14px}.facts5 button{padding:6px 9px;background:white;min-height:38px}.parts5{font-size:13px;margin-top:8px}.route button{min-width:76px}.results{min-width:0;container-type:inline-size}
+@container(max-width:650px){.tree5{width:auto!important;height:auto!important;zoom:1!important}.tree5 svg,.zoom5{display:none}.dot5{position:static;width:calc(100% - var(--indent));margin-left:var(--indent);border-left:2px solid #d5cdef;border-radius:8px}.dot5 strong{max-width:100%;white-space:normal;overflow-wrap:anywhere}.canvas5{max-height:400px}.filters5 button{flex:auto}}
 </style>
 <body><header></header><main></main><dialog></dialog><div id="toast" role="status"></div><footer>Прототип · Обновление страницы сбросит изменения</footer>
 <script>
@@ -168,13 +170,23 @@ const sample=[
  {type:2,q:'Насколько легко вам было найти нужный раздел?',raw:'Легко\nСкорее легко\nСкорее сложно\nСложно'},
  {type:3,q:'Что вы бы изменили в меню магазина?'}]
 const sections=()=>[{n:'Навигация',ts:[copy(sample[0])]},{n:'Группировка',ts:[copy(sample[1])]},{n:'Впечатления',ts:copy(sample.slice(2))}]
-const demo={title:'Меню интернет-магазина',ss:sections(),state:1,code:'2415',data:[
-[['Покупки','Возврат'],['Покупки','Покупки','Помощь','Помощь'],'Легко','Всё на месте.'],
-[['Помощь','↶ В начало','Покупки','Возврат'],['Покупки','Покупки','Помощь','Помощь'],'Скорее сложно','Сначала искала в помощи.'],
-[['Помощь','Контакты'],['Покупки','Помощь','Помощь','Помощь'],'Сложно','Добавить правила обмена в помощь.'],
-[null,['Покупки','Покупки','Помощь','Помощь'],'Скорее легко',null],
-[null,['Покупки','Покупки','Помощь','Помощь'],null,'Добавить поиск.']
-]}
+const demo={title:'Меню интернет-магазина',ss:sections(),state:1,code:'2415',data:[]}
+demo.ss[0].ts[0].raw+='\nПомощь / Условия / Обмен\nПомощь / Условия / Доставка'
+function seedStudy(){
+ const names={p:'Покупки',r:'Возврат',o:'Заказы',h:'Помощь',c:'Контакты',t:'Чат',u:'Условия',e:'Обмен',d:'Доставка',f:'Профиль',s:'Настройки',a:'Адреса'}
+ const patterns=[[54,'pr'],[15,'h-pr'],[8,'po-r'],[7,'hue---pr'],[4,'f-pr'],[3,'h-pr-o-r'],[8,'hue'],[6,'po'],[4,'p-ht'],[3,'fs--hc'],[8,'']]
+ let rows=[]
+ for(const [count,code] of patterns)for(let k=0;k<count;k++){
+  const stack=[],trail=[]
+  for(let c of code)if(c==='-'){stack.pop();trail.push('↶ '+(stack.at(-1)||'В начало'))}else{stack.push(names[c]);trail.push(names[c])}
+  let j=rows.length,score=code==='pr'?0:code.endsWith('r')?1:2
+  let choices=['Легко','Скорее легко','Скорее сложно','Сложно']
+  let comments=[['Всё на месте.','Добавить поиск.','Мне было удобно.','Ничего.'],['Выделить возврат отдельно.','Пришлось вернуться.','Добавить поиск.','Не сразу нашёл возврат.'],['Объединить обмен и возврат.','Добавить поиск.','Где правила возврата?','Хочется сразу написать в поддержку.']]
+  rows.push([code?trail:null,j%19===5?null:['Покупки',j%5===1?'Помощь':'Покупки',j%11===2?'Покупки':'Помощь',j%6===1?'Покупки':'Помощь'],!code||j%23===1?null:choices[score+(j%5<2?1:0)],!code||j%3===0?null:comments[score][(j*7)%4]])
+ }
+ demo.data=rows.map((_,i)=>rows[i*37%rows.length])
+}
+seedStudy()
 let projects=[demo,{title:'Новая версия меню',ss:sections(),state:0,code:'2416',data:[]}],pr=projects[1],seq=2417,si=0,ti=0,ri=0,mode='home',preview=true,returnTo='home',step=0,ans=[],tree=[],trail=[],leaf='',cats=[],current=0,filter='',timer,origin='home',groupBy=false
 const dialog=$('dialog'), L=x=>(x||'').split('\n').map(s=>s.trim()).filter(Boolean),P=t=>L(t.raw).map(x=>x.split(/\s*\/\s*|\t/).map(s=>s.trim())),paths=t=>P(t).map(x=>x.join(' / ')),flat=()=>pr.ss.flatMap(s=>s.ts),task=()=>pr.ss[si].ts[ti],has=x=>x!=null&&x!=='',status=['Черновик','Идёт сбор','Сбор закрыт']
 function say(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2500)}
@@ -205,7 +217,7 @@ function view(k,keep=false){
  
  if(!keep){let h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
 }
-function openP(i,k){detail='';tab=0;measure='first';pivot=false;pr=projects[i];si=ti=ri=0;filter='';groupBy=false;view(k)}
+function openP(i,k){reset5();detail='';tab=0;measure='first';pivot=false;pr=projects[i];si=ti=ri=0;filter='';groupBy=false;view(k)}
 function duplicate(i){const x=projects[i];projects.push({title:x.title+' · копия',ss:copy(x.ss),state:0,code:String(seq++),data:[]});openP(projects.length-1,'edit')}
 let stage=0,nodes=[],uid=1
 const intent=['Проверить меню сайта','Сгруппировать товары или услуги','Предложить варианты ответа','Собрать комментарии']
@@ -281,7 +293,7 @@ function forward(){if(!good())return
 function blank(){projects.push({title:'Новое исследование',ss:[{n:'Раздел 1',ts:[]}],code:String(seq++),state:0,data:[]});openP(projects.length-1,'edit')}
 function removeP(i){pop('Удалить исследование?','«'+esc(projects[i].title)+'». Прохождений — '+projects[i].data.length+'. Восстановить их в этой вкладке не получится.',btn('Удалить',"projects.splice("+i+",1);view('home')",'danger'))}
 function home(){return head('Исследования',btn('＋ Создать исследование','create()','main'))+
- '<div class="hero"><div><span class="tag">Пример · 4 задания</span><h2>Меню магазина</h2>'+row(btn('Пройти пример',"pr=demo;begin(true,'home')",'main')+btn('Посмотреть отчёт',"openP(0,'report')")+btn('Создать копию','duplicate(0)','flat'))+'</div><svg class="art" viewBox="0 0 440 224" aria-hidden="true"><defs><pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7974bd" opacity=".32"/></pattern></defs><path fill="url(#dot)" d="M25 0h415v224H25z"/><g fill="none" stroke="#262545" stroke-width="2.3" stroke-dasharray="6 6"><path d="M-5 167C86 183 32 41 112 57S195 191 284 170S288 37 430 44"/></g><g transform="translate(89 18) rotate(-12 105 85)" stroke="#242238" stroke-width="2.7" stroke-linejoin="round"><path fill="#29263f" d="M7 36Q7 24 20 24h48l16 17h92q12 0 12 12v105q0 12-12 12H18Q7 170 7 158Z"/><path fill="#7361ed" d="M2 31Q2 19 15 19h48l16 17h92q12 0 12 12v105q0 12-12 12H13Q2 165 2 153Z"/><rect fill="#fffdf8" x="30" y="12" width="140" height="120" rx="9" transform="rotate(19 98 72)"/><g transform="rotate(19 98 72)"><path d="M48 32h66M48 44h99M48 56h78" stroke-width="4" stroke-linecap="round"/></g><path fill="#aea2ff" d="M2 71q0-11 11-11h162q11 0 10 11l-3 84q0 10-12 10H13Q2 165 2 153Z"/><path d="M94 101v14M67 130v-15h54v15" fill="none" stroke-width="3"/><g fill="#fff"><rect x="81" y="82" width="26" height="19" rx="4"/><rect x="54" y="125" width="26" height="19" rx="4"/><rect x="108" y="125" width="26" height="19" rx="4"/></g></g><g stroke="#242238" stroke-width="3" stroke-linejoin="round"><path fill="#242238" d="M276 103l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="white" d="M271 98l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="#ffd658" d="M328 15l8 24 25-2-18 18 17 20-26-5-9 24-7-25-25 3 18-18-15-20 24 6z"/><path d="M56 77v28M42 91h28M371 156v18m-9-9h18" stroke-linecap="round"/></g></svg></div>'+
+ '<div class="hero"><div><span class="tag">Демо · 120 прохождений</span><h2>Меню магазина</h2>'+row(btn('Пройти пример',"pr=demo;begin(true,'home')",'main')+btn('Посмотреть отчёт',"openP(0,'report')")+btn('Карта путей',"openP(0,'report');changeTab(1)")+btn('Создать копию','duplicate(0)','flat'))+'</div><svg class="art" viewBox="0 0 440 224" aria-hidden="true"><defs><pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7974bd" opacity=".32"/></pattern></defs><path fill="url(#dot)" d="M25 0h415v224H25z"/><g fill="none" stroke="#262545" stroke-width="2.3" stroke-dasharray="6 6"><path d="M-5 167C86 183 32 41 112 57S195 191 284 170S288 37 430 44"/></g><g transform="translate(89 18) rotate(-12 105 85)" stroke="#242238" stroke-width="2.7" stroke-linejoin="round"><path fill="#29263f" d="M7 36Q7 24 20 24h48l16 17h92q12 0 12 12v105q0 12-12 12H18Q7 170 7 158Z"/><path fill="#7361ed" d="M2 31Q2 19 15 19h48l16 17h92q12 0 12 12v105q0 12-12 12H13Q2 165 2 153Z"/><rect fill="#fffdf8" x="30" y="12" width="140" height="120" rx="9" transform="rotate(19 98 72)"/><g transform="rotate(19 98 72)"><path d="M48 32h66M48 44h99M48 56h78" stroke-width="4" stroke-linecap="round"/></g><path fill="#aea2ff" d="M2 71q0-11 11-11h162q11 0 10 11l-3 84q0 10-12 10H13Q2 165 2 153Z"/><path d="M94 101v14M67 130v-15h54v15" fill="none" stroke-width="3"/><g fill="#fff"><rect x="81" y="82" width="26" height="19" rx="4"/><rect x="54" y="125" width="26" height="19" rx="4"/><rect x="108" y="125" width="26" height="19" rx="4"/></g></g><g stroke="#242238" stroke-width="3" stroke-linejoin="round"><path fill="#242238" d="M276 103l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="white" d="M271 98l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="#ffd658" d="M328 15l8 24 25-2-18 18 17 20-26-5-9 24-7-25-25 3 18-18-15-20 24 6z"/><path d="M56 77v28M42 91h28M371 156v18m-9-9h18" stroke-linecap="round"/></g></svg></div>'+
  '<div class="spread tools"><div class="find">'+icon('search')+'<input aria-label="Поиск по названию или коду" placeholder="Название или код" oninput="search(this.value)"></div>'+go('Пройти по коду','code','flat')+'</div><div id="list">'+list('')+'</div>'}
 function amount(n,a,b,c){return n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)}
 function search(v){$('#list').innerHTML=list(v)}
@@ -398,9 +410,9 @@ function ring(values,mid,title){
 }
 function tabs(labels){return '<div class="switch">'+labels.map((v,i)=>btn(v,'changeTab('+i+')',tab===i?'on':'flat')).join('')+'</div>'}
 function changeTab(i){tab=i;detail='';view('report',true)}
-function chooseReport(i){ri=i;tab=0;detail='';pivot=false;measure='first';view('report')}
+function chooseReport(i){reset5();ri=i;tab=0;detail='';pivot=false;measure='first';view('report')}
 const metric=(name,num,total,action,color)=>'<button class="metric" onclick="'+action+'"><small>'+name+icon('right')+'</small><div>'+count(num,total)+'</div><div class="bar"><i style="background:'+color+';width:'+num/total*100+'%"></i></div></button>'
-function reveal(ids,label){detailIds=ids;detail=label;view('report',true);$('#details').scrollIntoView({block:'nearest'});$('#details').focus({preventScroll:true})}
+function reveal(ids,label){if(!detail)returnY5=scrollY;detailIds=ids;detail=label;view('report',true);$('#details').scrollIntoView({block:'start'});$('#details').focus({preventScroll:true})}
 function selectRows(i){const item=groups4[i];reveal(item.ids,item.label)}
 let groups4=[]
 function linkRows(label,ids){return 'selectRows('+(groups4.push({label,ids})-1)+')'}
@@ -409,6 +421,76 @@ function pathView(x){
  return '<div class="steps">'+x.map((v,i)=>(i?' <span aria-hidden="true">→</span> ':'')+'<b class="'+(v.startsWith('↶ ')?'return':'')+'">'+esc(v)+'</b>').join('')+'</div>'
 }
 function answers(t,a,ids){return ids.map(i=>'<div class="line"><small>№ '+String(i+1).padStart(2,'0')+(t.type?'':' · '+outcome(t,a[i]))+'</small>'+(t.type?'<p>'+esc(format(t,a[i]))+'</p>':pathView(a[i]))+'</div>').join('')||'<p>Нет подходящих ответов</p>'}
+let selected5=0,filter5=0,zoom5=1
+function reset5(){selected5=filter5=0;zoom5=1}
+let returnY5=0
+function close5(){detail='';view('report',true);scrollTo(0,returnY5)}
+function pick5(i,f=filter5,z=zoom5){
+ const x=$('.canvas5').scrollLeft,y=$('.canvas5').scrollTop
+ selected5=i;filter5=f;zoom5=z;detail='';view('report',true)
+ $('.canvas5').scrollLeft=x;$('.canvas5').scrollTop=y
+ if(i!==0||document.activeElement===document.body)$('#dot'+i)?.focus({preventScroll:true})
+}
+function map5(t,a){
+ let nodes=[]
+ function add(parent,name){
+  let node={parent,name,id:nodes.length,depth:parent?parent.depth+1:0,path:parent?[...parent.path,name]:[],children:[],ids:[],parts:[0,0,0],backs:new Set(),ends:[]}
+  if(parent)parent.children.push(node)
+  nodes.push(node);return node
+ }
+ const root=add(null,'Меню'),child=(p,v)=>p.children.find(n=>n.name===v)||add(p,v)
+ P(t).forEach(path=>path.reduce(child,root))
+ const tally=[0,0,0,0]
+ a.forEach((path,i)=>{
+  if(!has(path))return
+  const group=outcome(t,path)==='Выбрали другой пункт'?2:path.some(v=>v.startsWith('↶ '))?1:0
+  tally[0]++;tally[group+1]++
+  if(filter5&&filter5!==group+1)return
+  let cur=root,seen=new Set([root])
+  for(const v of path){
+   if(v.startsWith('↶ ')){cur.backs.add(i);cur=cur.parent||root}
+   else{cur=child(cur,v);seen.add(cur)}
+  }
+  cur.ends.push(i)
+  for(const n of seen){n.ids.push(i);n.parts[group]++}
+ })
+ const sel=nodes[selected5]||root,chain=new Set()
+ for(let n=sel;n;n=n.parent)chain.add(n)
+ let y=0
+ function layout(n){
+  n.children.forEach(layout)
+  n.y=n.children.length?(n.children[0].y+n.children.at(-1).y)/2:36+68*y++
+ }
+ layout(root)
+ const cols=1+Math.max(...nodes.map(n=>n.depth)),H=y*68+4,W=cols*182
+ let edges='',markup=''
+ for(let n of nodes){
+  let p=n.parent,v=n.ids.length,d=32+24*Math.sqrt(v/(root.ids.length||1)),x=n.depth*182+34,b=n.y
+  let g=n.parts[0]*100/v,h=g+n.parts[1]*100/v
+  if(p){
+   let u=x-182,m=(u+x)/2
+   edges+='<path d="M'+u+' '+p.y+' C'+m+' '+p.y+' '+m+' '+b+' '+x+' '+b+'" stroke="'+(chain.has(n)?'#9073ed':v?'#c4bee6':'#dddce7')+'" stroke-width="'+(1+10*Math.sqrt(v/(root.ids.length||1)))+'" '+(v?'':'stroke-dasharray="4 4"')+'/>'
+  }
+  const name=n.name,goal=n.path.join(' / ')===t.goal
+  const fill=v?'conic-gradient(#137e70 '+g+'%,#6445d9 '+g+'% '+h+'%,#d66a37 '+h+'%)':'#e3e3ec'
+  markup+='<button type="button" class="dot5" id="dot'+n.id+'" aria-pressed="'+(sel===n)+'" onclick="pick5('+n.id+')" style="--indent:'+Math.min(5,n.depth)*15+'px;left:'+n.depth*182+'px;top:'+(b-31)+'px" title="'+esc([...n.path].join(' → ')||'Меню')+' · '+v+'"><span style="width:'+d+'px;height:'+d+'px;background:'+fill+'"><b>'+v+'</b></span><strong>'+esc(name)+(goal?'<small>✓ Цель</small>':'')+'</strong></button>'
+ }
+ let options=['Все','Нашли сразу','Нашли с возвратом','Другой пункт']
+ let filters=options.map((l,i)=>'<button aria-pressed="'+(filter5===i)+'" onclick="pick5('+sel.id+','+i+')" '+(tally[i]?'':'disabled')+'>'+(i?'<i style="background:'+colors[i-1]+'"></i>':'')+l+' <b>'+tally[i]+'</b></button>').join('')
+ const paths=new Map()
+ for(let i of sel.ids){let k=JSON.stringify(a[i]);if(!paths.has(k))paths.set(k,[]);paths.get(k).push(i)}
+ const label=sel.path.join(' → ')||'Все пути'
+ const groups=[...paths.values()].sort((x,y)=>y.length-x.length).map(ids=>'<div class="route">'+btn(String(ids.length)+' →',linkRows('Одинаковый путь · '+ids.length,ids),'on')+pathView(a[ids[0]])+'</div>').join('')
+ const finals=nodes.filter(n=>n.ends.some(i=>sel.ids.includes(i))).map(n=>[n.path.join(' → '),n.ends.filter(i=>sel.ids.includes(i))]).sort((a,b)=>b[1].length-a[1].length)
+ const facts=(name,ids)=>btn(name+' · '+ids.length,linkRows(label+' · '+name,ids),'flat',!ids.length)
+ return panel(spread('<h3>Карта путей</h3>','<div class="zoom5">'+btn('−','pick5('+sel.id+',filter5,zoom5-0.15)','flat',zoom5<0.86)+btn(Math.round(100*zoom5)+'%','pick5('+sel.id+',filter5,1)','flat')+btn('+','pick5('+sel.id+',filter5,zoom5+0.15)','flat',zoom5>1.45)+'</div>')+
+ '<div class="filters5">'+filters+'</div><small>В круге — сколько человек открыли пункт. Цвет показывает, чем закончился их поиск.</small>'+
+ '<div class="canvas5"><div class="tree5" style="width:'+W+'px;height:'+H+'px;zoom:'+zoom5+'"><svg aria-hidden="true" width="'+W+'" height="'+H+'" fill="none">'+edges+'</svg>'+markup+'</div></div>'+
+ '<div class="facts5" aria-live="polite"><h3>'+esc(label)+'</h3>'+row(facts('Открыли',sel.ids)+(sel===root?'':facts('Вернулись отсюда',[...sel.backs])+facts('Выбрали',sel.ends)))+
+ '<div class="parts5">'+sel.parts.map((v,i)=>options[i+1]+' <b>'+v+'</b>').join(' · ')+'</div></div>')+
+ (finals.length?panel('<details><summary>Где закончили поиск</summary>'+finals.map(([k,I])=>bar4(k,I,sel.ids.length)).join('')+'</details>'):'')+
+ panel('<h3>Маршруты · '+paths.size+'</h3><small>Одинаковые пути объединены. Нажмите на число, чтобы увидеть участников.</small>'+(groups||'<p>По этому пути никто не прошёл.</p>'))
+}
 function treeReport(t,a){
  const valid=a.filter(has),n=valid.length,N=a.length,ids=fn=>a.flatMap((x,i)=>fn(x)?[i]:[])
  const win=x=>x&&outcome(t,x)==='Выбрали ожидаемый ответ',backtrack=x=>x.some(v=>v.startsWith('↶ '))
@@ -420,10 +502,7 @@ function treeReport(t,a){
  const first=[...new Set(P(t).map(x=>x[0]))]
  function visit(x,k){let depth=0;for(let v of x){if(v.startsWith('↶ '))depth--;else{if(!depth&&v===k)return true;depth++}}return false}
  const starts='<h3>Где искали</h3><div class="switch">'+btn('Первый шаг',"measure='first';detail='';view('report',true)",measure==='first'?'on':'flat')+btn('Все посещения',"measure='all';detail='';view('report',true)",measure==='all'?'on':'flat')+'</div>'+first.map(k=>{const ix=ids(x=>x&&(measure==='first'?x[0]===k:visit(x,k)));return bar4(k,ix,n)}).join('')+'<small>'+(measure==='all'?'Один путь может проходить через несколько разделов.':'Нажмите на раздел, чтобы увидеть пути.')+'</small>'
- const routes=panel('<h3>Карта переходов</h3><small>Показаны пути с ответом. ↶ — возврат на уровень выше.</small>'+valid.map(x=>{let i=a.indexOf(x);return '<div class="route">'+btn('№ '+(i+1),linkRows('Прохождение '+(i+1),[i]),'on')+pathView(x)+'</div>'}).join(''))
- const end=[...new Set(valid.map(x=>x.at(-1)))]
- const destinations=panel('<h3>Где закончили поиск</h3>'+end.map(k=>bar4(k,ids(x=>x&&x.at(-1)===k),n)).join(''))
- return tabs(['Обзор','Пути','Ответы'])+(tab===0?top+'<div class="twins">'+panel(summary)+panel(starts)+'</div>':tab===1?routes+destinations:panel(answers(t,a,a.map((_,i)=>i))))+
+ return tabs(['Обзор','Пути','Ответы'])+(tab===0?top+'<div class="twins">'+panel(summary)+panel(starts)+'</div>':tab===1?map5(t,a):panel(answers(t,a,a.map((_,i)=>i))))+
  '<details class="meta"><summary>Как читать показатели</summary>Ожидаемый ответ — '+esc(t.goal.replaceAll(' / ',' → '))+'. Два первых показателя учитывают только пути с ответом. В «Без возвратов» входят и другие конечные пункты. Пустой путь не объясняет причину. Для оценки дерева по времени нужны замеры по разделам.</details>'
 }
 function legend(label,ids,i,n){return '<button class="legend" onclick="'+linkRows(label,ids)+'"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(label)+'</span><b>'+ids.length+'</b><small>'+pct(ids.length,n)+'</small></button>'}
@@ -474,7 +553,7 @@ function report(){
  if(lastReport!==pr){tab=0;detail='';measure='first';lastReport=pr}
  groups4=[]
  const N=pr.data.length,t=flat()[ri],a=pr.data.map(x=>x[ri]),valid=a.filter(has),n=valid.length
- const top=head(pr.title,pr===demo?btn('Пройти пример',"begin(true,'report')"):pr.state?go('Приглашение','invite'):go('Редактировать','edit'))+'<p class="sub">'+(pr===demo?'Пример · ':'')+amount(N,'прохождение','прохождения','прохождений')+'</p>'
+ const top=head(pr.title,pr===demo?btn('Пройти пример',"begin(true,'report')"):pr.state?go('Приглашение','invite'):go('Редактировать','edit'))+'<p class="sub">'+(pr===demo?'Демоданные · ':'')+amount(N,'прохождение','прохождения','прохождений')+'</p>'
  if(!N)return top+panel('<h2>Пока нет прохождений</h2>Здесь появятся ответы участников.')
  let side='<aside class="panel"><h2>Задания</h2>'+flat().map((x,i)=>btn((i+1)+'. '+names[x.type],'chooseReport('+i+')',ri===i?'on':'')).join('')+'</aside>'
  const opts=t.type===2?L(t.raw):[...new Set(valid)]
@@ -486,7 +565,7 @@ function report(){
   const values=opts.map(k=>a.flatMap((x,i)=>x===k?[i]:[]))
   graph=tabs(['Обзор','Ответы'])+panel(tab?answers(t,a,a.map((_,i)=>i)):t.type===2?'<div class="split">'+ring(values.map(x=>x.length),n,'с ответом')+'<div>'+opts.map((k,i)=>legend(k,values[i],i,n)).join('')+'</div></div>':'<h3>Ответы по частоте</h3>'+opts.map((k,i)=>[k,values[i]]).sort((a,b)=>b[1].length-a[1].length).map(([k,I])=>bar4(k,I,n)).join(''))
  }
- return top+'<div class="stack">'+side+'<div class="results"><h2>'+esc(t.q)+'</h2><p class="sub">С ответом — '+n+' из '+N+'</p>'+graph+(detail?'<section id="details" tabindex="-1" class="panel">'+spread('<h3>'+esc(detail)+'</h3>',btn('Закрыть',"detail='';view('report',true)",'flat'))+answers(t,a,detailIds)+'</section>':'')+row(btn('Скачать все ответы в JSON','download()','flat')+btn('Распечатать задание','print()','flat'))+'</div></div>'
+ return top+'<div class="stack">'+side+'<div class="results"><h2>'+esc(t.q)+'</h2><p class="sub">С ответом — '+n+' из '+N+'</p>'+graph+(detail?'<section id="details" tabindex="-1" class="panel">'+spread('<h3>'+esc(detail)+'</h3>',btn('Закрыть',"close5()",'flat'))+answers(t,a,detailIds)+'</section>':'')+row(btn('Скачать все ответы в JSON','download()','flat')+btn('Распечатать задание','print()','flat'))+'</div></div>'
 }
 
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pr,null,2)],{type:'application/json'}));a.download='ia-ia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
