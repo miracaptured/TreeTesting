@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as colors
 import matplotlib
 import numpy as np
-from pathlib import Path
+from io import BytesIO
 
 def get_task_info(survey_id, task_group_name, task_id) -> tuple[Task, Answer]:
     task = task_storage.get_task(survey_id, task_group_name, task_id)
@@ -200,7 +200,6 @@ def get_tree_structure_eval(survey_id, task_group):
     if not time_spent_data:
         return 0, 0, 0, 0, 0
     mu, std = norm.fit(time_spent_data)
-    print("mu, std: ", mu, std)
     std3 = std * 3
     std2 = std * 2
     out_3std = float(sum(el > mu+std3 or el < mu-std3 for el in time_spent_data))
@@ -299,11 +298,11 @@ def get_reports_list(user_id):
 import xlsxwriter
 
 def get_all_responses_file(survey_id):
-    survey = survey_storage.get_survey(survey_id)
     tasks = task_storage.get_tasks_by_survey(survey_id)
-
-    workbook_name = survey.name+"_responses.xlsx"
-    workbook = xlsxwriter.Workbook(workbook_name)
+    output = BytesIO()
+    workbook = xlsxwriter.Workbook(output, {
+        'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False
+    })
     bold = workbook.add_format({'bold': True})
 
     for task in tasks:
@@ -337,9 +336,4 @@ def get_all_responses_file(survey_id):
 
     workbook.close()
 
-    with open(workbook_name, 'rb') as excel:
-        lines = excel.read()
-
-    Path.unlink(workbook_name, missing_ok=True)
-
-    return lines
+    return output.getvalue()
