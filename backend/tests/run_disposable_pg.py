@@ -87,6 +87,10 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
+            if sys.argv[1:] == ['--privacy']:
+                import test_owner_access as privacy
+                privacy.check(edit)
+                return
             if sys.argv[1:] in (['--browser'], ['--same-label']):
                 audit = sys.argv[1] == '--same-label'
                 trace_file = Path.cwd() / 'traces.json'
