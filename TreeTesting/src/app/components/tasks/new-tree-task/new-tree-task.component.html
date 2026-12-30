@@ -1,5 +1,6 @@
 <div fxLayout="column" fxLayoutGap="10px" *transloco="let t;">
     <p>{{t('tasks.tree.trueRoute')}}: {{task.trueRoute.join(' -> ')}}</p>
+    <p *ngIf="importError" role="alert">{{importError}}</p>
     <input type="file"
         class="file-input"
         accept="application/JSON, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
