@@ -87,6 +87,19 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
+            if sys.argv[1:] == ['--large']:
+                if not __debug__:
+                    raise RuntimeError('Assertions required')
+                from large_report import prepare
+                input_file = Path.cwd() / 'case.json'
+                prepare(edit, input_file)
+                try:
+                    subprocess.run([os.environ.get('PLAYWRIGHT_PYTHON', sys.executable),
+                                    str(SRC.parent / 'tests' / 'angular_journey.py'), edit.BASE],
+                                   check=True, timeout=360, env=dict(os.environ, IA_LARGE=str(input_file)))
+                finally:
+                    input_file.unlink(missing_ok=True)
+                return
             if sys.argv[1:] in (['--files'], ['--restore']):
                 import restore_check
                 if not __debug__:
