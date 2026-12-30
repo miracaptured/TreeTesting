@@ -136,7 +136,8 @@ body{background:#f5f6fa}h2,h3{line-height:1.35}.panel{box-shadow:0 2px 6px #2921
 @media(max-width:365px){.metric{padding:7px}.metric small{font-size:11px}.metric b{font-size:22px}.metric>small{min-height:48px}.rail{gap:5px}.rail span{font-size:11px}.legend{gap:5px}.narrow .row{gap:2px}.narrow .row button{font-size:12px}.buckets button{font-size:14px}}
 .canvas5{overflow:auto;max-height:620px;margin:12px 0;background:radial-gradient(#e9e9f2 .8px,transparent 1px) 0 0/16px 16px;border-radius:14px}.tree5{position:relative;margin:auto}.dot5{position:absolute;width:177px;height:62px;padding:2px 4px;display:grid;grid-template-columns:58px 1fr;gap:3px;justify-items:center;border:1px solid transparent;background:transparent;border-radius:16px;text-align:left}.dot5 strong{justify-self:start;max-width:106px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;padding:1px 3px;font-size:14px}.dot5 small{display:block;color:#137e70;font-size:12px}.dot5 span{display:grid;place-items:stretch;padding:5px;border-radius:50%;box-shadow:0 0 0 3px white}.dot5 b{display:grid;place-items:center;background:white;border-radius:50%;font-size:13px;font-variant-numeric:tabular-nums}.dot5:hover,.dot5[aria-pressed=true]{border-color:#8368d9;background:#f4f1ff}.filters5{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.filters5 button,.zoom5 button{font-size:13px;padding:6px 9px;min-height:36px}.filters5 i{width:10px;height:10px;border-radius:50%}.filters5 [aria-pressed=true]{background:#27243b;color:white}.facts5{background:#f6f5fc;border-radius:14px;padding:14px}.facts5 button{padding:6px 9px;background:white;min-height:38px}.parts5{font-size:13px;margin-top:8px}.route button{min-width:76px}.results{min-width:0;container-type:inline-size}
 @container(max-width:650px){.tree5{width:auto!important;height:auto!important;zoom:1!important}.tree5 svg,.zoom5{display:none}.dot5{position:static;width:calc(100% - var(--indent));margin-left:var(--indent);border-left:2px solid #d5cdef;border-radius:8px}.dot5 strong{max-width:100%;white-space:normal;overflow-wrap:anywhere}.canvas5{max-height:400px}.filters5 button{flex:auto}}
-</style>
+.modes6,.head6,.crumb6{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.modes6{margin:8px 0 18px;border-bottom:1px solid #eeeaf6;padding-bottom:12px}.modes6 button{font-size:14px;padding:8px 10px}.head6{justify-content:space-between}.head6 h2{margin:0}.crumb6 button,.split6 button,.head6 button{padding:4px 2px;min-height:32px;font-size:14px}.crumb6,.crumb6 button{color:#634bb4}.crumb6:not(:empty){margin-bottom:10px}.split6{margin:16px 0}.split6>div:first-child,.branch6 i{display:block;height:12px;background:#d66a37;border-radius:6px;overflow:hidden}.split6 i,.branch6 em{display:block;height:100%;background:#137e70}.split6 button:first-child{color:#116e63}.split6 button:last-child{color:#a3481c}.sub6{padding-top:8px}.branch6{width:100%;display:grid;grid-template-columns: minmax(0,40%) 1fr 32px 18px;border:0;border-bottom:1px solid #f1f0f7;text-align:left;gap:12px;padding:12px 6px;border-radius:0;font-size:15px;align-items:center}.branch6 i{height:9px;background:#f0eef9}.branch6 em{background:#7558d5;border-radius:6px}.branch6 b{text-align:right}.branch6:hover{background:#f8f6ff}.more6,.path6{margin-top:14px;padding:14px 0 0;border-top:1px solid #eeeaf6}.timeline6{list-style:none;padding-left:12px}.timeline6 li{border-left:2px solid #d5ccf7;padding:6px 16px}.timeline6 .b6{color:#944316}.timeline6 li:last-child{font-weight:750}.tree5 .dot5 strong{white-space:normal;line-height:1.15;font-size:13px;overflow-wrap:anywhere}.canvas5{background-color:#fbfbff}#map6{scroll-margin:20px;outline:none}
+@container(max-width:520px){.branch6{grid-template-columns:minmax(0,1fr) 28% 22px 14px;gap:7px;padding:10px 0;font-size:14px}.modes6 button{font-size:13px;padding:6px}.split6 button{font-size:13px}.tree5 .dot5{height:auto;min-height:58px}}</style>
 <body><header></header><main></main><dialog></dialog><div id="toast" role="status"></div><footer>Прототип · Обновление страницы сбросит изменения</footer>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -171,14 +172,20 @@ const sample=[
  {type:3,q:'Что вы бы изменили в меню магазина?'}]
 const sections=()=>[{n:'Навигация',ts:[copy(sample[0])]},{n:'Группировка',ts:[copy(sample[1])]},{n:'Впечатления',ts:copy(sample.slice(2))}]
 const demo={title:'Меню интернет-магазина',ss:sections(),state:1,code:'2415',data:[]}
-demo.ss[0].ts[0].raw+='\nПомощь / Условия / Обмен\nПомощь / Условия / Доставка'
+const storePaths=[["Покупки","Мои заказы","Полученные","Возврат","Как отправить товар"],["Покупки","Мои заказы","Полученные","Возврат","Сроки возврата"],["Покупки","Мои заказы","Полученные","Возврат","Статус заявки"],["Покупки","Мои заказы","Полученные","Документы","Электронный чек"],["Покупки","Мои заказы","Полученные","Документы","Гарантийный талон"],["Покупки","Мои заказы","В пути","Отследить заказ"],["Покупки","Мои заказы","В пути","Изменить доставку"],["Покупки","Мои заказы","В пути","Отменить заказ"],["Покупки","Мои заказы","Отменённые","Причины отмены"],["Покупки","Мои заказы","Отменённые","Повторить заказ"],["Покупки","Обмен и возврат","Обмен размера"],["Покупки","Обмен и возврат","Возврат денег"],["Покупки","Обмен и возврат","Мои заявки"],["Покупки","Корзина","Выбранные товары"],["Покупки","Корзина","Отложенные товары"],["Помощь","После покупки","Возврат и обмен","Что можно вернуть"],["Помощь","После покупки","Возврат и обмен","Условия обмена"],["Помощь","После покупки","Возврат и обмен","Когда придут деньги"],["Помощь","После покупки","Проблема с заказом","Брак"],["Помощь","После покупки","Проблема с заказом","Не тот товар"],["Помощь","После покупки","Проблема с заказом","Неполный комплект"],["Помощь","Как сделать заказ","Оформление"],["Помощь","Как сделать заказ","Выбор размера"],["Помощь","Как сделать заказ","Промокоды"],["Помощь","Связаться с нами","Чат"],["Помощь","Связаться с нами","Телефон"],["Помощь","Связаться с нами","Обращения"],["Профиль","Мои данные","Контакты"],["Профиль","Мои данные","Адреса"],["Профиль","Мои данные","Размеры"],["Профиль","Настройки","Уведомления"],["Профиль","Настройки","Безопасность"],["Профиль","Настройки","Язык"],["Профиль","Активность","Отзывы"],["Профиль","Активность","Вопросы"],["Профиль","Активность","История просмотров"],["Доставка","Способы получения","Курьер"],["Доставка","Способы получения","Пункт выдачи"],["Доставка","Способы получения","Почта"],["Доставка","Пункты выдачи","Найти на карте"],["Доставка","Пункты выдачи","Как сдать товар"],["Доставка","Пункты выдачи","Примерка"],["Доставка","Стоимость и сроки","По городу"],["Доставка","Стоимость и сроки","В регионы"],["Оплата","Способы оплаты","Картой"],["Оплата","Способы оплаты","Рассрочка"],["Оплата","Способы оплаты","При получении"],["Оплата","Возмещение","Сроки зачисления"],["Оплата","Возмещение","История операций"],["Скидки и бонусы","Программа лояльности","Баланс"],["Скидки и бонусы","Программа лояльности","Правила начисления"],["Скидки и бонусы","Программа лояльности","Уровни"],["Скидки и бонусы","Акции","Промокоды"],["Скидки и бонусы","Акции","Распродажа"],["Скидки и бонусы","Акции","Подарочные карты"],["Избранное","Подборки","На потом"],["Избранное","Подборки","Подарки"],["Избранное","Подборки","Мои списки"],["Избранное","Подписки","Бренды"],["Избранное","Подписки","Снижение цены"],["Магазины","Поиск","Рядом со мной"],["Магазины","Поиск","По городу"],["Магазины","Услуги","Возврат в магазине"],["Магазины","Услуги","Самовывоз"],["Магазины","Услуги","Подгонка одежды"],["О компании","Информация","Контакты"],["О компании","Информация","Новости"],["О компании","Информация","Вакансии"],["О компании","Документы","Оферта"],["О компании","Документы","Правила продажи"],["Каталог","Женщинам","Одежда","Верхняя одежда","Куртки"],["Каталог","Женщинам","Одежда","Верхняя одежда","Пальто"],["Каталог","Женщинам","Одежда","Верхняя одежда","Жилеты"],["Каталог","Женщинам","Одежда","Верхняя одежда","Пуховики"],["Каталог","Женщинам","Одежда","Базовый гардероб","Футболки"],["Каталог","Женщинам","Одежда","Базовый гардероб","Джинсы"],["Каталог","Женщинам","Одежда","Базовый гардероб","Рубашки"],["Каталог","Женщинам","Обувь","Спортивная","Кроссовки"],["Каталог","Женщинам","Обувь","Спортивная","Кеды"],["Каталог","Женщинам","Обувь","Повседневная","Ботинки"],["Каталог","Женщинам","Обувь","Повседневная","Сандалии"],["Каталог","Женщинам","Аксессуары","Сумки"],["Каталог","Женщинам","Аксессуары","Рюкзаки"],["Каталог","Женщинам","Аксессуары","Головные уборы"],["Каталог","Мужчинам","Одежда","Верхняя одежда","Куртки"],["Каталог","Мужчинам","Одежда","Верхняя одежда","Пальто"],["Каталог","Мужчинам","Одежда","Верхняя одежда","Жилеты"],["Каталог","Мужчинам","Одежда","Верхняя одежда","Пуховики"],["Каталог","Мужчинам","Одежда","Базовый гардероб","Футболки"],["Каталог","Мужчинам","Одежда","Базовый гардероб","Джинсы"],["Каталог","Мужчинам","Одежда","Базовый гардероб","Рубашки"],["Каталог","Мужчинам","Обувь","Спортивная","Кроссовки"],["Каталог","Мужчинам","Обувь","Спортивная","Кеды"],["Каталог","Мужчинам","Обувь","Повседневная","Ботинки"],["Каталог","Мужчинам","Обувь","Повседневная","Сандалии"],["Каталог","Мужчинам","Аксессуары","Сумки"],["Каталог","Мужчинам","Аксессуары","Рюкзаки"],["Каталог","Мужчинам","Аксессуары","Головные уборы"],["Каталог","Детям","Одежда","Верхняя одежда","Куртки"],["Каталог","Детям","Одежда","Верхняя одежда","Пальто"],["Каталог","Детям","Одежда","Верхняя одежда","Жилеты"],["Каталог","Детям","Одежда","Верхняя одежда","Пуховики"],["Каталог","Детям","Одежда","Базовый гардероб","Футболки"],["Каталог","Детям","Одежда","Базовый гардероб","Джинсы"],["Каталог","Детям","Одежда","Базовый гардероб","Рубашки"],["Каталог","Детям","Обувь","Спортивная","Кроссовки"],["Каталог","Детям","Обувь","Спортивная","Кеды"],["Каталог","Детям","Обувь","Повседневная","Ботинки"],["Каталог","Детям","Обувь","Повседневная","Сандалии"],["Каталог","Детям","Аксессуары","Сумки"],["Каталог","Детям","Аксессуары","Рюкзаки"],["Каталог","Детям","Аксессуары","Головные уборы"]]
+demo.ss[0].ts[0].raw=storePaths.map(p=>p.join(' / ')).join('\n')
+demo.ss[0].ts[0].goal=storePaths[0].join(' / ')
 function seedStudy(){
- const names={p:'Покупки',r:'Возврат',o:'Заказы',h:'Помощь',c:'Контакты',t:'Чат',u:'Условия',e:'Обмен',d:'Доставка',f:'Профиль',s:'Настройки',a:'Адреса'}
- const patterns=[[54,'pr'],[15,'h-pr'],[8,'po-r'],[7,'hue---pr'],[4,'f-pr'],[3,'h-pr-o-r'],[8,'hue'],[6,'po'],[4,'p-ht'],[3,'fs--hc'],[8,'']]
+ const patterns=[[54,0],[7,15,0],[6,10,0],[4,24,0],[4,40,0],[3,0,1,0],[3,70,0],[3,28,0],[2,62,0],[2,11,0],[2,16,24,0],[1,47,0],[8,15],[3,10],[2,40],[1,1],[2,24,16],[2,12,11],[2,70,62],[1,28,24],[8]]
  let rows=[]
- for(const [count,code] of patterns)for(let k=0;k<count;k++){
+ for(const [count,...steps] of patterns)for(let k=0;k<count;k++){
   const stack=[],trail=[]
-  for(let c of code)if(c==='-'){stack.pop();trail.push('↶ '+(stack.at(-1)||'В начало'))}else{stack.push(names[c]);trail.push(names[c])}
+  for(const idx of steps){
+   const dest=storePaths[idx]
+   while(stack.some((s,i)=>s!==dest[i])){stack.pop();trail.push('↶ '+(stack.at(-1)||'В начало'))}
+   for(const v of dest.slice(stack.length)){stack.push(v);trail.push(v)}
+  }
+  const code=!steps.length?'':steps.at(-1)!==0?'otherX':steps.length===1?'pr':'br'
   let j=rows.length,score=code==='pr'?0:code.endsWith('r')?1:2
   let choices=['Легко','Скорее легко','Скорее сложно','Сложно']
   let comments=[['Всё на месте.','Добавить поиск.','Мне было удобно.','Ничего.'],['Выделить возврат отдельно.','Пришлось вернуться.','Добавить поиск.','Не сразу нашёл возврат.'],['Объединить обмен и возврат.','Добавить поиск.','Где правила возврата?','Хочется сразу написать в поддержку.']]
@@ -293,7 +300,7 @@ function forward(){if(!good())return
 function blank(){projects.push({title:'Новое исследование',ss:[{n:'Раздел 1',ts:[]}],code:String(seq++),state:0,data:[]});openP(projects.length-1,'edit')}
 function removeP(i){pop('Удалить исследование?','«'+esc(projects[i].title)+'». Прохождений — '+projects[i].data.length+'. Восстановить их в этой вкладке не получится.',btn('Удалить',"projects.splice("+i+",1);view('home')",'danger'))}
 function home(){return head('Исследования',btn('＋ Создать исследование','create()','main'))+
- '<div class="hero"><div><span class="tag">Демо · 120 прохождений</span><h2>Меню магазина</h2>'+row(btn('Пройти пример',"pr=demo;begin(true,'home')",'main')+btn('Посмотреть отчёт',"openP(0,'report')")+btn('Карта путей',"openP(0,'report');changeTab(1)")+btn('Создать копию','duplicate(0)','flat'))+'</div><svg class="art" viewBox="0 0 440 224" aria-hidden="true"><defs><pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7974bd" opacity=".32"/></pattern></defs><path fill="url(#dot)" d="M25 0h415v224H25z"/><g fill="none" stroke="#262545" stroke-width="2.3" stroke-dasharray="6 6"><path d="M-5 167C86 183 32 41 112 57S195 191 284 170S288 37 430 44"/></g><g transform="translate(89 18) rotate(-12 105 85)" stroke="#242238" stroke-width="2.7" stroke-linejoin="round"><path fill="#29263f" d="M7 36Q7 24 20 24h48l16 17h92q12 0 12 12v105q0 12-12 12H18Q7 170 7 158Z"/><path fill="#7361ed" d="M2 31Q2 19 15 19h48l16 17h92q12 0 12 12v105q0 12-12 12H13Q2 165 2 153Z"/><rect fill="#fffdf8" x="30" y="12" width="140" height="120" rx="9" transform="rotate(19 98 72)"/><g transform="rotate(19 98 72)"><path d="M48 32h66M48 44h99M48 56h78" stroke-width="4" stroke-linecap="round"/></g><path fill="#aea2ff" d="M2 71q0-11 11-11h162q11 0 10 11l-3 84q0 10-12 10H13Q2 165 2 153Z"/><path d="M94 101v14M67 130v-15h54v15" fill="none" stroke-width="3"/><g fill="#fff"><rect x="81" y="82" width="26" height="19" rx="4"/><rect x="54" y="125" width="26" height="19" rx="4"/><rect x="108" y="125" width="26" height="19" rx="4"/></g></g><g stroke="#242238" stroke-width="3" stroke-linejoin="round"><path fill="#242238" d="M276 103l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="white" d="M271 98l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="#ffd658" d="M328 15l8 24 25-2-18 18 17 20-26-5-9 24-7-25-25 3 18-18-15-20 24 6z"/><path d="M56 77v28M42 91h28M371 156v18m-9-9h18" stroke-linecap="round"/></g></svg></div>'+
+ '<div class="hero"><div><span class="tag">Демо · 175 пунктов · 120 прохождений</span><h2>Меню магазина</h2>'+row(btn('Пройти пример',"pr=demo;begin(true,'home')",'main')+btn('Посмотреть отчёт',"openP(0,'report')")+btn('Карта путей',"openP(0,'report');changeTab(1)")+btn('Создать копию','duplicate(0)','flat'))+'</div><svg class="art" viewBox="0 0 440 224" aria-hidden="true"><defs><pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7974bd" opacity=".32"/></pattern></defs><path fill="url(#dot)" d="M25 0h415v224H25z"/><g fill="none" stroke="#262545" stroke-width="2.3" stroke-dasharray="6 6"><path d="M-5 167C86 183 32 41 112 57S195 191 284 170S288 37 430 44"/></g><g transform="translate(89 18) rotate(-12 105 85)" stroke="#242238" stroke-width="2.7" stroke-linejoin="round"><path fill="#29263f" d="M7 36Q7 24 20 24h48l16 17h92q12 0 12 12v105q0 12-12 12H18Q7 170 7 158Z"/><path fill="#7361ed" d="M2 31Q2 19 15 19h48l16 17h92q12 0 12 12v105q0 12-12 12H13Q2 165 2 153Z"/><rect fill="#fffdf8" x="30" y="12" width="140" height="120" rx="9" transform="rotate(19 98 72)"/><g transform="rotate(19 98 72)"><path d="M48 32h66M48 44h99M48 56h78" stroke-width="4" stroke-linecap="round"/></g><path fill="#aea2ff" d="M2 71q0-11 11-11h162q11 0 10 11l-3 84q0 10-12 10H13Q2 165 2 153Z"/><path d="M94 101v14M67 130v-15h54v15" fill="none" stroke-width="3"/><g fill="#fff"><rect x="81" y="82" width="26" height="19" rx="4"/><rect x="54" y="125" width="26" height="19" rx="4"/><rect x="108" y="125" width="26" height="19" rx="4"/></g></g><g stroke="#242238" stroke-width="3" stroke-linejoin="round"><path fill="#242238" d="M276 103l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="white" d="M271 98l80 36-35 9 22 41-21 10-21-40-21 26z"/><path fill="#ffd658" d="M328 15l8 24 25-2-18 18 17 20-26-5-9 24-7-25-25 3 18-18-15-20 24 6z"/><path d="M56 77v28M42 91h28M371 156v18m-9-9h18" stroke-linecap="round"/></g></svg></div>'+
  '<div class="spread tools"><div class="find">'+icon('search')+'<input aria-label="Поиск по названию или коду" placeholder="Название или код" oninput="search(this.value)"></div>'+go('Пройти по коду','code','flat')+'</div><div id="list">'+list('')+'</div>'}
 function amount(n,a,b,c){return n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)}
 function search(v){$('#list').innerHTML=list(v)}
@@ -421,8 +428,25 @@ function pathView(x){
  return '<div class="steps">'+x.map((v,i)=>(i?' <span aria-hidden="true">→</span> ':'')+'<b class="'+(v.startsWith('↶ ')?'return':'')+'">'+esc(v)+'</b>').join('')+'</div>'
 }
 function answers(t,a,ids){return ids.map(i=>'<div class="line"><small>№ '+String(i+1).padStart(2,'0')+(t.type?'':' · '+outcome(t,a[i]))+'</small>'+(t.type?'<p>'+esc(format(t,a[i]))+'</p>':pathView(a[i]))+'</div>').join('')||'<p>Нет подходящих ответов</p>'}
+let mode6=0
+function go6(i,m=mode6){
+ mode6=m;selected5=i;detail='';view('report',true)
+ const box=$('.canvas5'),dot=$('#dot'+i)
+ if(box&&dot){box.scrollTop=dot.offsetTop-box.clientHeight/2;box.scrollLeft=dot.offsetLeft-box.clientWidth/2}
+ const title=$('#map6');title.focus({preventScroll:true})
+ if(title.getBoundingClientRect().top<0)title.scrollIntoView({block:'start'})
+}
+function steps6(path){
+ let list=[]
+ for(let s of path){
+  if(!s.startsWith('↶ '))list.push({v:s})
+  else if(list.at(-1)?.back)list.at(-1).v=s.slice(2)
+  else list.push({v:s.slice(2),back:true})
+ }
+ return '<ol class="timeline6">'+list.map(x=>'<li class="'+(x.back?'b6':'')+'">'+(x.back?'↶ '+(x.v==='В начало'?'В начало':'Назад к «'+esc(x.v)+'»'):esc(x.v))+'</li>').join('')+'</ol>'
+}
 let selected5=0,filter5=0,zoom5=1
-function reset5(){selected5=filter5=0;zoom5=1}
+function reset5(){mode6=0;selected5=filter5=0;zoom5=1}
 let returnY5=0
 function close5(){detail='';view('report',true);scrollTo(0,returnY5)}
 function pick5(i,f=filter5,z=zoom5){
@@ -454,17 +478,17 @@ function map5(t,a){
   cur.ends.push(i)
   for(const n of seen){n.ids.push(i);n.parts[group]++}
  })
- const sel=nodes[selected5]||root,chain=new Set()
+ const sel=nodes[selected5]||root,chain=new Set(),goalNode=nodes.find(n=>n.path.join(' / ')===t.goal)
  for(let n=sel;n;n=n.parent)chain.add(n)
  let y=0
  function layout(n){
-  n.children.forEach(layout)
-  n.y=n.children.length?(n.children[0].y+n.children.at(-1).y)/2:36+68*y++
+  const kids=n.children.filter(k=>mode6===2||k.ids.length||chain.has(k));kids.forEach(layout)
+  n.y=kids.length?(kids[0].y+kids.at(-1).y)/2:36+68*y++
  }
- layout(root)
+ if(mode6)layout(root)
  const cols=1+Math.max(...nodes.map(n=>n.depth)),H=y*68+4,W=cols*182
  let edges='',markup=''
- for(let n of nodes){
+ for(let n of nodes.filter(n=>n.y)){
   let p=n.parent,v=n.ids.length,d=32+24*Math.sqrt(v/(root.ids.length||1)),x=n.depth*182+34,b=n.y
   let g=n.parts[0]*100/v,h=g+n.parts[1]*100/v
   if(p){
@@ -473,23 +497,36 @@ function map5(t,a){
   }
   const name=n.name,goal=n.path.join(' / ')===t.goal
   const fill=v?'conic-gradient(#137e70 '+g+'%,#6445d9 '+g+'% '+h+'%,#d66a37 '+h+'%)':'#e3e3ec'
-  markup+='<button type="button" class="dot5" id="dot'+n.id+'" aria-pressed="'+(sel===n)+'" onclick="pick5('+n.id+')" style="--indent:'+Math.min(5,n.depth)*15+'px;left:'+n.depth*182+'px;top:'+(b-31)+'px" title="'+esc([...n.path].join(' → ')||'Меню')+' · '+v+'"><span style="width:'+d+'px;height:'+d+'px;background:'+fill+'"><b>'+v+'</b></span><strong>'+esc(name)+(goal?'<small>✓ Цель</small>':'')+'</strong></button>'
+  markup+='<button type="button" class="dot5" id="dot'+n.id+'" aria-pressed="'+(sel===n)+'" onclick="go6('+n.id+',0)" style="--indent:'+Math.min(5,n.depth)*15+'px;left:'+n.depth*182+'px;top:'+(b-31)+'px" title="'+esc([...n.path].join(' → ')||'Меню')+' · '+v+'"><span style="width:'+d+'px;height:'+d+'px;background:'+fill+'"><b>'+v+'</b></span><strong>'+esc(name)+(goal?'<small>✓ Цель</small>':'')+'</strong></button>'
  }
  let options=['Все','Нашли сразу','Нашли с возвратом','Другой пункт']
  let filters=options.map((l,i)=>'<button aria-pressed="'+(filter5===i)+'" onclick="pick5('+sel.id+','+i+')" '+(tally[i]?'':'disabled')+'>'+(i?'<i style="background:'+colors[i-1]+'"></i>':'')+l+' <b>'+tally[i]+'</b></button>').join('')
  const paths=new Map()
  for(let i of sel.ids){let k=JSON.stringify(a[i]);if(!paths.has(k))paths.set(k,[]);paths.get(k).push(i)}
  const label=sel.path.join(' → ')||'Все пути'
- const groups=[...paths.values()].sort((x,y)=>y.length-x.length).map(ids=>'<div class="route">'+btn(String(ids.length)+' →',linkRows('Одинаковый путь · '+ids.length,ids),'on')+pathView(a[ids[0]])+'</div>').join('')
- const finals=nodes.filter(n=>n.ends.some(i=>sel.ids.includes(i))).map(n=>[n.path.join(' → '),n.ends.filter(i=>sel.ids.includes(i))]).sort((a,b)=>b[1].length-a[1].length)
- const facts=(name,ids)=>btn(name+' · '+ids.length,linkRows(label+' · '+name,ids),'flat',!ids.length)
- return panel(spread('<h3>Карта путей</h3>','<div class="zoom5">'+btn('−','pick5('+sel.id+',filter5,zoom5-0.15)','flat',zoom5<0.86)+btn(Math.round(100*zoom5)+'%','pick5('+sel.id+',filter5,1)','flat')+btn('+','pick5('+sel.id+',filter5,zoom5+0.15)','flat',zoom5>1.45)+'</div>')+
- '<div class="filters5">'+filters+'</div><small>В круге — сколько человек открыли пункт. Цвет показывает, чем закончился их поиск.</small>'+
- '<div class="canvas5"><div class="tree5" style="width:'+W+'px;height:'+H+'px;zoom:'+zoom5+'"><svg aria-hidden="true" width="'+W+'" height="'+H+'" fill="none">'+edges+'</svg>'+markup+'</div></div>'+
- '<div class="facts5" aria-live="polite"><h3>'+esc(label)+'</h3>'+row(facts('Открыли',sel.ids)+(sel===root?'':facts('Вернулись отсюда',[...sel.backs])+facts('Выбрали',sel.ends)))+
- '<div class="parts5">'+sel.parts.map((v,i)=>options[i+1]+' <b>'+v+'</b>').join(' · ')+'</div></div>')+
- (finals.length?panel('<details><summary>Где закончили поиск</summary>'+finals.map(([k,I])=>bar4(k,I,sel.ids.length)).join('')+'</details>'):'')+
- panel('<h3>Маршруты · '+paths.size+'</h3><small>Одинаковые пути объединены. Нажмите на число, чтобы увидеть участников.</small>'+(groups||'<p>По этому пути никто не прошёл.</p>'))
+ const groups=[...paths.values()].sort((x,y)=>y.length-x.length).map(ids=>{
+  const path=a[ids[0]],v=path.at(-1),backs=path.filter(k=>k.startsWith('↶ ')).length
+  return '<details class="path6"><summary>'+esc(v)+' · '+amount(ids.length,'человек','человека','человек')+(backs?' ↶':'')+'</summary>'+steps6(path)+btn('Показать ответы',linkRows('Путь до «'+v+'»',ids),'on')+'</details>'
+ }).join('')
+ const title='<div id="map6" tabindex="-1">'+spread('<h3>Карта путей</h3>',goalNode?btn('К цели','go6('+goalNode.id+',0)','flat'):'')+'</div>'
+ const modes='<div class="modes6">'+['По разделам','Посещённые','Всё дерево'].map((l,i)=>btn(l,'go6('+sel.id+','+i+')',i===mode6?'on':'flat')).join('')+'</div>'
+ const crumbs='<div class="crumb6">'+[...chain].reverse().slice(0,-1).map(n=>btn(esc(n.name),'go6('+n.id+',0)','flat')+' › ').join('')+'</div>'
+ const header=title+modes
+ const map='<div class="filters5">'+filters+'</div><small>Круг показывает, сколько человек открыли пункт. Цвет — чем закончился поиск. Нажмите на пункт, чтобы разобрать ветку.</small>'+
+ '<div class="zoom5">'+btn('−','pick5('+sel.id+',filter5,zoom5-0.15)','flat',zoom5<0.86)+btn(Math.round(100*zoom5)+'%','pick5('+sel.id+',filter5,1)','flat')+btn('+','pick5('+sel.id+',filter5,zoom5+0.15)','flat',zoom5>1.45)+'</div>'+
+ '<div class="canvas5"><div class="tree5" style="width:'+W+'px;height:'+H+'px;zoom:'+zoom5+'"><svg aria-hidden="true" width="'+W+'" height="'+H+'" fill="none">'+edges+'</svg>'+markup+'</div></div>'
+ const kids=[...sel.children].sort((a,b)=>b.ids.length-a.ids.length)
+ const total=sel.ids.length,hit=sel.parts[0]+sel.parts[1],miss=total-hit
+ const outcomeIds=sel.ids.filter(i=>outcome(t,a[i])==='Выбрали ожидаемый ответ')
+ const wins=sel.ids.filter(i=>!outcomeIds.includes(i))
+ const summary='<div class="head6"><h2>'+esc(sel.name)+(sel===goalNode?' ✓':'')+'</h2>'+btn(amount(total,'человек','человека','человек'),linkRows(label,sel.ids),'flat',!total)+'</div>'
+ const split=total?'<div class="split6"><div><i style="width:'+hit*100/total+'%"></i></div>'+spread(btn('Нашли цель · '+hit,linkRows('Нашли цель',wins),'flat',!hit)+'' ,btn('Другой ответ · '+miss,linkRows('Другой ответ',outcomeIds),'flat',!miss))+'</div>':'<p>Сюда никто не заходил'+(filter5?' из выбранной группы':'')+'.</p>'
+ const branches=kids.map(k=>'<button class="branch6" id="dot'+k.id+'" onclick="go6('+k.id+',0)"><span>'+esc(k.name)+(k===goalNode?' ✓':'')+'</span><i><em style="width:'+(100*k.ids.length/(total||1))+'%"></em></i><b>'+k.ids.length+'</b>'+icon('right')+'</button>').join('')
+ const more='<details class="more6"><summary>Действия в этом пункте</summary>'+row(btn('Вернулись на уровень выше · '+sel.backs.size,linkRows('Вернулись на уровень выше',[...sel.backs]),'flat',!sel.backs.size)+btn('Закончили здесь · '+sel.ends.length,linkRows('Закончили здесь',sel.ends),'flat',!sel.ends.length))+'</details>'
+ const focus=crumbs+summary+split+(kids.length?'<h3 class="sub6">Куда заходили</h3>'+branches+(kids.reduce((s,n)=>s+n.ids.length,0)>total?'<small>Один человек мог открыть несколько разделов.</small>':''):'')+(sel!==root&&total?more:'')
+ const finals=nodes.filter(n=>n.ends.length).map(n=>[n.path.join(' → '),n.ends.filter(i=>sel.ids.includes(i))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length)
+ const filter=filter5?btn(options[filter5]+' ×','filter5=0;go6('+sel.id+',0)','on'):''
+ return panel(header+(mode6?map:filter+focus))+(total&&!mode6?panel('<details><summary>Где закончили поиск</summary>'+finals.map(([k,I])=>bar4(k,I,total)).join('')+'</details><details class="more6"><summary>Маршруты · '+paths.size+'</summary>'+groups+'</details>'):'')
 }
 function treeReport(t,a){
  const valid=a.filter(has),n=valid.length,N=a.length,ids=fn=>a.flatMap((x,i)=>fn(x)?[i]:[])
