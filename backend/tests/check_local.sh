@@ -11,6 +11,7 @@ case "${1:-all}" in
   core|all)
     "$python_bin" -m unittest discover -s backend/tests -p test_report_regression.py -v
     "$python_bin" "$runner"
+    "$python_bin" "$runner" --privacy
     "$python_bin" "$runner" --browser
     ;;
   extra) ;;
