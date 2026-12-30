@@ -275,6 +275,81 @@ def same_label(author, tree, session):
     Path(os.environ['IA_TRACE_FILE']).write_text(json.dumps([task['tree'], target, traces, reads]))
 
 
+def sheet_bytes(rows):
+    from io import BytesIO
+    from openpyxl import Workbook
+    output = BytesIO()
+    book = Workbook()
+    for row in rows:
+        book.active.append(row)
+    book.save(output)
+    return output.getvalue()
+
+
+def upload(form, name, data, invalid=False):
+    form.locator('input[type=file]').set_input_files({
+        'name': name, 'mimeType': 'application/octet-stream', 'buffer': data})
+    if invalid:
+        expect(form.get_by_role('alert')).to_contain_text(name)
+
+
+def tree_files(tree):
+    upload(tree, 'menu.xlsx', sheet_bytes([['Каталог'], [None, 'Техника'], [None, None, 'Ёлки']]))
+    for name in ['Каталог', 'Техника']:
+        tree.get_by_role('treeitem', name=name, exact=True).click(position={'x': 8, 'y': 18})
+    leaf = tree.get_by_role('treeitem', name='Ёлки')
+    expect(leaf).to_be_visible()
+    for name, content in [('empty.json', b''), ('broken.json', b'{'), ('array.json', b'[]'),
+                          ('wrong.txt', b'{}'), ('gap.xlsx', sheet_bytes([['A'], [None, None, 'B']])),
+                          ('repeat.xlsx', sheet_bytes([['A'], ['A']]))]:
+        upload(tree, name, content, True)
+        expect(leaf).to_be_visible()
+    print('PASS tree XLSX, malformed JSON, wrong type, level gap, siblings and retained tree', flush=True)
+
+
+def card_files(cards):
+    upload(cards, 'cards.csv', 'Карточки,Категории\nКнига,Чтение\n'.encode())
+    expect(cards.get_by_text('Книга', exact=True)).to_be_visible()
+    upload(cards, 'cards.xlsx', sheet_bytes([['Карточки', 'Категории'], ['Чек', 'Покупки'],
+                                             ['Заказ', 'Помощь'], ['Чат']]))
+    for name in ['Чек', 'Заказ', 'Чат', 'Покупки', 'Помощь']:
+        expect(cards.get_by_text(name, exact=True)).to_be_visible()
+    for name, data in [('empty.xlsx', b''), ('invalid.xlsx', b'not a workbook'),
+                       ('wrong.json', b'{}'), ('empty.csv', b'cards,categories'),
+                       ('columns.xlsx', sheet_bytes([['a', 'b'], ['x', 'y', 'z']]))]:
+        upload(cards, name, data, True)
+        expect(cards.locator('app-conditional-input')).to_have_count(5)
+    print('PASS cards CSV and XLSX, 3 cards / 2 categories retained after errors', flush=True)
+
+
+def downloads(author):
+    import fitz
+    from openpyxl import load_workbook
+    with author.expect_download(timeout=60000) as event:
+        button(author, 'Выгрузить ответы').click()
+    with event.value.path().open('rb') as stream:
+        book = load_workbook(stream)
+    rows = [list(s.values)[1] for s in book.worksheets]
+    assert len(rows) == 2 and rows[0][0] == rows[1][0]
+    route = next(r for r in rows if r[5])
+    assert json.loads(route[5]) == ['Покупки', 'Заказы']
+    columns = json.loads(next(r for r in rows if not r[5])[1])['columns']
+    assert sorted(columns[1]['values']) == ['Заказ', 'Чек'] and columns[2]['values'] == ['Чат']
+    print('PASS Angular XLSX linked response and placements', flush=True)
+    with author.expect_download(timeout=90000) as event:
+        button(author, 'Сохранить отчет').click()
+    with fitz.open(stream=event.value.path().read_bytes(), filetype='pdf') as pdf:
+        assert len(pdf) == 1 and pdf[0].get_images()
+        pix = pdf[0].get_pixmap(matrix=fitz.Matrix(0.2, 0.2))
+        assert min(pix.samples) < 150
+        if os.getenv('IA_PREVIEW_DIR'):
+            # Create a new preview only on explicit request. Never replace a file.
+            preview = Path(os.environ['IA_PREVIEW_DIR']) / 'synthetic-report.png'
+            with preview.open('xb') as stream:
+                stream.write(pix.tobytes('png'))
+        print('PASS PDF page and raster', pix.width, pix.height, flush=True)
+
+
 def run(browser, backend):
     def local(route):
         req = route.request
@@ -342,6 +417,9 @@ def run(browser, backend):
     forms = author.locator('app-new-task-form')
     tree = forms.filter(has=author.locator('app-new-tree-task'))
     tree.locator('[name=inputQuestion]').fill('Где найти заказ?')
+    files = os.getenv('IA_FILES') == '1'
+    if files:
+        tree_files(tree)
     tree.locator('input[type=file]').set_input_files({
         'name': 'menu.json', 'mimeType': 'application/json',
         'buffer': json.dumps({'Покупки': {'Заказы': {}}, 'Помощь': {'Заказы': {}} if audit else {}}).encode()
@@ -360,16 +438,19 @@ def run(browser, backend):
     cards.locator('[name=inputQuestion]').fill('Разложите карточки')
     cards.locator('mat-select').click()
     author.get_by_role('option', name='закрытый', exact=True).click()
-    for label, values in [('Карточки', ['Чек', 'Заказ', 'Чат']),
-                          ('Категории', ['Покупки', 'Помощь'])]:
-        tile = cards.locator('mat-grid-tile').filter(has_text=label)
-        for name in values:
-            tile.locator('mat-grid-tile-header button').click()
-            field = tile.locator('app-conditional-input').last
-            field.locator('button').click()
-            field.locator('input').fill(name)
-            field.locator('input').press('Enter')
-            expect(field).to_contain_text(name)
+    if files:
+        card_files(cards)
+    else:
+        for label, values in [('Карточки', ['Чек', 'Заказ', 'Чат']),
+                              ('Категории', ['Покупки', 'Помощь'])]:
+            tile = cards.locator('mat-grid-tile').filter(has_text=label)
+            for name in values:
+                tile.locator('mat-grid-tile-header button').click()
+                field = tile.locator('app-conditional-input').last
+                field.locator('button').click()
+                field.locator('input').fill(name)
+                field.locator('input').press('Enter')
+                expect(field).to_contain_text(name)
 
     button(author, 'Завершить и сохранить').click()
     study = author.locator('mat-row').filter(has_text='Новое исследование')
@@ -421,6 +502,8 @@ def run(browser, backend):
         expect(author.locator('#report')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
         expect(author.locator('app-heatmap svg').first).to_be_visible()
         expect(author.locator('app-dendrogram svg').first).to_be_visible()
+    if files:
+        downloads(author)
     author.go_back(timeout=60000)
     study.locator('a[href*="/edit-survey/"]').click()
     expect(author.locator('app-new-tree-task')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
