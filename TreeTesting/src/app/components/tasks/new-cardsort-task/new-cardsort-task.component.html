@@ -9,6 +9,7 @@
             </mat-option>
         </mat-select>
     </mat-form-field>
+    <p *ngIf="importError" role="alert">{{importError}}</p>
     <input type="file"
         class="file-input"
         accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
