@@ -1,9 +1,10 @@
 <ng-container *ngIf="hasPlacements; else emptySort">
-  <app-heatmap [taskInfo]="taskInfo"></app-heatmap>
-  <app-match-table [taskInfo]="taskInfo"></app-match-table>
+  <div data-pdf-chart style="display: contents"><app-heatmap [taskInfo]="taskInfo"></app-heatmap></div>
+  <div data-pdf-chart style="display: contents"><app-match-table [taskInfo]="taskInfo"></app-match-table></div>
   <app-treemap [taskInfo]="taskInfo"></app-treemap>
-  <app-dendrogram *ngIf="taskInfo.dendrogramData.icoord.length; else noBranches"
-                  [taskInfo]="taskInfo" [xShowInPercents]="true"></app-dendrogram>
+  <div data-pdf-chart style="display: contents" *ngIf="taskInfo.dendrogramData.icoord.length; else noBranches">
+    <app-dendrogram
+                  [taskInfo]="taskInfo" [xShowInPercents]="true"></app-dendrogram></div>
   <ng-template #noBranches>
     <p>Для дендрограммы нужны хотя бы две карточки.</p>
   </ng-template>
