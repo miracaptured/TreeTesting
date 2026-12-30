@@ -87,11 +87,27 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
-            if sys.argv[1:] == ['--browser']:
+            if sys.argv[1:] in (['--browser'], ['--same-label']):
+                audit = sys.argv[1] == '--same-label'
+                trace_file = Path.cwd() / 'traces.json'
+                env = dict(os.environ, IA_TRACE_FILE=str(trace_file) if audit else '')
                 # No application data is seeded. The author must register through Angular.
                 subprocess.run([os.environ.get('PLAYWRIGHT_PYTHON', sys.executable),
                                 str(SRC.parent / 'tests' / 'angular_journey.py'), edit.BASE],
-                               check=True, timeout=180)
+                               check=True, timeout=420 if audit else 180, env=env)
+                if audit:
+                    tree, target, sent, reads = json.loads(trace_file.read_text())
+                    with main_engine.connect() as conn:
+                        row = conn.exec_driver_sql('SELECT tree, true_route FROM task').one()
+                        saved = conn.exec_driver_sql('SELECT response_id, tree_trace FROM answer').all()
+                    print('DB', row.true_route, [r.tree_trace for r in saved])
+                    assert json.loads(row.tree) == json.loads(tree) and row.true_route == target
+                    assert len({r.response_id for r in saved}) == 4
+                    assert sorted(r.tree_trace for r in saved) == sorted(sent)
+                    assert sent == [target, ['Помощь', 'Заказы'], ['Помощь', *target], []]
+                    # Characterization only. Revisit after a methodology decision.
+                    assert reads == [[3, 33, 66, 0, 100]] * 2, reads
+                    print('PASS same-label characterization')
                 return
             check_report(edit.call, edit.author)
             result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(edit))
@@ -139,4 +155,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
