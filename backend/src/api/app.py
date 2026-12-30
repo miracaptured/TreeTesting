@@ -4,15 +4,13 @@ from fastapi import FastAPI, HTTPException, Depends, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 from models.service import SurveySchema, ResponseSchema, UserBase, SurveyDbSchema
-from dataaccess.config import SSL_KEY
 from dataaccess.storages.survey_storage import SurveyEditConflict
+from dataaccess.storages import survey_storage
 from services import user_service, survey_service, analytics_service
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Annotated
 from .auth import ACCESS_TOKEN_EXPIRE_MINUTES, AdditionalUserDataForm, Token, authenticate, create_access_token, get_current_active_user, hash_password
-import json, typing
 from starlette.responses import Response
 
 app = FastAPI()
@@ -32,30 +30,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-class Settings(BaseModel):
-    authjwt_secret_key: str = SSL_KEY
+def require_owner(survey_id: str, user: Annotated[UserBase, Depends(get_current_active_user)]):
+    survey = survey_storage.get_survey(survey_id)
+    if survey is None or survey.creator_id != user_service.get_user_db(user.email).user_id:
+        raise HTTPException(404, "Исследование не найдено.")
 
-class PrettyJSONResponse(Response):
-    media_type = "application/json"
-
-    def render(self, content: typing.Any) -> bytes:
-        return json.dumps(
-            content,
-            ensure_ascii=False,
-            allow_nan=False,
-            indent=4,
-            separators=(", ", ": "),
-        ).encode("utf-8")
-
-@app.get("/config", response_class=PrettyJSONResponse)
-def get_config():
-    return app.state.config
 
 @app.exception_handler(SQLAlchemyError)
 def sql_exception_handler(request: Request, exc: SQLAlchemyError):
     return JSONResponse(
         status_code=500,
-        content={"detail":exc._message()}
+        content={"detail": "Не удалось выполнить операцию."}
     )
 
 @app.post("/login")
@@ -75,7 +60,7 @@ async def login(
     )
     return {
         'creds': Token(access_token=access_token, token_type="bearer"),
-        'user': user
+        'user': user.dict(include={'user_id', 'username', 'email'})
     }
 
 @app.post("/register")
@@ -98,7 +83,6 @@ async def register(
     access_token = create_access_token(
         data={"sub": form_data.username}, expires_delta=access_token_expires
     )
-    print(user)
     return {
         'creds': Token(access_token=access_token, token_type="bearer"),
         'user': user
@@ -116,9 +100,19 @@ async def get_survey(survey_id: str):
     returned_survey = survey_service.get_survey(survey_id)
     if returned_survey is None:
         return {}
-    return {
-        "data": returned_survey
-    }
+    # Only fields used to render and submit the participant form.
+    fields = {'type', 'name', 'question', 'answer_variants', 'tree',
+              'card_sort_categories', 'card_sort_values', 'card_sort_type'}
+    return {"data": returned_survey.dict(include={
+        'survey_id': True, 'task_groups': {'__all__': {
+            'name': True, 'tasks': {'__all__': fields}
+        }}
+    })}
+
+
+@app.get("/survey/{survey_id}/author", dependencies=[Depends(require_owner)])
+async def get_author_survey(survey_id: str):
+    return {"data": survey_service.get_survey(survey_id)}
 
 @app.post("/survey")
 async def create_survey(survey: SurveySchema, user: Annotated[UserBase, Depends(get_current_active_user)],):
@@ -144,7 +138,7 @@ async def update_survey(survey_id: str, survey: SurveyDbSchema, user: Annotated[
     }
 
 @app.delete("/survey/{survey_id}")
-async def delete_survey(survey_id: str, _: Annotated[UserBase, Depends(get_current_active_user)],):
+async def delete_survey(survey_id: str, _: Annotated[None, Depends(require_owner)],):
     result = survey_service.delete_survey(survey_id)
 
     return {
@@ -153,7 +147,11 @@ async def delete_survey(survey_id: str, _: Annotated[UserBase, Depends(get_curre
 
 
 @app.post("/survey/response/{survey_id}")
-async def add_response(response: ResponseSchema):
+async def add_response(survey_id: str, response: ResponseSchema):
+    if survey_id != response.survey_id:
+        raise HTTPException(400, "Идентификаторы исследования не совпадают.")
+    if survey_storage.get_survey(survey_id) is None:
+        raise HTTPException(404, "Исследование не найдено.")
     result = survey_service.add_response(response)
 
     return {
@@ -161,7 +159,7 @@ async def add_response(response: ResponseSchema):
     }
 
 @app.get("/survey/{survey_id}/answers")
-async def get_responses_by_survey(survey_id: str, _: Annotated[UserBase, Depends(get_current_active_user)],):
+async def get_responses_by_survey(survey_id: str, _: Annotated[None, Depends(require_owner)],):
     result = survey_service.get_survey_with_answers(survey_id)
 
     return {
@@ -173,14 +171,14 @@ async def get_responses_by_survey(survey_id: str, _: Annotated[UserBase, Depends
         "content": {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {}}
     },
 }, response_class=Response)
-async def get_responses_by_survey_file(survey_id: str, _: Annotated[UserBase, Depends(get_current_active_user)],):
+async def get_responses_by_survey_file(survey_id: str, _: Annotated[None, Depends(require_owner)],):
     result = analytics_service.get_all_responses_file(survey_id)
 
     return Response(content=result,
                     media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 @app.get("/analytics/my/{survey_id}")
-async def get_analytics(survey_id: str, _: Annotated[UserBase, Depends(get_current_active_user)],):
+async def get_analytics(survey_id: str, _: Annotated[None, Depends(require_owner)],):
     result = analytics_service.get_analytics_report(survey_id)
     return {
         "data": result.toJSON()
