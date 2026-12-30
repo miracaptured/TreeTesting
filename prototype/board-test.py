@@ -47,7 +47,7 @@ with sync_playwright() as pw:
    click('#next');assert p.evaluate('mine.at(-1).answer.length===48')
    tab(2)
   opt(2);check('editQ')
-  p.locator('#edit2 details summary').click();p.select_option('#correct',index=1);click('[onclick="moreOpt()"]')
+  p.locator('#keyBox summary').click();p.select_option('#correct',index=1);click('[onclick="moreOpt()"]')
   p.locator('#answerRows input').last.fill('Не знаю');assert p.input_value('#correct')=='Очень легко'
   for style in ['list','scale']:
    p.select_option('#answerStyle',style);click('#edit2 .btn');click('#choices label');check(style)
