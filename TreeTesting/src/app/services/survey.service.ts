@@ -34,8 +34,8 @@ export class SurveyService {
         res.answerVariants = task.answer_variants
         res.type = task.type;
         res.tree.initialize(JSON.parse(task.tree));
-        res.trueAnswer = task.true_answer;
-        res.trueRoute = task.true_route;
+        res.trueAnswer = task.true_answer ?? '';
+        res.trueRoute = task.true_route ?? [];
         res.cardSortCategories = task.card_sort_categories;
         res.cardSortValues = task.card_sort_values;
         res.cardSortType = task.card_sort_type;
@@ -109,6 +109,10 @@ export class SurveyService {
   createSurvey(survey) {
     let b = survey.toJSON();
     return this._api.postTypeRequest('survey', b);
+  }
+
+  getOwnedSurveyById(id) {
+    return this._api.getTypeRequest(`survey/${id}/author`);
   }
 
   getSurveyById(id) {
