@@ -63,6 +63,13 @@ def get_variant_task_info(survey_id, task):
                            percent_true=percent_true,
                            percent_by_variant=variant_distribution)
 
+def _assigned_columns(answer: Answer):
+    # The client reserves column zero for cards that have not been assigned.
+    if not answer.board or not answer.board.strip():
+        return []
+    return Board(answer.board).columns[1:]
+
+
 def get_card_sort_categories(task: Task, answers: list[Answer]):
     hash_table = dict()
     for cat in task.card_sort_categories:
@@ -70,9 +77,7 @@ def get_card_sort_categories(task: Task, answers: list[Answer]):
     
     if task.card_sort_type < 2:
         for answer in answers:
-            board = Board(answer.board)
-            board.columns.pop(0)
-            for column in board.columns:
+            for column in _assigned_columns(answer):
                 hash_table[column.name] = dict()
 
     return hash_table
@@ -85,9 +90,7 @@ def get_card_sort_distribution(task: Task, answers: list[Answer]):
 
     all_columns = []
     for answer in answers:
-        board = Board(answer.board)
-        board.columns.pop(0)
-        all_columns.extend(board.columns)
+        all_columns.extend(_assigned_columns(answer))
 
     for column in all_columns:
         for value in column.values:
@@ -105,6 +108,11 @@ def get_card_sort_distribution(task: Task, answers: list[Answer]):
 
 
 def get_dendrogram_data(distribution, labels):
+    # Linkage needs at least two observations. Zero placements give no
+    # evidence of similarity, even when the author supplied categories.
+    if len(labels) < 2 or not any(any(row) for row in distribution):
+        return {'icoord': [], 'dcoord': [], 'ivl': list(labels),
+                'leaves': list(range(len(labels)))}
     matplotlib.rcParams['lines.linewidth'] = 0.5
     distribution = np.transpose(distribution)
     #distribution = 100 - distribution
@@ -131,9 +139,7 @@ def get_match_table_data(task: Task, answers: list[Answer]):
 
     all_columns = []
     for answer in answers:
-        board = Board(answer.board)
-        board.columns.pop(0)
-        all_columns.extend(map(lambda col: col.values, board.columns))
+        all_columns.extend(column.values for column in _assigned_columns(answer))
     
     for value in task.card_sort_values:
         for column in all_columns:
