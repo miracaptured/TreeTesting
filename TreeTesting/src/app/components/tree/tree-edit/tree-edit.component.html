@@ -10,6 +10,9 @@
     *matTreeNodeDef="let node"
     matTreeNodePadding
     [style.display]="isCreatorMode || isCurrentNodeOrItsParentOrHasChildren(node) ? '' : 'none'"
+    [attr.tabindex]="isCreatorMode ? null : 0"
+    [attr.aria-label]="node.value"
+    (keydown)="activateNode($event, node)"
     (click)="addToTrace(node); setCurrentNode(node);"
     style="max-width: 100%">
     <div fxFlex>
@@ -51,7 +54,7 @@
         color="accent"
         *ngIf="isCurrentNode(node)"
         [disabled]="isDestination(node)"
-        (click)="$event.stopPropagation(); setDestination(node)">
+        (click)="$event.stopPropagation(); confirmNode($event, node)">
         {{isDestination(node) ? 'Выбрано' : t('tasks.tree.wouldFindItHere')}}
       </button>
     </div>
@@ -59,10 +62,12 @@
 
 
   <mat-tree-node
-    [attr.aria-label]="'toggle ' + node.value"
     *matTreeNodeDef="let node; when: hasChild"
     matTreeNodePadding
     [style.display]="isCreatorMode || isCurrentNodeOrItsParentOrHasChildren(node) ? '' : 'none'"
+    [attr.tabindex]="isCreatorMode ? null : 0"
+    [attr.aria-label]="node.value"
+    (keydown)="activateNode($event, node)"
     (click)="addToTrace(node); setCurrentNode(node);"
     style="max-width: 100%">
     <span
