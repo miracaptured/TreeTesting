@@ -156,7 +156,7 @@
      return pages
    }
    let appendix=''
-   let html='<h1>'+esc(data.doc.name)+'</h1><p>'+esc(el('routeChoose').selectedOptions[0].textContent)+'</p>'+
+   let html='<h1>'+esc(data.doc.name)+'</h1><p>'+esc(el('routeChoose')?.selectedOptions[0]?.textContent||'Пока нет завершённых прохождений')+'</p>'+
      table(['Задание','Ответили','Пропустили','Не показано'],counts,46)
    for(const t of data.plan){
      const list=answers.filter(x=>x.uid===t.uid&&x.step!=='follow')
@@ -181,7 +181,19 @@
    window.print()
  }
  function analytics(data){
-   if(!data.submissions.length)return message('Пока нет завершённых прохождений')
+   if(!data.submissions.length){
+     const pages=el('pages')
+     pages.querySelectorAll('section').forEach(s=>s.classList.remove('active'))
+     const empty=document.createElement('h1')
+     empty.className='small'
+     empty.textContent='Пока нет завершённых прохождений'
+     pages.prepend(empty)
+     if(data.plan.length){
+       button('Все задания выборки в Excel',()=>exportAll(),'emptyExcel')
+       button('Сводка по маршруту · Печать / PDF',()=>printSummary(data),'printSummary')
+     }
+     return
+   }
    const tasks=new Map(data.plan.map(t=>[t.uid,t]))
    data.submissions.forEach(({answers,log},i)=>{
      for(const a of answers)mine.push({...a.followTask||tasks.get(a.uid),...a,id:i+1})

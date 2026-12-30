@@ -375,7 +375,7 @@ def run(browser, backend):
             size['width'] = width
         ctx = browser.new_context(user_agent=ua, locale='ru-RU', viewport=size,
                                   is_mobile=touch, has_touch=touch,
-                                  permissions=['clipboard-read', 'clipboard-write'],
+                                  permissions=[] if browser.browser_type.name=='webkit' else ['clipboard-read', 'clipboard-write'],
                                   service_workers='allow' if os.getenv('IA_STUDIO') else 'block')
         ctx.route('**/*', local)
         page = ctx.new_page()
@@ -384,6 +384,11 @@ def run(browser, backend):
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
 
+    if os.getenv('IA_STUDIO') == 'print':
+        from studio_print_check import check_ui
+        check_ui(session, browser.browser_type.name)
+        assert not errors, errors
+        return
     if os.getenv('IA_STUDIO') == '120':
         from studio_120 import browser_check
         browser_check(session, Path.cwd() / 'synthetic.json')
@@ -592,6 +597,12 @@ if __name__ == '__main__':
     if len(sys.argv) != 2 or not re.fullmatch(r'http://127\.0\.0\.1:[0-9]+', sys.argv[1]):
         raise SystemExit('Use run_disposable_pg.py --browser')
     with sync_playwright() as pw:
+        if os.getenv('IA_STUDIO')=='print' and os.getenv('IA_WEBKIT'):
+            with_context = pw.webkit.launch(executable_path=pw.webkit.executable_path)
+            try:
+                run(with_context,sys.argv[1])
+            finally:
+                with_context.close()
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROME'))
         try:
             run(browser, sys.argv[1])

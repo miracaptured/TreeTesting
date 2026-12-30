@@ -101,6 +101,15 @@ def run_api(pgdata):
                 time.sleep(.05)
             else:
                 raise RuntimeError('Local API did not start')
+            if sys.argv[1:]==['--print-check']:
+                if not __debug__:
+                    raise RuntimeError('Assertions required')
+                from studio_print_check import prepare
+                phase=prepare(edit.BASE)
+                subprocess.run([os.environ.get('PLAYWRIGHT_PYTHON',sys.executable),
+                                str(SRC.parent/'tests'/'angular_journey.py'),edit.BASE],
+                               timeout=480,check=True,env=dict(os.environ,IA_STUDIO='print',IA_PHASE=phase))
+                return
             if sys.argv[1:] == ['--studio-120']:
                 if not __debug__:
                     raise RuntimeError('Assertions required')
@@ -205,7 +214,7 @@ def main():
                               IA_DISPOSABLE_DB='1', MPLBACKEND='Agg', MPLCONFIGDIR=tmp)
             os.chdir(tmp)
             run_api(pgdata)
-            if sys.argv[1:] == ['--studio-120']:
+            if sys.argv[1:] in (['--studio-120'],['--print-check']):
                 subprocess.run(args + ['-m', 'fast', 'restart', '-l', str(root/'log')], env=clean, check=True)
                 run_api(pgdata)
         finally:
