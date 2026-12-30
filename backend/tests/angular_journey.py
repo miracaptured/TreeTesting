@@ -384,7 +384,11 @@ def run(browser, backend):
 
     guest = session()
     guest.get_by_placeholder('Введите код исследования').fill(code)
-    button(guest, 'Найти исследование').click()
+    with guest.expect_response(lambda r: r.url.endswith('/survey/' + code)) as form_response:
+        button(guest, 'Найти исследование').click()
+    for group in form_response.value.json()['data']['task_groups']:
+        for task in group['tasks']:
+            assert 'true_route' not in task and 'true_answer' not in task
     menu = guest.locator('app-tree-edit')
     menu.get_by_text('Покупки', exact=True).click()
     menu.get_by_text('Заказы', exact=True).click()
@@ -417,6 +421,13 @@ def run(browser, backend):
         expect(author.locator('#report')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
         expect(author.locator('app-heatmap svg').first).to_be_visible()
         expect(author.locator('app-dendrogram svg').first).to_be_visible()
+    author.go_back(timeout=60000)
+    study.locator('a[href*="/edit-survey/"]').click()
+    expect(author.locator('app-new-tree-task')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
+    author.go_back(timeout=60000)
+    study.locator('button:has([svgicon=duplicate])').click()
+    expect(author.locator('mat-row')).to_have_count(2, timeout=12000)
+    print('PASS participant view, author editing view and copy', flush=True)
     assert not errors, errors
     print('PASS two report reads, one response, visible charts', flush=True)
 
