@@ -38,6 +38,24 @@ def button(page, name):
     return page.get_by_role('button', name=name, exact=True)
 
 
+def touch_drag(page, source, target):
+    source.scroll_into_view_if_needed()
+    start, end = source.bounding_box(), target.bounding_box()
+    x, y = start['x'] + start['width']/2, start['y'] + start['height']/2
+    dx = end['x'] + end['width']/2 - x
+    dy = end['y'] + 24 - y
+    client = page.context.new_cdp_session(page)
+    try:
+        for i in range(13):
+            point = {'x': x + dx*i/12, 'y': y + dy*i/12}
+            assert 0 <= point['x'] < 390 and 0 <= point['y'] < 844, point
+            client.send('Input.dispatchTouchEvent', {
+                'type': 'touchMove' if i else 'touchStart', 'touchPoints': [point]})
+        client.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    finally:
+        client.detach()
+
+
 def rapid(session, backend):
     import test_survey_edit as api
 
@@ -51,11 +69,12 @@ def rapid(session, backend):
     groups = [dict(name=n, tasks=[dict(task, name=n)]) for n in ['Первый', 'Второй']]
     _, result = api.call('/survey', dict(name='Быстрая сортировка', description='Тест',
                                         date_created='2026-01-01', task_groups=groups), token)
-    guest = session()
+    touch = os.getenv('IA_RAPID') == 'touch'
+    guest = session(touch)
     guest.get_by_placeholder('Введите код исследования').fill(result['data'])
     button(guest, 'Найти исследование').click()
-    guest.evaluate("""() => {
-      document.addEventListener('mouseup', e => {
+    guest.evaluate("""touch => {
+      document.addEventListener(touch ? 'touchend' : 'mouseup', e => {
         if (!e.target.closest('button')) window.release = e.timeStamp
       }, true)
       window.delays = []
@@ -63,21 +82,28 @@ def rapid(session, backend):
         if (e.target.closest('button') && window.release)
           window.delays.push(Math.round(e.timeStamp - window.release))
       }, true)
-    }""")
+    }""", touch)
+
+    def move(source, target):
+        if touch:
+            touch_drag(guest, source, target)
+        else:
+            drag(guest, source, target, immediate=True)
 
     def finish(index, action):
         board = guest.locator('app-board').nth(index)
         expect(board).to_be_visible()
         col = board.locator('.item .lst-vals')
         for name in ['Чек', 'Заказ', 'Чат']:
-            drag(guest, board.get_by_text(name, exact=True), col.nth(0), immediate=True)
+            move(board.get_by_text(name, exact=True), col.nth(0))
         expect(board.locator('.values-column .val')).to_have_count(0)
         expect(col.nth(0).locator('.val')).to_have_count(3)
         btn = button(guest, action)
         btn.scroll_into_view_if_needed()
         box = btn.bounding_box()
-        drag(guest, col.nth(0).get_by_text('Чат', exact=True), col.nth(1), immediate=True)
-        guest.mouse.click(box['x'] + box['width']/2, box['y'] + box['height']/2)
+        move(col.nth(0).get_by_text('Чат', exact=True), col.nth(1))
+        click = guest.touchscreen.tap if touch else guest.mouse.click
+        click(box['x'] + box['width']/2, box['y'] + box['height']/2)
 
     finish(0, 'Далее')
     with guest.expect_response(lambda r: '/survey/response/' in r.url and r.request.method == 'POST') as resp:
@@ -111,6 +137,71 @@ def rapid(session, backend):
     print('PASS rapid next, submit and two reads', flush=True)
 
 
+def keyboard(session, backend):
+    import test_survey_edit as api
+
+    api.BASE = backend
+    token = api.author()
+    cards = dict(type=2, name='Карточки', question='Разложите карточки', tree='{}',
+                 true_route=[], true_answer='', answer_variants=[], card_sort_type=2,
+                 card_sort_values=['Чек', 'Чат'], card_sort_categories=['Покупки', 'Помощь'])
+    tree = dict(cards, type=3, name='Меню', question='Где заказ?',
+                tree=json.dumps({'Покупки': {'Заказы': {}}, 'Помощь': {}}),
+                true_route=['Покупки', 'Заказы'], card_sort_values=[], card_sort_categories=[])
+    study = dict(name='Клавиатура', description='Тест', date_created='2026-01-01',
+                 task_groups=[dict(name='Меню', tasks=[tree, cards])])
+    code = api.call('/survey', study, token)[1]['data']
+    report = '/analytics/my/' + code
+    assert api.call(report, token=token)[1]['data']['totalResponses'] == 0
+    page = session()
+
+    def tab_to(target):
+        expect(target).to_be_visible(timeout=12000)
+        for _ in range(20):
+            if target.evaluate('(el) => el === document.activeElement'):
+                return
+            page.keyboard.press('Tab')
+        raise AssertionError(page.locator('body').aria_snapshot())
+
+    tab_to(page.get_by_placeholder('Введите код исследования'))
+    page.keyboard.type(code)
+    tab_to(button(page, 'Найти исследование'))
+    page.keyboard.press('Enter')
+    menu = page.locator('app-tree-edit')
+    parent = menu.get_by_role('treeitem', name='Покупки', exact=True)
+    leaf = menu.get_by_role('treeitem', name='Заказы', exact=True)
+    tab_to(parent)
+    page.keyboard.press('Enter')
+    tab_to(leaf)
+    page.keyboard.press('Space')
+    tab_to(button(menu, 'Я бы нашел это здесь'))
+    page.keyboard.press('Enter')
+    expect(menu.get_by_role('status')).to_contain_text('Выбрано — Заказы')
+    expect(leaf).to_be_focused()
+    print('PASS keyboard tree, confirmation and focus', flush=True)
+    board = page.locator('app-board')
+    expect(board.locator('.values-column .val')).to_have_count(2)
+    expect(board.locator('.item .val')).to_have_count(0)
+    controls = board.locator('button, input, select, [tabindex="0"], a[href]').count()
+    print('Card controls reachable by Tab:', controls, flush=True)
+    # Exercise the skip path. Sending an empty board is not a completed sort.
+    tab_to(button(page, 'Завершить и сохранить'))
+    with page.expect_response(lambda r: '/survey/response/' in r.url and r.request.method == 'POST') as resp:
+        page.keyboard.press('Enter')
+    assert resp.value.ok
+    answers = resp.value.request.post_data_json['answer_groups'][0]['answers']
+    assert answers[0]['click_trace'] == ['Покупки', 'Заказы'], answers
+    assert all(not c['values'] for c in json.loads(answers[1]['board'])['columns'][1:])
+    expect(page.get_by_text('Спасибо за участие в исследовании!', exact=True)).to_be_visible()
+    result = api.call(report, token=token)[1]['data']
+    assert result['totalResponses'] == 1
+    tasks = {t['taskType']: t for t in result['tasksInfo']}
+    assert tasks[3]['directSuccessPercent'] == 100
+    assert tasks[2]['distribution'] == [[0, 0], [0, 0]]
+    assert not tasks[2]['dendrogramData']['icoord']
+    print('PASS keyboard submit, route and empty sort', flush=True)
+
+
 def run(browser, backend):
     def local(route):
         req = route.request
@@ -130,8 +221,10 @@ def run(browser, backend):
 
     errors = []
 
-    def session():
-        ctx = browser.new_context(locale='ru-RU', viewport={'width': 1580, 'height': 1300},
+    def session(touch=False):
+        size = {'width': 390, 'height': 844} if touch else {'width': 1580, 'height': 1300}
+        ctx = browser.new_context(locale='ru-RU', viewport=size,
+                                  is_mobile=touch, has_touch=touch,
                                   permissions=['clipboard-read', 'clipboard-write'],
                                   service_workers='block')
         ctx.route('**/*', local)
@@ -141,7 +234,12 @@ def run(browser, backend):
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
 
-    if os.getenv('IA_RAPID') == '1':
+    if os.getenv('IA_KEYBOARD') == '1':
+        keyboard(session, backend)
+        assert not errors, errors
+        return
+
+    if os.getenv('IA_RAPID') in ('1', 'touch'):
         rapid(session, backend)
         assert not errors, errors
         return
