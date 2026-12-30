@@ -1,4 +1,13 @@
-<app-heatmap [taskInfo]="taskInfo"></app-heatmap>
-<app-match-table [taskInfo]="taskInfo"></app-match-table>
-<app-treemap [taskInfo]="taskInfo"></app-treemap>
-<app-dendrogram [taskInfo]="taskInfo" [xShowInPercents]="true"></app-dendrogram>
+<ng-container *ngIf="hasPlacements; else emptySort">
+  <app-heatmap [taskInfo]="taskInfo"></app-heatmap>
+  <app-match-table [taskInfo]="taskInfo"></app-match-table>
+  <app-treemap [taskInfo]="taskInfo"></app-treemap>
+  <app-dendrogram *ngIf="taskInfo.dendrogramData.icoord.length; else noBranches"
+                  [taskInfo]="taskInfo" [xShowInPercents]="true"></app-dendrogram>
+  <ng-template #noBranches>
+    <p>Для дендрограммы нужны хотя бы две карточки.</p>
+  </ng-template>
+</ng-container>
+<ng-template #emptySort>
+  <p>Нет данных. В этом задании нет распределённых карточек.</p>
+</ng-template>
