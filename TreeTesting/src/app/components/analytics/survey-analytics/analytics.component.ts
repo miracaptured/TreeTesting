@@ -41,7 +41,7 @@ export class AnalyticsComponent implements AfterViewInit {
         .pipe(map((resp : any) => resp.data))
         .subscribe(survey => {
           this.surveyWithAnswers = this._surveyService.jsonToSurveyWithAnswers(survey);
-          console.log("TEST: ", this.surveyWithAnswers.taskGroups[0].tasks[0].answers);
+
         });
     });
   }
