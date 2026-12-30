@@ -105,6 +105,23 @@ def prepare(api, output):
     output.write_text(json.dumps([email, password, expected, report]))
 
 
+def check_large_page(pix):
+    # Fixed 1580 × 1300 Chromium fixture. Check separate bands, not a pixel snapshot.
+    assert pix.height > pix.width * 2.5, 'PDF ends before the expanded charts'
+    def bands(left, right, top, bottom):
+        count = 0
+        active = False
+        for y in range(round(top * pix.height), round(bottom * pix.height)):
+            ink = any(max(pix.pixel(x, y)[:3]) < 192 for x in
+                      range(round(left * pix.width), round(right * pix.width)))
+            count += int(ink and not active)
+            active = ink
+        return count
+    assert bands(.04, .073, .285, .331) == 6, 'Missing distribution rows'
+    assert bands(.045, .12, .374, .595) == 36, 'Missing or overlapping match rows'
+    assert bands(.075, .18, .747, .971) == 36, 'Missing or overlapping leaf labels'
+
+
 def inspect_ui(page, button, source):
     import fitz
     from openpyxl import load_workbook
@@ -146,6 +163,7 @@ def inspect_ui(page, button, source):
         assert len(pdf) == 1 and pdf[0].get_images()
         pix = pdf[0].get_pixmap(matrix=fitz.Matrix(0.22, 0.22))
         assert min(pix.samples) < 150
+        check_large_page(pix)
         if os.getenv('IA_PREVIEW_DIR'):
             with (Path(os.environ['IA_PREVIEW_DIR']) / 'large.png').open('xb') as f:
                 f.write(pix.tobytes('png'))
