@@ -191,7 +191,7 @@ def browser_check(session,case):
     if os.getenv('IA_OUTPUT'):
         (Path(os.environ['IA_OUTPUT'])/'studio120.pdf').write_bytes(pdf)
     text=' '.join(page.get_text() for page in doc)
-    assert '60 из 90' in text and text.count('Услуга')==48, text[:200]
+    assert '60 из 90' in text and 'Дендрограмма' in text and text.count('Услуга')==96, text[:200]
     for i,page in enumerate(doc):
         assert len(page.get_text())>30
         pix=page.get_pixmap(matrix=fitz.Matrix(.65,.65))

@@ -97,6 +97,13 @@
          #printStudy table{width:100%;table-layout:fixed;border-collapse:collapse;font:10pt/1.3 Arial,sans-serif}
          #printStudy th,#printStudy td{position:static;min-width:0;white-space:normal;text-align:left;padding:5pt;border-bottom:1px solid #ccc}
          #printStudy tr{break-inside:avoid} #printStudy thead{display:table-header-group}
+         #printStudy .stat{display:grid;grid-template-columns:42% 1fr 52pt;gap:10pt;align-items:center;padding:5pt 0;break-inside:avoid}
+         #printStudy .stat strong{text-align:right}
+         #printStudy .stat svg{width:100%;height:10pt}
+         #printStudy .dendro{display:grid;grid-template-columns:58% 42%;font:10pt Arial,sans-serif}
+         #printStudy .dendro div div{height:17px;line-height:17px;white-space:nowrap}
+         #printStudy .dendro svg{width:100%;display:block}
+         #printStudy p{font-size:10pt;margin:6pt 0}
          #printStudy .newPage{break-before:page}
        }`
    }
@@ -109,6 +116,46 @@
      const n=status=>byRule.filter(x=>x.log[j].status===status).length
      return [task.q,n('Ответили'),n('Пропустили'),n('Не показано')]
    })
+   function bars(rows,total){
+     return rows.map(([name,n])=>'<div class="stat"><span>'+esc(name)+'</span>'+
+       '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10" fill="#e6edf8"/>'+
+       '<rect width="'+(100*n/total)+'" height="10" fill="#315dbc"/></svg><strong>'+n+' из '+total+'</strong></div>').join('')
+   }
+   // Reuse Studio's clustering, including tie breaking, leaf order and branch heights.
+   function dendrogram(task,list){
+     const cols=[...new Set(list.flatMap(x=>x.cats))]
+     const matrix=task.cards.map((_,i)=>[...cols,null].map(c=>list.filter(r=>r.answer[i]===c).length))
+     if(task.cards.length>100)return ''
+     const box=document.createElement('div')
+     box.innerHTML=clustering(task.cards,matrix)
+     const svg=box.querySelector('svg')
+     if(!svg)return '<p>'+esc(box.textContent)+'</p>'
+     const labels=Array.from(box.querySelectorAll('[title]'),x=>x.title)
+     const canvas=document.createElement('canvas').getContext('2d')
+     canvas.font='10pt Arial'
+     let pages=''
+     for(let offset=0;offset<labels.length;offset+=48){
+       const part=labels.slice(offset,offset+48)
+       svg.setAttribute('viewBox','0 '+(offset*32)+' 290 '+part.length*32)
+       svg.setAttribute('preserveAspectRatio','none')
+       svg.setAttribute('height',part.length*17)
+       svg.setAttribute('stroke-width','2.2')
+       const names=part.map(label=>{
+         const id=task.cards.indexOf(label)+1
+         let line=id+'. '+label
+         if(canvas.measureText(line).width>365){
+           while(line.length&&canvas.measureText(line+'…').width>365)line=line.slice(0,-1)
+           line+='…'
+         }
+         return '<div>'+esc(line)+'</div>'
+       }).join('')
+       pages+='<div class="newPage"><h2>Дендрограмма · '+(offset+1)+'–'+(offset+part.length)+' из '+labels.length+'</h2>'+
+         '<p>Чем левее соединяются линии, тем похожее распределение карточек по группам. Номера соответствуют таблице. Карточки, которые никто не разложил, скрыты.</p>'+
+         '<div class="dendro"><div>'+names+'</div>'+svg.outerHTML+'</div></div>'
+     }
+     return pages
+   }
+   let appendix=''
    let html='<h1>'+esc(data.doc.name)+'</h1><p>'+esc(el('routeChoose').selectedOptions[0].textContent)+'</p>'+
      table(['Задание','Ответили','Пропустили','Не показано'],counts,46)
    for(const t of data.plan){
@@ -117,20 +164,20 @@
      const heading='<h2>'+esc(t.q)+'</h2>'
      if(t.i===0){
        html+=heading+'<p>Ожидаемый ответ выбрали '+list.filter(x=>x.matched).length+' из '+list.length+'</p>'+
-         table(['Где завершили поиск','Человек'],freq(list.map(x=>rawAnswer(x))),75)
+         bars(freq(list.map(x=>rawAnswer(x))),list.length)
      }
      if(t.i===1){
-       html+='<div class="newPage">'+heading+'<p>Карточка и число ответов по группам</p>'+
-         table(['Карточка','Группы'],t.cards.map((c,i)=>[c,freq(list.map(x=>x.answer[i]??'Без группы')).map(([g,n])=>g+' — '+n).join(', ')]),42)+'</div>'
+       appendix+='<div class="newPage">'+heading+'<p>Карточка и число ответов по группам</p>'+
+         table(['Карточка','Группы'],t.cards.map((c,i)=>[(i+1)+'. '+c,freq(list.map(x=>x.answer[i]??'Без группы')).map(([g,n])=>g+' — '+n).join(', ')]),48)+'</div>'+dendrogram(t,list)
      }
      if(t.i===2){
-       const options=rows=>table(['Вариант','Выбрали'],[...new Set(rows.flatMap(x=>x.opts))].map(o=>[o,rows.filter(x=>[x.answer].flat().includes(o)).length]),73)
-       html+=heading+options(list)
+       const options=rows=>bars([...new Set(rows.flatMap(x=>x.opts))].map(o=>[o,rows.filter(x=>[x.answer].flat().includes(o)).length]),rows.length)
+       html+=heading+(t.multi?'<p>Можно выбрать несколько вариантов. Доли считаются среди ответивших.</p>':'')+options(list)
        const extra=answers.filter(x=>x.uid===t.uid&&x.step==='follow')
        if(extra.length)html+='<h2>'+esc(t.follow)+'</h2>'+options(extra)
      }
    }
-   sheet.innerHTML=html
+   sheet.innerHTML=html+appendix
    window.print()
  }
  function analytics(data){
