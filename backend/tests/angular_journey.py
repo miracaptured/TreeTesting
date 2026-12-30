@@ -14,7 +14,7 @@ WEB = 'http://localhost:4200'
 API = 'http://localhost:8000'
 
 
-def drag(page, source, target):
+def drag(page, source, target, immediate=False):
     source.scroll_into_view_if_needed()
     target.scroll_into_view_if_needed()
     source.hover()
@@ -27,6 +27,8 @@ def drag(page, source, target):
         page.mouse.move(x + 3, y + 2, steps=4)
     finally:
         page.mouse.up()
+    if immediate:
+        return
     # CDK displays a placeholder before it commits the transfer.
     expect(page.locator('.cdk-drag-preview, .cdk-drag-placeholder')).to_have_count(0)
     page.evaluate("() => Promise.all(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished.catch(() => {})))")
@@ -34,6 +36,79 @@ def drag(page, source, target):
 
 def button(page, name):
     return page.get_by_role('button', name=name, exact=True)
+
+
+def rapid(session, backend):
+    import test_survey_edit as api
+
+    api.BASE = backend
+    email, password = uuid4().hex + '@example.invalid', uuid4().hex
+    _, user = api.call('/register', dict(username=email, password=password, name='Автор'), form=True)
+    token = user['creds']['access_token']
+    task = dict(type=2, name='Сортировка', question='Разложите карточки', tree='{}',
+                true_route=[], true_answer='', answer_variants=[], card_sort_type=2,
+                card_sort_values=['Чек', 'Заказ', 'Чат'], card_sort_categories=['Покупки', 'Помощь'])
+    groups = [dict(name=n, tasks=[dict(task, name=n)]) for n in ['Первый', 'Второй']]
+    _, result = api.call('/survey', dict(name='Быстрая сортировка', description='Тест',
+                                        date_created='2026-01-01', task_groups=groups), token)
+    guest = session()
+    guest.get_by_placeholder('Введите код исследования').fill(result['data'])
+    button(guest, 'Найти исследование').click()
+    guest.evaluate("""() => {
+      document.addEventListener('mouseup', e => {
+        if (!e.target.closest('button')) window.release = e.timeStamp
+      }, true)
+      window.delays = []
+      document.addEventListener('click', e => {
+        if (e.target.closest('button') && window.release)
+          window.delays.push(Math.round(e.timeStamp - window.release))
+      }, true)
+    }""")
+
+    def finish(index, action):
+        board = guest.locator('app-board').nth(index)
+        expect(board).to_be_visible()
+        col = board.locator('.item .lst-vals')
+        for name in ['Чек', 'Заказ', 'Чат']:
+            drag(guest, board.get_by_text(name, exact=True), col.nth(0), immediate=True)
+        expect(board.locator('.values-column .val')).to_have_count(0)
+        expect(col.nth(0).locator('.val')).to_have_count(3)
+        btn = button(guest, action)
+        btn.scroll_into_view_if_needed()
+        box = btn.bounding_box()
+        drag(guest, col.nth(0).get_by_text('Чат', exact=True), col.nth(1), immediate=True)
+        guest.mouse.click(box['x'] + box['width']/2, box['y'] + box['height']/2)
+
+    finish(0, 'Далее')
+    with guest.expect_response(lambda r: '/survey/response/' in r.url and r.request.method == 'POST') as resp:
+        finish(1, 'Завершить и сохранить')
+    assert resp.value.ok
+    sent = resp.value.request.post_data_json['answer_groups']
+    boards = [{c['name']: sorted(c['values']) for c in json.loads(g['answers'][0]['board'])['columns']}
+              for g in sent]
+    delays = guest.evaluate('window.delays')
+    print('Release to click (ms)', delays, 'Sent', boards, flush=True)
+    assert len(delays) == 2 and all(0 <= d < 250 for d in delays), delays
+    author = session()
+    author.get_by_placeholder('Эл. почта').fill(email)
+    author.get_by_placeholder('Пароль').fill(password)
+    button(author, 'Подтвердить').click()
+    study = author.locator('mat-row').filter(has_text='Быстрая сортировка')
+    reads = []
+    for i in range(2):
+        if i:
+            author.go_back(timeout=60000)
+        expect(study.locator('mat-cell').nth(1)).to_have_text('1')
+        with author.expect_response(lambda r: '/analytics/my/' in r.url and r.request.method == 'GET') as reply:
+            study.locator('a[href*="/analytics/"]').click()
+        report = reply.value.json()['data']
+        assert report['totalResponses'] == 1
+        reads.append({t['taskGroup']: t['distribution'] for t in report['tasksInfo']})
+        print('Report', reads[-1], flush=True)
+        expect(author.locator('app-cardsort-task-info')).to_have_count(2)
+    assert boards == [{'values': [], 'Покупки': ['Заказ', 'Чек'], 'Помощь': ['Чат']}] * 2
+    assert reads == [{g['name']: [[1, 1, 0], [0, 0, 1]] for g in groups}] * 2
+    print('PASS rapid next, submit and two reads', flush=True)
 
 
 def run(browser, backend):
@@ -65,6 +140,11 @@ def run(browser, backend):
         page.on('pageerror', lambda error: errors.append(str(error)[:200]))
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
+
+    if os.getenv('IA_RAPID') == '1':
+        rapid(session, backend)
+        assert not errors, errors
+        return
 
     author = session()
     author.get_by_text('Зарегистрироваться', exact=True).click()
