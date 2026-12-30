@@ -382,6 +382,12 @@ def run(browser, backend):
         page.goto(WEB + '/login', timeout=60000, wait_until='domcontentloaded')
         return page
 
+    if os.getenv('IA_LARGE'):
+        from large_report import inspect_ui
+        inspect_ui(session(), button, Path(os.environ['IA_LARGE']))
+        assert not errors, errors
+        return
+
     if os.getenv('IA_KEYBOARD') == '1':
         keyboard(session, backend)
         assert not errors, errors
