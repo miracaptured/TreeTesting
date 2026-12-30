@@ -266,7 +266,8 @@ def same_label(author, tree, session):
         reads.append([info[k] for k in ('totalRoutes', 'directSuccessPercent',
                       'indirectSuccessPercent', 'failPercent', 'directnessPercent')])
         print('Report', reads[-1], flush=True)
-        expect(author.locator('#report')).to_contain_text('Покупки -> Заказы')
+        expect(author.locator('#report')).to_contain_text('Поиск в дереве навигации')
+        expect(author.locator('#report')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
         charts = author.locator('app-tree-task-info app-semi-circle-chart')
         expect(charts.first.locator('svg').first).to_be_visible(timeout=12000)
         print('Charts', charts.all_inner_texts()[:2], flush=True)
@@ -331,7 +332,9 @@ def run(browser, backend):
     button(author, 'Добавить раздел').click()
     group = author.locator('#page-0')
     audit = bool(os.getenv('IA_TRACE_FILE'))
-    labels = ['Поиск в дереве'] if audit else ['Поиск в дереве', 'Карточная сортировка']
+    labels = ['Поиск в дереве навигации']
+    if not audit:
+        labels.append('Карточная сортировка')
     for label in labels:
         drag(author, author.locator('#task-types-list').get_by_text(label, exact=True), group)
         expect(group.get_by_text(label, exact=True)).to_be_visible()
@@ -347,6 +350,7 @@ def run(browser, backend):
     leaf = tree.locator('mat-tree-node').filter(has_text='Заказы')
     leaf.locator('button:has([svgicon=check_icon])').click()
 
+    expect(tree.locator('app-new-tree-task')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
     if audit:
         same_label(author, tree, session)
         assert not errors, errors
@@ -409,7 +413,8 @@ def run(browser, backend):
         tasks = {t['taskType']: t for t in report['tasksInfo']}
         assert tasks[3]['directSuccessPercent'] == 100 and tasks[3]['totalRoutes'] == 1
         assert tasks[2]['distribution'] == [[1, 1, 0], [0, 0, 1]], tasks[2]
-        expect(author.locator('#report')).to_contain_text('Покупки -> Заказы')
+        expect(author.locator('#report')).to_contain_text('Поиск в дереве навигации')
+        expect(author.locator('#report')).to_contain_text('Ожидаемый ответ: Покупки -> Заказы')
         expect(author.locator('app-heatmap svg').first).to_be_visible()
         expect(author.locator('app-dendrogram svg').first).to_be_visible()
     assert not errors, errors
