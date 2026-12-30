@@ -124,3 +124,33 @@ class ReportTests(unittest.TestCase):
                 self.assertCountEqual(result['dendrogramData']['ivl'], ['А', 'Б', 'В'])
                 self.assertEqual(len(result['dendrogramData']['icoord']), 2)
                 json.dumps(result, allow_nan=False)
+
+    # Characterization tests, not a decision on which metric should ship.
+    def test_current_same_label_in_another_branch(self):
+        self.task.tree = json.dumps({'Меню': {'Заказы': {}}, 'Другое': {'Заказы': {}}})
+        self.add(['Другое', 'Заказы'])
+        result = self.tree()
+        self.assertEqual(result['directSuccessPercent'], 0)
+        self.assertEqual(result['indirectSuccessPercent'], 100)
+        self.assertEqual(result['failPercent'], 0)
+
+    def test_current_percent_truncation_in_report_payload(self):
+        for count, trace in [(54, ['Меню', 'Заказы']),
+                             (37, ['Меню', 'Чат', 'Меню', 'Заказы']),
+                             (14, ['Меню', 'Чат']),
+                             (7, ['Меню', 'Заказы', 'Меню', 'Чат']),
+                             (8, [])]:
+            for _ in range(count):
+                self.add(trace)
+        valid = [a for a in self.answers if a.tree_trace]
+        raw = analytics.get_trace_completion_percents(self.task, valid)
+        for actual, count in zip(raw, [54, 37, 21]):
+            self.assertAlmostEqual(actual, 100 * count / 112)
+        self.assertAlmostEqual(sum(raw), 100)
+        result = self.tree()
+        self.assertEqual(result['totalRoutes'], 112)
+        percentages = [result[k] for k in ('directSuccessPercent',
+                                           'indirectSuccessPercent', 'failPercent')]
+        self.assertEqual(percentages, [48, 33, 18])
+        self.assertEqual(sum(percentages), 99)
+        self.assertEqual(result['directnessPercent'], 60)
