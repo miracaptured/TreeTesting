@@ -1,9 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Task } from 'src/app/models/task';
 import { CardSortType } from 'src/app/models/card-sort-type';
-import * as XLSX from 'xlsx';
-
-type AOA = any[][];
+import { TreeFileReader } from 'src/app/utils/tree-file-reader';
 
 
 
@@ -60,28 +58,38 @@ export class NewCardsortTaskComponent implements OnInit {
 
   isCardSortTypeOpen = () => this.task.cardSortType === CardSortType.Open;
 
-  onFileSelected(evt) {
-    this.task.cardSortCategories = [];
-    this.task.cardSortValues = [];
+  importError = '';
+  private readVersion = 0;
 
-    const target: DataTransfer = <DataTransfer>(evt.target);
-    const reader: FileReader = new FileReader();
-    reader.onload = (e: any) => {
-      /* read workbook */
-      const bstr: string = e.target.result;
-      const wb: XLSX.WorkBook = XLSX.read(bstr, { type: 'binary' });
-
-      /* grab first sheet */
-      const wsname: string = wb.SheetNames[0];
-      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
-
-      /* save data without headers row*/
-      let data = <AOA>(XLSX.utils.sheet_to_json(ws, { header: 1 })).slice(1);
-      this.task.cardSortValues = data.map(row => row[0]);
-      this.task.cardSortCategories = data.map(row => row[1]);
-    };
-    reader.readAsBinaryString(target.files[0]);
-    this.changeTask();
+  async onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const version = ++this.readVersion;
+    this.importError = '';
+    try {
+      if (!file.size) throw new Error('Файл пуст. Выберите файл с данными.');
+      const ext = file.name.split('.').pop()?.toLowerCase();
+      if (!['xlsx', 'xls', 'csv'].includes(ext)) throw new Error('Выберите XLSX, XLS или CSV.');
+      const rows = TreeFileReader.rows(await file.arrayBuffer(), ext);
+      if (version !== this.readVersion) return;
+      const values: string[] = [];
+      const categories: string[] = [];
+      rows.slice(1).forEach((row, i) => {
+        if (row.slice(2).some(v => String(v ?? '').trim())) {
+          throw new Error('Первый лист, строка ' + (i + 2) + '. Оставьте два столбца по шаблону.');
+        }
+        if (String(row[0] ?? '').trim()) values.push(String(row[0]));
+        if (String(row[1] ?? '').trim()) categories.push(String(row[1]));
+      });
+      if (!values.length) throw new Error('Добавьте карточки под заголовком первого столбца.');
+      this.task.cardSortValues = values;
+      this.task.cardSortCategories = categories;
+      this.changeTask();
+    } catch (error) {
+      if (version !== this.readVersion) return;
+      this.importError = file.name + ' — ' + (error instanceof Error && !(error instanceof SyntaxError)
+        ? error.message : 'Проверьте формат и структуру файла.');
+    }
   }
 
   downloadTemplate() {
