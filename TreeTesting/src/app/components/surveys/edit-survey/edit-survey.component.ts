@@ -22,7 +22,7 @@ export class EditSurveyComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
-      this._surveyService.getSurveyById(params['id'])
+      this._surveyService.getOwnedSurveyById(params['id'])
       .pipe(
         catchError(err => {
           this._snackBar.open(err, null, {
